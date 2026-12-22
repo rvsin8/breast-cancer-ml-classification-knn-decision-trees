@@ -1,0 +1,12 @@
+Threshold checks 667
+Delay checks 372
+First counterexample m,n,k,r,d,B,word,opt,cycle (2, 2, 2, 2, 1, 2, (1, 1), Fraction(1, 2), Fraction(0, 1))
+Sensitivity checks 96
+Batch 26 pure policies, value 5/16 0.3125
+  (0, 0, 2, 2) 4/9
+  (1, 1, 1, 1) 5/9
+Dual over [(0, 1), (0, 2), (1, 2)] 0 4/9 5/9
+Adaptive 76 pure policies, value 459/1328 0.34563253012048195
+  (1, 1, 1, 1) 35/83
+  (2, 0, 0, 1) 48/83
+Dual over [(0, 1), (0, 2), (1, 2)] 0 32/83 51/83

@@ -1,0 +1,8 @@
+1ac31e8d39f2e8074496ee54a90c38199fc5f44cb1d6e9dde761809541739ff2  Extended.lean
+Discovery.joint {A : Type} (n : Nat) (w : A → Nat) (f : A → Nat → Nat)
+  (early : ∀ (x : A) (t : Nat), f x (t + 1) ≤ f x t) (xs : List A) (word cycle : List Nat)
+  (valid : order word = cycle) :
+  value (fun j t => reward n w f j t xs) 1 word ≤ value (fun j t => reward n w f j t xs) 1 cycle
+[DEBUG:N] Reporting complete, hasErrors = false
+[DEBUG:K] runFrontend completed, env? = true
+Lean exit code 0
