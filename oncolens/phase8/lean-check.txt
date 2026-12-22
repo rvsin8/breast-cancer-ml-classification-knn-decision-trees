@@ -1,0 +1,28 @@
+Lean 4.28.0-pre wasm32-unknown-emscripten commit 38f3c0c45b8df6da2652faff6dcaa15afb5a6981
+Checked with -j1 -DElab.async=false. Exit status 0. Source SHA-256 and selected output follow.
+8413217cb5f37f263046646bec4ef94a6f80e9a07debc1fc9f3e24a638512758  Joint.lean
+Bridge.uniform {I : Type} [DecidableEq I] (a : I → Bool) {xs : List I} {p : Tree I} (hp : Full xs p)
+  (f : List Bool → Nat) (w : I → Bool) : cube a (fun z => f (play a z p)) xs w = words f (count a xs)
+Bridge.reduction {I : Type} [DecidableEq I] (a : I → Bool) {xs : List I} {p : Tree I} (hp : Full xs p)
+  (u : List Nat → Nat) (early : ∀ (x y : List Nat), Early x y → u y ≤ u x) (w : I → Bool) :
+  cube a (fun z => u (actual a z p 1)) xs w ≤ words (fun s => u (ideal a p s 1)) (count a xs)
+Bridge.ranked {I : Type} [DecidableEq I] (u : List Nat → Nat) (z : u [] = 0)
+  (h : ∀ (x y : List Nat), Early x y → u y ≤ u x) (as' : List (I → Bool)) (one : ∀ (i : I), owner i as' = 1)
+  {xs : List I} {p : Tree I} (hp : Full xs p) :
+  sum (fun a => cube a (fun w => u (actual a w p 1)) xs fun x => false) as' ≤ val u 1 (order (ranks as' (zeroPath p)))
+Bridge.universal {I : Type} [DecidableEq I] (u : List Nat → Nat) (z : u [] = 0)
+  (h : ∀ (x y : List Nat), Early x y → u y ≤ u x) (l : List (I → Bool)) (one : ∀ (i : I), owner i l = 1) {xs : List I}
+  {p : Tree I} (hp : Full xs p) :
+  sum (fun a => cube a (fun w => u (actual a w p 1)) xs fun x => false) l ≤ val u 1 (bundle xs l)
+Bridge.attain {I : Type} [DecidableEq I] (u : List Nat → Nat) (z : u [] = 0) (l : List (I → Bool))
+  (one : ∀ (i : I), owner i l = 1) (grp : I → I → Bool)
+  (ok : ∀ (a : I → Bool), a ∈ l → ∀ (i : I), a i = true → grp i = a) (xs : List I) (h : Clean xs) :
+  sum (fun a => cube a (fun w => u (actual a w (follow grp xs) 1)) xs fun x => false) l = val u 1 (ranks l xs)
+Bridge.sharp {I : Type} [DecidableEq I] (u : List Nat → Nat) (z : u [] = 0)
+  (early : ∀ (x y : List Nat), Early x y → u y ≤ u x) (l : List (I → Bool)) (one : ∀ (i : I), owner i l = 1)
+  (grp : I → I → Bool) (ok : ∀ (a : I → Bool), a ∈ l → ∀ (i : I), a i = true → grp i = a) (xs : List I) (h : Clean xs)
+  (cyclic : order (ranks l xs) = ranks l xs) :
+  (∀ (p : Tree I), Full xs p → mass u l xs p ≤ val u 1 (bundle xs l)) ∧
+    Full xs (follow grp xs) ∧ mass u l xs (follow grp xs) = val u 1 (bundle xs l)
+[DEBUG:N] Reporting complete, hasErrors = false
+[DEBUG:K] runFrontend completed, env? = true

@@ -1,0 +1,61 @@
+train 303 139
+hungarian 294 106
+score below 0.2 mean 0.0892 observed 0.094 CI 0.0479 0.162
+age < 50 and rest (events,total) 7 88 4 29
+age < 55 and rest (events,total) 9 108 2 9
+age < 60 and rest (events,total) 11 116 0 1
+hungarian N K b c joint bits 117 11 12 24 0.601101 0.477503
+score below 0.5 mean 0.1657 observed 0.1551 CI 0.1064 0.2151
+age < 50 and rest (events,total) 15 109 14 78
+age < 55 and rest (events,total) 21 155 8 32
+age < 60 and rest (events,total) 29 184 0 3
+hungarian N K b c joint bits 187 29 19 38 0.962695 0
+switzerland 123 115
+score below 0.2 mean 0.1411 observed 0.6 CI 0.1466 0.9473
+age < 50 and rest (events,total) 2 4 1 1
+age < 55 and rest (events,total) 2 4 1 1
+age < 60 and rest (events,total) 2 4 1 1
+switzerland N K b c joint bits 5 3 1 1 0.0 inf
+score below 0.5 mean 0.2791 observed 0.8077 CI 0.6065 0.9345
+age < 50 and rest (events,total) 6 8 15 18
+age < 55 and rest (events,total) 11 14 10 12
+age < 60 and rest (events,total) 15 20 6 6
+switzerland N K b c joint bits 26 21 3 6 0.996108 0
+va 200 149
+score below 0.2 mean 0.1343 observed 0.0 CI 0.0 0.4096
+age < 50 and rest (events,total) 0 5 0 2
+age < 55 and rest (events,total) 0 5 0 2
+age < 60 and rest (events,total) 0 5 0 2
+va N K b c joint bits 7 0 1 2 0.0 inf
+score below 0.5 mean 0.3271 observed 0.5932 CI 0.4575 0.7193
+age < 50 and rest (events,total) 4 9 31 50
+age < 55 and rest (events,total) 9 18 26 41
+age < 60 and rest (events,total) 21 34 14 25
+va N K b c joint bits 59 35 6 12 0.996974 0
+Four-cell enumeration passed through N=9
+hungarian 0.2 score-order observed counts 1 2 boundary ties True False
+Separate 95/90 117 11 12 24 P [0.18200739 0.11174407 0.10514772 0.60110082] Q [0.02261408 0.07738592 0.02738592 0.87261408] rates [0.95 0.9 ] bits 0.30702514913799117
+hungarian 0.5 score-order observed counts 7 11 boundary ties False True
+Separate 95/90 187 29 19 38 P [0.0040871  0.00335117 0.02986659 0.96269514] Q [0.0040871  0.00335117 0.02986659 0.96269514] rates [0.96604631 0.99256173] bits -0.0
+switzerland 0.5 score-order observed counts 3 6 boundary ties False False
+Separate 95/90 26 21 3 6 P [4.56065673e-05 4.56065673e-05 3.80054728e-03 9.96108240e-01] Q [4.56065673e-05 4.56065673e-05 3.80054728e-03 9.96108240e-01] rates [0.99615385 0.99990879] bits -0.0
+va 0.5 score-order observed counts 3 8 boundary ties False True
+Separate 95/90 59 35 6 12 P [4.14356512e-05 3.90201200e-05 2.94577131e-03 9.96973773e-01] Q [4.14356512e-05 3.90201200e-05 2.94577131e-03 9.96973773e-01] rates [0.99701279 0.99991954] bits -0.0
+Workup both 0.2045793747035931
+Separate 95/90 107035 526 100 200 P [0.55754074 0.18454876 0.05333113 0.20457937] Q [0.02492931 0.07507069 0.02507069 0.87492931] rates [0.95 0.9 ] bits 1.5978130449347703
+Followup both 0.32764180754719163
+Separate 95/90 48768 338 100 200 P [0.42200371 0.17388214 0.07647234 0.32764181] Q [0.02378107 0.07621893 0.02621893 0.87378107] rates [0.95 0.9 ] bits 1.0066742233413475
+No_or_unknown_lump both 0.23386549104240498
+Separate 95/90 67485 364 100 200 P [0.52259014 0.18410678 0.05943759 0.23386549] Q [0.02453798 0.07546202 0.02546202 0.87453798] rates [0.95 0.9 ] bits 1.427592272995342
+Lump both 0.31118249045994983
+Separate 95/90 28693 191 100 200 P [0.43834993 0.1766235  0.07384408 0.31118249] Q [0.0238424 0.0761576 0.0261576 0.8738424] rates [0.95 0.9 ] bits 1.0699460501386424
+All both 0.239710257342012
+Separate 95/90 350889 1926 100 200 P [0.51611603 0.18361758 0.06055613 0.23971026] Q [0.02449812 0.07550188 0.02550188 0.87449812] rates [0.95 0.9 ] bits 1.3964936555921759
+tie range hungarian 0.2 12 1 2
+tie range hungarian 0.2 24 2 2
+tie range hungarian 0.5 19 7 7
+tie range hungarian 0.5 38 11 12
+tie range switzerland 0.5 3 3 3
+tie range switzerland 0.5 6 6 6
+tie range va 0.5 6 3 3
+tie range va 0.5 12 7 8
