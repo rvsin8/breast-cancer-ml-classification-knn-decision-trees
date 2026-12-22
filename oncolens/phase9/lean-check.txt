@@ -1,0 +1,24 @@
+Lean 4.28.0-pre wasm32-unknown-emscripten commit 38f3c0c45b8df6da2652faff6dcaa15afb5a6981
+Separate Lean checks, -j1 -DElab.async=false. Both exit statuses 0. Source SHA-256 and selected frontend output.
+1d9fb14564f3dafaba4380ccf73b23cc84fdc8627977a38e875defd31eb2be50  Game.lean
+8c6b814bdb5e10af7afaba66bbd3d9131705d016eec94406383366bc8daa75a8  Trees.lean
+AllHits.lottery {I : Type} (pool : I → Prop) (k : Nat) (ps : List (Tree I)) (h : allowed pool k ps) :
+  ∃ ss,
+    ss.length = ps.length ∧
+      allowed pool k (List.map linear ss) ∧ ∀ (w : I → Bool), total w ps = total w (List.map linear ss)
+[DEBUG:N] Reporting complete, hasErrors = false
+[DEBUG:K] runFrontend completed, env? = true
+Regular.sharp {W A : Type} (l : List Nat) (k a b T : Nat) (ok : ∀ (i : Nat), i ∈ l → k ≤ i)
+  (games : (n : Nat) → n ∈ l → Block W A n k) : simultaneous l k a b T games ↔ Boundary.sum (need k a b) l ≤ T
+Regular.incompatible {W A : Type} (l : List Nat) (k : Nat) (ne : l ≠ []) (ok : ∀ (i : Nat), i ∈ l → k ≤ i)
+  (games : (n : Nat) → n ∈ l → Block W A n k) :
+  simultaneous l k (Boundary.sum (weight k) l) (Boundary.sum size l) (Boundary.sum size l * Boundary.sum (weight k) l)
+      games ↔
+    k = 0 ∨ equalSize l
+Regular.designLaw {W I : Type} (l : List Nat) (k : Nat) (ne : l ≠ []) (ok : ∀ (i : Nat), i ∈ l → k ≤ i)
+  (d : (n : Nat) → n ∈ l → Design W I n k) :
+  (simultaneous l k (Boundary.sum (Boundary.weight k) l) (Boundary.sum Boundary.size l)
+      (Boundary.sum Boundary.size l * Boundary.sum (Boundary.weight k) l) fun n h => make (d n h)) ↔
+    k = 0 ∨ Boundary.equalSize l
+[DEBUG:N] Reporting complete, hasErrors = false
+[DEBUG:K] runFrontend completed, env? = true

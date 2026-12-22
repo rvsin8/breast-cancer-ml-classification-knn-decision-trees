@@ -1,0 +1,1 @@
+families 608 primal checks 2432 dual checks 1824

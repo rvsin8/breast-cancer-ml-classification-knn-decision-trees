@@ -1,0 +1,28 @@
+# Priority review • 22 December 2026
+
+**Decision.** Do not claim priority. The most specific contribution worth testing with specialists is the exact reduction of simultaneous adaptive certainty deadlines to a prefix order, with the additive shift and the examples separating notions of optimality. The one-group conflict is correct but follows from a small packing argument. A short proof does not establish that the statement has never been published.
+
+## What an earlier paper would have to imply
+
+For the single-group claim, it would suffice to give the two-coordinate lower envelope for a union of complete uniform hypergraphs. Calling the first goal detection, recall, or initial success and the second exact recovery, guessing, or complete search changes nothing. At the optimum the two required distributions are proportional to vertex counts and hyperedge counts. For the multi-group claim, it would suffice to show that a fixed order with additive capacity augmentation can track a weighted prefix optimum, together with the reduction from adaptive review to that order.
+
+| Prior result screened | Consequence for this manuscript |
+|---|---|
+| [Lidbetter 2013](https://doi.org/10.1137/120893938), abstract and initial model | Multiple hidden objects, randomized subsets and worst expected completion cost are established. The objectives here are event probabilities and the full discovery vector. The indexed theorem description does not state (1). |
+| [Lidbetter and Lin 2019](https://arxiv.org/abs/1710.05332), abstract | Search with multiple objects and locations is established. Distinguish a payment for failed inspections from the probability of flawless completion after K queries. |
+| [Marks and Zaman 2016](https://arxiv.org/abs/1608.08080), abstract | Drawing from several urns and ordering entire urns are precedents. A single target and the time until locating it do not determine all intermediate discovery deadlines. |
+| [Lidbetter and Lin, hypergraph search](https://arxiv.org/abs/1903.12231), abstract | There the searcher chooses a hyperedge and traps can erase rewards. Here the hidden positive set is a hyperedge and hits are beneficial. The shared word “hypergraph” is insufficient for a collision. |
+| [Gale 1957, feasibility theorem](https://msp.org/pjm/1957/7-2/pjm-v7-n2-p04-p.pdf) | At optimal completion, type c has supply M(c)/S and can send it only to groups in its support. A proposed first marginal p is attainable precisely when each collection of types has total supply at most the p mass of its union of supports. This is an ordinary network-flow consequence. Formula (4) adds first-hit inequalities. No new flow or LP duality theorem is claimed. |
+| [Disser, Klimm, Megow and Stiller 2017](https://doi.org/10.1137/16M1070049), abstract pp. 1477–1478 | A universal sequence is established. Their policy can discard an oversized item and continue. Our adverse path pays an entire group's negative count before gaining any positives from it. A prefix cannot skip an unfinished group at no cost. |
+| [Bernstein et al., General Bounds for Incremental Maximization](https://doi.org/10.4230/LIPIcs.ICALP.2017.43), introduction | One ordering for many capacities predates this application. Comparing the ratio at all cardinalities is related to simultaneous deadlines. |
+| [Disser, Klimm, Lutz and Weckbecker](https://www2.mathematik.tu-darmstadt.de/~disser/pdfs/DisserKlimmLutzWeckbecker24.pdf), problem (P), §1 and Theorem 1.6 | **Closest overlap.** Their weighted prefix maximization includes our additive reward function. Theorem 1.6 controls a multiplicative competitive ratio for a function class. The current zero-delay question is its per-instance ratio-one specialization after removal of cost-free items. The nonzero delay compares capacities horizontally instead. We did not locate our exact adaptive reduction or the stated classification in the passages checked. |
+
+## Direct equivalence test
+
+For a chosen order π, let Vπ(c) be its prefix value with capacity c and V(c) the offline optimum. Let Hπ and H be their lower inverses, defined by first budget attaining rank r. Then Hπ(r) ≤ H(r)+δ for every rank if and only if Vπ(c+δ) ≥ V(c) for every c. Substitute r = V(c) in one direction, excluding zero, and c = H(r) in the other. This proves that the scheduling part is a previously studied optimization model with a different loss. The no-delay criterion follows by testing adjacent inversions. The novelty risk is correspondingly high. The recurrence is a standard subset dynamic program once the order reduction is known.
+
+## Search coverage and limitations
+
+Queries combined multiple hidden objects, budgeted discrete search, grouped placements, Pareto frontier, first and last discovery, multiple urns without replacement, fractional orientation, hypergraph inspection, supply and demand, incremental covering, universal knapsack, nested optimum, inverse minimization, additive regret and prefix augmentation. Searches included indexed papers, arXiv records, publisher abstracts and accessible full texts. The table identifies the depth of comparison. Earlier [Phase 8](../phase8/PRIORITY.md) and [Phase 7](../phase7/PRIORITY.md) screens address the information extension.
+
+A missed result on nested optimal covers, simultaneous approximation or sequencing could subsume the classification. The search did not include a systematic review of all subscription indexes, unpublished work, or independent confirmation by a search-games specialist. Publication priority, external peer review and clinical usefulness are three separate unresolved questions.
