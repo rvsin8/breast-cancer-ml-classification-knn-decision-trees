@@ -36,3 +36,7 @@ Could a cytopathologist identify a plausible reason for shared errors from the a
 ## External validation plan
 
 Before testing elsewhere, freeze the feature definitions, preprocessing, fitted models and thresholds. Seek an independent institution with comparable aspiration procedures, nuclear measurement methods, all 30 features and reference diagnoses for both classes. Verify governance, provenance and absence of overlap. A repackaged Wisconsin dataset is ineligible. Compare logistic regression with averaging at matched review budgets, report uncertainty intervals and audit residual misses. This dashboard does not accept patient data. No clinical or demographic generalization is established.
+
+## Follow-up study
+
+[Repeated errors, review workload and literature audit](AUDIT.md)
