@@ -1,0 +1,5 @@
+Profiles, mixed profiles, mixed records, mixed malignant 424 63 264 155
+Reviews, minimax errors, decimal 0 78 78.0
+Reviews, minimax errors, decimal 29 127/2 63.5
+Reviews, minimax errors, decimal 58 409/8 51.125
+Reviews, minimax errors, decimal 100 37 37.0
