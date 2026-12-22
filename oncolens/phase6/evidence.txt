@@ -1,0 +1,28 @@
+Review density [[178, 632], [88, 327]] fraction [0.2198 0.212 ]
+SignificanceResult(statistic=np.float64(1.046569332566168), pvalue=np.float64(0.770223002524911))
+Interval grade [[30, 69], [109, 253], [78, 233]] fraction [0.303  0.3011 0.2508]
+(np.float64(2.3651217144773957), np.float64(0.3064928483249761), 2)
+Erlangen 0.2 kmeans3 one / all / median malignant / median concentration tail 24 1 16.5 0.8006552157006828
+Erlangen 0.2 kmeans4 one / all / median malignant / median concentration tail 0 6 16.5 0.4307216015928896
+seed zero 0=0/4;2=11/91;3=7/106
+Erlangen 0.2 kmeans6 one / all / median malignant / median concentration tail 0 1 16.5 0.4991801899424706
+Erlangen 0.2 pc_quartile one / all / median malignant / median concentration tail 0 13 16.5 0.13182264965576368
+seed zero 0=6/51;1=8/50;2=3/50;3=1/50
+Erlangen 0.5 kmeans3 one / all / median malignant / median concentration tail 0 30 69.5 0.9999999949084105
+Erlangen 0.5 kmeans4 one / all / median malignant / median concentration tail 0 30 69.5 0.9999904345298648
+seed zero 0=16/45;1=9/11;2=22/165;3=20/173
+Erlangen 0.5 kmeans6 one / all / median malignant / median concentration tail 0 29 69.5 0.9999960866444295
+Erlangen 0.5 pc_quartile one / all / median malignant / median concentration tail 0 30 69.5 8.947953979080384e-09
+seed zero 0=37/99;1=16/98;2=10/99;3=4/98
+Wisconsin 0.2 kmeans3 one / all / median malignant / median concentration tail 30 0 4.0 0.7529566048969742
+Wisconsin 0.2 kmeans4 one / all / median malignant / median concentration tail 30 0 4.0 0.7628454694777251
+seed zero 0=0/22;1=4/308
+Wisconsin 0.2 kmeans6 one / all / median malignant / median concentration tail 11 0 4.0 0.5697515095397361
+Wisconsin 0.2 pc_quartile one / all / median malignant / median concentration tail 9 0 4.0 0.19883287628090623
+seed zero 0=0/83;1=0/82;2=3/83;3=1/82
+Wisconsin 0.5 kmeans3 one / all / median malignant / median concentration tail 1 29 14.5 0.8281489018738354
+Wisconsin 0.5 kmeans4 one / all / median malignant / median concentration tail 1 29 14.5 0.8384718656044918
+seed zero 0=1/35;1=13/334
+Wisconsin 0.5 kmeans6 one / all / median malignant / median concentration tail 0 4 14.5 0.6436189314883312
+Wisconsin 0.5 pc_quartile one / all / median malignant / median concentration tail 0 0 14.5 0.000671542368657
+seed zero 0=0/93;1=1/92;2=3/92;3=10/92

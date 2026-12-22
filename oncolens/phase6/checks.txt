@@ -1,0 +1,6 @@
+known, binary, unordered [1125, 840, 745]
+(3, 5, 7) 1 [3, 5, 6, 7, 10, 12, 15]
+(3, 5, 7) 4 [3, 7, 8, 9, 12, 14, 15]
+(3, 5, 7) 23 [9, 10, 11, 12, 13, 14, 15]
+Transcript entries tested 11880
+Two-sided joint deadline certificates 279
