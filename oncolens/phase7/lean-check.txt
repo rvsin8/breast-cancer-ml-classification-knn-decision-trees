@@ -1,0 +1,42 @@
+Lean 4.28.0-pre wasm32-unknown-emscripten commit 38f3c0c45b8df6da2652faff6dcaa15afb5a6981
+Independent runs, -j1 -DElab.async=false. Selected output and SHA-256 below. Both exited 0.
+cb69365a6c587743b94e6405409f1852774050e9d220d9515829d7710d4f3612  Minimax.lean
+4d77dbc8d1970bbc5dae0cc8f8572747350f13411d138fddf36f3ffc6ce626dc  Advice.lean
+Review.arbitraryGroups {I G : Type} (members : G → List I) (countOK : (G → Nat) → Prop) (r b : Nat) :
+  feasible (fun w i => w i) (fun w => countOK fun g => count w (members g)) (fun i => ∃ g, i ∈ members g) r b ↔
+    ∃ p,
+      Legal (fun i => ∃ g, i ∈ members g) b p ∧
+        ∀ (w : I → Bool), (countOK fun g => count w (members g)) → r ≤ hits (fun v i => v i) w p
+Review.jointBudget {I W : Type} (label : W → I → Bool) (free : I → Prop) (S : W → Prop) (u : List Bool → Nat)
+  (b m a d : Nat) :
+  (∃ f, frontier label free u b m f ∧ ∀ (w : W), S w → m * a ≤ d * f w) ↔
+    ∃ ps, ps.length = m ∧ validMix free b ps ∧ ∀ (w : W), S w → m * a ≤ d * payoff label u w ps
+Review.ceiling {I W : Type} [DecidableEq I] (items : List I) (label : W → I → Bool) (ws : List W) (ne : ws ≠ [])
+  (u : List Bool → Nat) (b : Nat) (ps : List (Plan I)) (h : validMix (can items fun x => true) b ps) :
+  ∃ w, w ∈ ws ∧ ws.length * payoff label u w ps ≤ ps.length * opt items label ws (fun x => true) (fun x => u) b
+Review.exactSix :
+  (∀ (ps : List (Plan Nat)),
+      validMix (can cases6 fun x => true) 3 ps → ∃ w, w ∈ cases6 ∧ 2 * payoff signal6 both w ps ≤ ps.length) ∧
+    validMix (can cases6 fun x => true) 3 twoPlans ∧
+      ∀ (w : Nat), w ∈ cases6 → 2 * payoff signal6 both w twoPlans = twoPlans.length
+Review.adaptiveSix :
+  (∀ (ps : List (Plan Nat)),
+      validMix (can cases6 fun x => true) 4 ps → ∃ w, w ∈ cases6 ∧ 6 * payoff signal6 both4 w ps ≤ ps.length * 5) ∧
+    validMix (can cases6 fun x => true) 4 cycling ∧ ∀ (w : Nat), w ∈ cases6 → payoff signal6 both4 w cycling = 5
+Review.valueAll {I W G : Type} [DecidableEq I] (items : List I) (label : W → I → Bool) (ws : List W) (ne : ws ≠ [])
+  (u : List Bool → Nat) (b : Nat) (gs : List G) (actions : G → I → I) (act : G → W → W)
+  (inj : ∀ (g : G) (i j : I), actions g i = actions g j → i = j)
+  (closed : ∀ (g : G) (i : I), i ∈ items → actions g i ∈ items)
+  (compat : ∀ (g : G) (w : W) (i : I), label w (actions g i) = label (act g w) i)
+  (orbit : ∀ (w : W), w ∈ ws → (List.map (fun g => act g w) gs).Perm ws) :
+  have free := can items fun x => true;
+  have v := opt items label ws (fun x => true) (fun x => u) b;
+  (∀ (ps : List (Plan I)), validMix free b ps → ∃ w, w ∈ ws ∧ ws.length * payoff label u w ps ≤ ps.length * v) ∧
+    ∃ ps, ps.length = gs.length ∧ validMix free b ps ∧ ∀ (w : W), w ∈ ws → payoff label u w ps = v
+[DEBUG:N] Reporting complete, hasErrors = false
+[DEBUG:K] runFrontend completed, env? = true
+Review.advice {I W M : Type} (label : W → I → Bool) (free : I → Prop) (b : Nat) :
+  (∃ policy, (∀ (m : M), Legal free b (policy m)) ∧ ∀ (w : W), ∃ m, 0 < hits label w (policy m)) ↔
+    ∃ blocks, (∀ (m : M), clean free (blocks m) ∧ (blocks m).length ≤ b) ∧ ∀ (w : W), ∃ m, covers label w (blocks m)
+[DEBUG:N] Reporting complete, hasErrors = false
+[DEBUG:K] runFrontend completed, env? = true
