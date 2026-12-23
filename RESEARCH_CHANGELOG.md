@@ -1,0 +1,18 @@
+# Research changelog
+
+- **Audit documentation:** Added `RESEARCH_AUDIT.md`,
+  `THEOREM_VERIFICATION.md`, `LEAN_STATUS.md`, `CLINICAL_VALIDATION.md`,
+  `NOVELTY_REVIEW.md`, `EXPERIMENT_LOG.md`, and `NEXT_STEPS.md`.
+- **Evidence boundaries:** Recorded notebook methods and saved confusion
+  matrices, independently checked their exact arithmetic, and reran the
+  original holdout pipeline against the packaged WDBC copy with matching
+  matrices.
+- **Limitations:** Documented missing original CSV and its provenance,
+  unpinned notebook environment, unavailable Lean toolchain, lack of
+  independent clinical data, and failed external literature access. No source
+  data, original notebook, proof, or manuscript was altered.
+- **Reproducibility repair:** Added a pinned scikit-learn requirement,
+  repeated-stratified-CV runner with optional source CSV and packaged WDBC
+  fallback, calibration/error metrics, bootstrap intervals, focused tests, and
+  usage docs. The runner and tests completed successfully in a temporary
+  environment; the original CSV remains absent.

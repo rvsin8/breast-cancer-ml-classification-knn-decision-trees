@@ -1,0 +1,121 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+from sklearn.metrics import confusion_matrix
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.tree import DecisionTreeClassifier
+
+from experiments.repeated_cv import (
+    evaluate_predictions,
+    load_wdbc_csv,
+    load_sklearn_wdbc,
+    run_experiment,
+)
+
+
+class CsvInputTests(unittest.TestCase):
+    def test_packaged_dataset_has_expected_shape_and_class_counts(self):
+        x, y, names, metadata = load_sklearn_wdbc()
+        self.assertEqual(x.shape, (569, 30))
+        self.assertEqual(len(names), 30)
+        self.assertEqual(int(np.sum(y == 0)), 357)
+        self.assertEqual(int(np.sum(y == 1)), 212)
+        self.assertEqual(metadata["kind"], "scikit-learn packaged dataset")
+
+    def test_maps_labels_and_excludes_identifier_and_empty_column(self):
+        content = (
+            "id,diagnosis,feature_a,feature_b,Unnamed: 32\n"
+            "p1,M,1.5,2.5,\n"
+            "p2,B,3.5,4.5,\n"
+            "p3,1,5.5,6.5,\n"
+            "p4,0,7.5,8.5,\n"
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "data.csv"
+            path.write_text(content, encoding="utf-8")
+            x, y, names, metadata = load_wdbc_csv(path)
+
+        np.testing.assert_array_equal(y, [1, 0, 1, 0])
+        np.testing.assert_array_equal(x, [[1.5, 2.5], [3.5, 4.5], [5.5, 6.5], [7.5, 8.5]])
+        self.assertEqual(names, ["feature_a", "feature_b"])
+        self.assertEqual(len(metadata["sha256_raw_file"]), 64)
+        self.assertEqual(len(metadata["sha256_canonical_data"]), 64)
+
+    def test_rejects_missing_feature_values(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "data.csv"
+            path.write_text("diagnosis,feature_a\nM,\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Invalid numeric value"):
+                load_wdbc_csv(path)
+
+
+class PredictionMetricTests(unittest.TestCase):
+    def test_confident_false_negative_is_counted_separately(self):
+        y = np.array([1, 1, 0, 0])
+        pred = np.array([0, 1, 0, 1])
+        p_malignant = np.array([0.05, 0.95, 0.05, 0.95])
+        result = evaluate_predictions(y, pred, p_malignant)
+        self.assertEqual(result["fn"], 1)
+        self.assertEqual(result["confident_errors"]["0.8"]["error_count"], 2)
+        self.assertEqual(
+            result["confident_errors"]["0.8"]["malignant_false_negative_count"], 1
+        )
+        self.assertEqual(
+            result["confident_errors"]["0.8"]["malignant_false_negative_rate"], 0.5
+        )
+
+    def test_repeated_cv_produces_out_of_fold_metrics(self):
+        rng = np.random.default_rng(42)
+        y = np.array([0] * 30 + [1] * 30, dtype=np.int8)
+        x = rng.normal(size=(len(y), 4))
+        x[:, 0] += y * 1.5
+        result = run_experiment(
+            x,
+            y,
+            ["a", "b", "c", "d"],
+            {"kind": "unit-test fixture"},
+            n_splits=3,
+            n_repeats=2,
+            seed=42,
+            bootstrap_iterations=10,
+        )
+        self.assertEqual(result["dataset"]["n_rows"], 60)
+        self.assertEqual(len(result["metrics"]["knn"]["per_repeat"]), 2)
+        self.assertIn(
+            "malignant_sensitivity",
+            result["metrics"]["decision_tree"]["per_repeat"][0],
+        )
+        self.assertEqual(
+            len(
+                result["metrics"]["knn"][
+                    "repeat_1_oof_stratified_bootstrap_95pct_ci"
+                ]["accuracy"]
+            ),
+            2,
+        )
+
+    def test_original_holdout_reproduces_recorded_confusion_matrices(self):
+        x, y, _, _ = load_sklearn_wdbc()
+        x_train, x_test, y_train, y_test = train_test_split(
+            x, y, test_size=0.2, random_state=42, stratify=y
+        )
+        tree = DecisionTreeClassifier(random_state=42).fit(x_train, y_train)
+        scaler = StandardScaler().fit(x_train)
+        knn = KNeighborsClassifier(n_neighbors=5).fit(
+            scaler.transform(x_train), y_train
+        )
+
+        tree_matrix = confusion_matrix(y_test, tree.predict(x_test)).tolist()
+        knn_matrix = confusion_matrix(
+            y_test, knn.predict(scaler.transform(x_test))
+        ).tolist()
+        self.assertEqual(tree_matrix, [[68, 4], [4, 38]])
+        self.assertEqual(knn_matrix, [[71, 1], [4, 38]])
+
+
+if __name__ == "__main__":
+    unittest.main()
