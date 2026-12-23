@@ -1,5 +1,5 @@
 ### Objective
-Predict whether a breast tumor is malignant or benign using supervised machine learning. I built a machine learning project to predict whether a breast tumor is benign or malignant using real medical data. First, I loaded and explored the dataset, checked features and handled inputs and labels. Then I trained two supervised ML models: a Decision Tree and K-Nearest Neighbors (KNN). I split the data into training and testing sets and evaluated both models using accuracy, precision, recall, F1-score, and confusion matrices. KNN performed better after scaling the data, while the Decision Tree was easier to understand. This project shows how different models trade off performance vs explainability in real ML workflows.
+Explore supervised machine learning for classifying breast tumors as benign or malignant. The notebook fits a Decision Tree and K-Nearest Neighbors (KNN), then reports accuracy, precision, recall, F1-score, and confusion matrices from one stratified train/test split. Its saved confusion matrices have been reproduced from scikit-learn's packaged copy of the same named dataset, but the missing Kaggle CSV's exact identity remains unverified. These results do not establish clinical usefulness.
 
 ### Dataset
 Breast Cancer Wisconsin (Diagnostic) Dataset from Kaggle.
@@ -16,9 +16,45 @@ F1-score
 Confusion Matrix
 
 ### Key Findings
-KNN achieved higher accuracy after feature scaling.
-Decision Tree provided interpretability with slightly lower performance.
-Demonstrates the tradeoff between explainability and predictive power.
+The notebook's saved one-split output records 95.61% KNN accuracy versus
+92.98% for the tree; both have 90.48% malignant sensitivity. In a separate
+5-fold, 10-repeat run on scikit-learn's packaged WDBC data, mean accuracy was
+96.57% for KNN and 92.99% for the tree. These are exploratory internal results,
+not independent validation. The tree is structurally easier to inspect;
+interpretability and clinical utility have not been evaluated.
 
-### Tools
-Python, pandas, scikit-learn, matplotlib, seaborn
+### Reproducible evaluation
+
+The original notebook expects `data/data.csv`. To run it, restore that file
+from the original source and record its URL, version, license, and checksum.
+
+The repeated cross-validation runner can instead use scikit-learn's packaged
+copy of the Wisconsin Diagnostic dataset, avoiding an untracked CSV. This
+fallback is the same named source dataset, but its identity against the
+unavailable Kaggle CSV has not been checked. The pinned environment was tested
+with Python 3.12.3:
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python experiments/repeated_cv.py --repeats 10 --splits 5 \
+  --output results/repeated_cv.json
+```
+
+To evaluate a supplied CSV in the notebook's schema:
+
+```bash
+python experiments/repeated_cv.py --csv data/data.csv \
+  --repeats 10 --splits 5 --output results/repeated_cv.json
+```
+
+The runner reports out-of-fold sensitivity, specificity, precision, ROC-AUC,
+PR-AUC, Brier score, top-label expected calibration error, and errors at
+confidence thresholds 0.8 and 0.9. Scaling is fitted inside each training fold.
+It reports per-repeat variation and stratified bootstrap intervals for the
+first repeat's out-of-fold predictions; those intervals are conditional on
+the fitted fold models and do not capture full training-procedure uncertainty.
+There is no patient identifier in the packaged dataset, so these splits are
+not patient-group-aware. This is an experimental evaluation, not independent
+clinical validation.
