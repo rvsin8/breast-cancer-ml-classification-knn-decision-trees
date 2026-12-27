@@ -297,6 +297,19 @@ def run_experiment(
     if not np.all(np.isfinite(x)):
         raise ValueError("Features overflowed the float64 representation")
 
+    # Without a verified patient/group key, identical feature vectors must not
+    # be scattered across training and held-out folds (even if labels disagree).
+    duplicate_features = len(y) - len(np.unique(x, axis=0))
+    if duplicate_features:
+        raise ValueError(
+            f"Found {duplicate_features} duplicate feature rows; "
+            "resolve provenance or use a separately validated grouped protocol"
+        )
+    canonical = _fingerprint(x, y, feature_names)
+    if ("sha256_canonical_data" in dataset_metadata
+            and dataset_metadata["sha256_canonical_data"] != canonical):
+        raise ValueError("Dataset canonical fingerprint does not match inputs")
+
     splitter = RepeatedStratifiedKFold(
         n_splits=n_splits, n_repeats=n_repeats, random_state=seed
     )
@@ -389,6 +402,8 @@ def run_experiment(
     return {
         "dataset": {
             **dataset_metadata,
+            "sha256_canonical_data": canonical,
+            "exact_duplicate_feature_rows": duplicate_features,
             "n_rows": int(len(y)),
             "n_features": int(x.shape[1]),
             "feature_names": feature_names,
@@ -396,6 +411,7 @@ def run_experiment(
             "malignant_count": int(np.sum(y == 1)),
             "exact_duplicate_feature_label_rows": int(duplicate_rows),
             "patient_level_separation": "not established; no patient key available",
+            "duplicate_feature_policy": "reject identical feature rows; not a patient deduplication test",
         },
         "protocol": {
             "splitter": "RepeatedStratifiedKFold",

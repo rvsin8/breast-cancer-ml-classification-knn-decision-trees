@@ -113,6 +113,25 @@ class ExperimentInputTests(unittest.TestCase):
                     run_experiment(features, labels, names, {}, **(default | updates))
 
 
+    def test_duplicate_features_with_equal_or_conflicting_labels_fail_closed(self):
+        x = np.arange(24, dtype=float).reshape(12, 2)
+        y = np.array([0, 1] * 6)
+        for other in (1, 2):
+            duplicated = x.copy()
+            duplicated[other] = duplicated[0]
+            with self.subTest(other=other):
+                with self.assertRaisesRegex(ValueError, "duplicate feature rows"):
+                    run_experiment(duplicated, y, ["a", "b"], {},
+                                   n_splits=2, n_repeats=1, bootstrap_iterations=1)
+
+    def test_rejects_stale_dataset_fingerprint(self):
+        x = np.arange(24, dtype=float).reshape(12, 2)
+        y = np.array([0, 1] * 6)
+        with self.assertRaisesRegex(ValueError, "canonical fingerprint"):
+            run_experiment(x, y, ["a", "b"], {"sha256_canonical_data": "stale"},
+                           n_splits=2, n_repeats=1, bootstrap_iterations=1)
+
+
 class PredictionMetricTests(unittest.TestCase):
     def test_confident_false_negative_is_counted_separately(self):
         y = np.array([1, 1, 0, 0])
@@ -144,6 +163,8 @@ class PredictionMetricTests(unittest.TestCase):
             bootstrap_iterations=10,
         )
         self.assertEqual(result["dataset"]["n_rows"], 60)
+        self.assertEqual(result["dataset"]["exact_duplicate_feature_rows"], 0)
+        self.assertEqual(len(result["dataset"]["sha256_canonical_data"]), 64)
         self.assertEqual(len(result["metrics"]["knn"]["per_repeat"]), 2)
         self.assertIn(
             "malignant_sensitivity",
