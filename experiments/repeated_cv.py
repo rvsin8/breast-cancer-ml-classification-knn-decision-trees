@@ -165,6 +165,19 @@ def evaluate_predictions(
     y_pred: np.ndarray,
     probability_malignant: np.ndarray,
 ) -> dict[str, Any]:
+    y_true = np.asarray(y_true)
+    y_pred = np.asarray(y_pred)
+    probability_malignant = np.asarray(probability_malignant)
+    if (y_true.ndim != 1 or y_pred.shape != y_true.shape
+            or probability_malignant.shape != y_true.shape
+            or set(np.unique(y_true).tolist()) != {0, 1}
+            or not np.all(np.isin(y_pred, [0, 1]))):
+        raise ValueError("Metrics require aligned binary predictions and both classes")
+    if (probability_malignant.dtype.kind not in "iuf"
+            or not np.all(np.isfinite(probability_malignant))
+            or np.any(probability_malignant < 0)
+            or np.any(probability_malignant > 1)):
+        raise ValueError("Malignant probabilities must be finite and in [0, 1]")
     matrix = confusion_matrix(y_true, y_pred, labels=[0, 1])
     tn, fp, fn, tp = (int(value) for value in matrix.ravel())
     confidence = np.maximum(probability_malignant, 1.0 - probability_malignant)
@@ -321,17 +334,40 @@ def run_experiment(
     current_repeat = -1
     predictions: dict[str, np.ndarray] = {}
     probabilities: dict[str, np.ndarray] = {}
+    seen = np.zeros(len(y), dtype=bool)
+    split_count = 0
 
     for split_index, (train_indices, test_indices) in enumerate(splitter.split(x, y)):
+        split_count += 1
         repeat_index = split_index // n_splits
+        if repeat_index >= n_repeats:
+            raise RuntimeError("Splitter returned too many folds")
         if repeat_index != current_repeat:
             current_repeat = repeat_index
+            seen.fill(False)
             predictions = {
                 name: np.full(len(y), -1, dtype=np.int8) for name in models
             }
             probabilities = {
                 name: np.full(len(y), np.nan, dtype=np.float64) for name in models
             }
+
+        train_indices = np.asarray(train_indices)
+        test_indices = np.asarray(test_indices)
+        for indices in (train_indices, test_indices):
+            if (indices.ndim != 1 or indices.dtype.kind not in "iu"
+                    or not len(indices) or np.any(indices < 0)
+                    or np.any(indices >= len(y))
+                    or len(np.unique(indices)) != len(indices)):
+                raise RuntimeError("Invalid fold indices")
+        if (len(train_indices) + len(test_indices) != len(y)
+                or np.intersect1d(train_indices, test_indices).size):
+            raise RuntimeError("Train and test parts must partition every row")
+        if np.any(seen[test_indices]):
+            raise RuntimeError("A row appeared in multiple test folds of one repeat")
+        if len(train_indices) < 5 or len(np.unique(y[train_indices])) != 2:
+            raise RuntimeError("Training fold cannot fit the specified models")
+        seen[test_indices] = True
 
         estimators = {
             "decision_tree": DecisionTreeClassifier(random_state=seed),
@@ -352,6 +388,8 @@ def run_experiment(
 
         fold_index = (split_index % n_splits) + 1
         if fold_index == n_splits:
+            if not np.all(seen):
+                raise RuntimeError("Test folds did not cover all rows")
             for name in models:
                 if np.any(predictions[name] < 0) or np.any(
                     ~np.isfinite(probabilities[name])
@@ -363,6 +401,9 @@ def run_experiment(
                 oof_by_repeat[name].append(
                     (predictions[name].copy(), probabilities[name].copy())
                 )
+
+    if split_count != n_splits * n_repeats:
+        raise RuntimeError("Splitter returned too few folds")
 
     summaries: dict[str, Any] = {}
     for name in models:
@@ -415,6 +456,8 @@ def run_experiment(
         },
         "protocol": {
             "splitter": "RepeatedStratifiedKFold",
+            "verified_fold_count": split_count,
+            "fold_integrity": "disjoint train/test partitions; each row tested exactly once per repeat",
             "n_splits": n_splits,
             "n_repeats": n_repeats,
             "seed": seed,

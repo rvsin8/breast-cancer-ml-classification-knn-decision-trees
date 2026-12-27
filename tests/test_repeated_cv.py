@@ -2,6 +2,7 @@ import csv
 import hashlib
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import numpy as np
@@ -133,6 +134,36 @@ class ExperimentInputTests(unittest.TestCase):
 
 
 class PredictionMetricTests(unittest.TestCase):
+    def test_refuses_invalid_predictions_and_probabilities(self):
+        y = np.array([0, 1])
+        for pred, probs, message in (
+            ([0, 2], [0.1, 0.9], "binary"),
+            ([0, 1], [0.1], "aligned"),
+            ([0, 1], [np.nan, 0.9], "finite"),
+            ([0, 1], [0.1, 1.1], "finite"),
+        ):
+            with self.subTest(message=message):
+                with self.assertRaisesRegex(ValueError, message):
+                    evaluate_predictions(y, np.array(pred), np.array(probs))
+
+    def test_rejects_overlap_and_repeated_or_missing_test_folds(self):
+        x = np.arange(24, dtype=float).reshape(12, 2)
+        y = np.array([0, 1] * 6)
+        first = (np.arange(6, 12), np.arange(6))
+        second = (np.arange(6), np.arange(6, 12))
+        for folds, message in (
+            ([(np.arange(5, 11), np.arange(6)), second], "partition"),
+            ([first, first], "multiple test folds"),
+            ([first], "too few folds"),
+            ([first, second, first], "too many folds"),
+        ):
+            with self.subTest(message=message):
+                with patch("experiments.repeated_cv.RepeatedStratifiedKFold") as mocked:
+                    mocked.return_value.split.return_value = iter(folds)
+                    with self.assertRaisesRegex(RuntimeError, message):
+                        run_experiment(x, y, ["a", "b"], {}, n_splits=2,
+                                       n_repeats=1, bootstrap_iterations=1)
+
     def test_confident_false_negative_is_counted_separately(self):
         y = np.array([1, 1, 0, 0])
         pred = np.array([0, 1, 0, 1])
@@ -166,6 +197,7 @@ class PredictionMetricTests(unittest.TestCase):
         self.assertEqual(result["dataset"]["exact_duplicate_feature_rows"], 0)
         self.assertEqual(len(result["dataset"]["sha256_canonical_data"]), 64)
         self.assertEqual(len(result["metrics"]["knn"]["per_repeat"]), 2)
+        self.assertEqual(result["protocol"]["verified_fold_count"], 6)
         self.assertIn(
             "malignant_sensitivity",
             result["metrics"]["decision_tree"]["per_repeat"][0],
