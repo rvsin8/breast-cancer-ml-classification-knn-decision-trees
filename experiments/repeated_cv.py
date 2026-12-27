@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import math
 from pathlib import Path
@@ -61,10 +62,15 @@ def _fingerprint(features: np.ndarray, labels: np.ndarray, names: list[str]) -> 
 def load_wdbc_csv(path: Path) -> tuple[np.ndarray, np.ndarray, list[str], dict[str, Any]]:
     """Load the notebook's CSV schema without silently coercing bad/missing cells."""
     raw = path.read_bytes()
-    with path.open("r", encoding="utf-8-sig", newline="") as stream:
-        reader = csv.DictReader(stream)
+    # Parse the exact bytes whose receipt is recorded below.
+    with io.StringIO(raw.decode("utf-8-sig"), newline="") as stream:
+        reader = csv.DictReader(stream, strict=True)
         if reader.fieldnames is None or "diagnosis" not in reader.fieldnames:
             raise ValueError("CSV must have a 'diagnosis' column")
+        if any(not name.strip() for name in reader.fieldnames):
+            raise ValueError("CSV field names must be nonempty")
+        if len(set(reader.fieldnames)) != len(reader.fieldnames):
+            raise ValueError("CSV field names must be unique")
         feature_names = [
             name for name in reader.fieldnames
             if name not in {"id", "diagnosis", "Unnamed: 32"}
@@ -74,7 +80,12 @@ def load_wdbc_csv(path: Path) -> tuple[np.ndarray, np.ndarray, list[str], dict[s
 
         features: list[list[float]] = []
         labels: list[int] = []
-        for line_number, row in enumerate(reader, start=2):
+        for row in reader:
+            line_number = reader.line_num
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError(f"CSV field count mismatch on line {line_number}")
+            if (row.get("Unnamed: 32") or "").strip():
+                raise ValueError(f"Unexpected data in ignored column on line {line_number}")
             raw_label = (row.get("diagnosis") or "").strip()
             label_map = {"M": 1, "B": 0, "1": 1, "0": 0}
             if raw_label not in label_map:
@@ -99,6 +110,8 @@ def load_wdbc_csv(path: Path) -> tuple[np.ndarray, np.ndarray, list[str], dict[s
             features.append(values)
             labels.append(label_map[raw_label])
 
+    if not features:
+        raise ValueError("CSV has no data rows")
     x = np.asarray(features, dtype=np.float64)
     y = np.asarray(labels, dtype=np.int8)
     metadata = {

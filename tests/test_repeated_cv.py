@@ -1,3 +1,5 @@
+import csv
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -51,6 +53,37 @@ class CsvInputTests(unittest.TestCase):
             path.write_text("diagnosis,feature_a\nM,\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "Invalid numeric value"):
                 load_wdbc_csv(path)
+
+    def test_rejects_ambiguous_csv_structure(self):
+        cases = [
+            ("diagnosis,a,a\nM,1,2\n", "unique"),
+            ("diagnosis,\nM,1\n", "nonempty"),
+            ("diagnosis,a\nM,1,2\n", "count mismatch"),
+            ("diagnosis,a,b\nM,1\n", "count mismatch"),
+            ("diagnosis,a,Unnamed: 32\nM,1,unexpected\n", "ignored column"),
+            ("diagnosis,a\n", "no data rows"),
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "data.csv"
+            for content, message in cases:
+                with self.subTest(content=content):
+                    path.write_text(content, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, message):
+                        load_wdbc_csv(path)
+
+    def test_rejects_malformed_quoted_field_and_hashes_parsed_bytes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "data.csv"
+            path.write_text('diagnosis,a\nM,"1\n', encoding="utf-8")
+            with self.assertRaises(csv.Error):
+                load_wdbc_csv(path)
+            raw = b"\xef\xbb\xbfdiagnosis,a\r\nM,1\r\nB,2\r\n"
+            path.write_bytes(raw)
+            x, y, names, metadata = load_wdbc_csv(path)
+            np.testing.assert_array_equal(x, [[1], [2]])
+            np.testing.assert_array_equal(y, [1, 0])
+            self.assertEqual(names, ["a"])
+            self.assertEqual(metadata["sha256_raw_file"], hashlib.sha256(raw).hexdigest())
 
 
 class PredictionMetricTests(unittest.TestCase):
