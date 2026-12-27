@@ -86,6 +86,33 @@ class CsvInputTests(unittest.TestCase):
             self.assertEqual(metadata["sha256_raw_file"], hashlib.sha256(raw).hexdigest())
 
 
+class ExperimentInputTests(unittest.TestCase):
+    def test_rejects_invalid_api_inputs_before_training(self):
+        x = np.arange(24, dtype=float).reshape(12, 2)
+        y = np.array([0, 1] * 6)
+        default = {"n_splits": 2, "n_repeats": 1, "bootstrap_iterations": 1}
+        bad = [
+            (x, y[:, None], ["a", "b"], {}, "1-D"),
+            (x[:, :0], y, [], {}, "one feature"),
+            (x.astype(complex), y, ["a", "b"], {}, "finite"),
+            (np.full_like(x, np.inf), y, ["a", "b"], {}, "finite"),
+            (x, y.astype(float), ["a", "b"], {}, "integers"),
+            (x, y, ["a"], {}, "match columns"),
+            (x, y, ["a", "a"], {}, "unique"),
+            (x, y, ["a", " "], {}, "nonempty"),
+            (x, y, ["a", "b"], {"n_splits": 1}, "n_splits"),
+            (x, y, ["a", "b"], {"n_splits": 7}, "Each class"),
+            (x, y, ["a", "b"], {"n_repeats": 0}, "n_repeats"),
+            (x, y, ["a", "b"], {"bootstrap_iterations": False}, "bootstrap_iterations"),
+            (x, y, ["a", "b"], {"seed": -1}, "seed"),
+            (x[:8], y[:8], ["a", "b"], {}, "five training rows"),
+        ]
+        for features, labels, names, updates, message in bad:
+            with self.subTest(message=message):
+                with self.assertRaisesRegex(ValueError, message):
+                    run_experiment(features, labels, names, {}, **(default | updates))
+
+
 class PredictionMetricTests(unittest.TestCase):
     def test_confident_false_negative_is_counted_separately(self):
         y = np.array([1, 1, 0, 0])

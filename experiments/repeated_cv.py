@@ -262,14 +262,40 @@ def run_experiment(
     seed: int = 42,
     bootstrap_iterations: int = 1000,
 ) -> dict[str, Any]:
-    if x.ndim != 2 or len(x) != len(y):
-        raise ValueError("Features must be a 2-D matrix aligned with labels")
-    if set(np.unique(y).tolist()) != {0, 1}:
-        raise ValueError("Both classes are required and must be encoded as 0/1")
-    if len(y) < n_splits * 2:
-        raise ValueError("Not enough rows for the requested stratified folds")
-    if int(np.min(np.bincount(y, minlength=2))) < n_splits:
+    x = np.asarray(x)
+    y = np.asarray(y)
+    if x.ndim != 2 or y.ndim != 1 or len(x) != len(y):
+        raise ValueError("Features must be a 2-D matrix aligned with 1-D labels")
+    if not x.shape[1]:
+        raise ValueError("At least one feature is required")
+    if x.dtype.kind not in "iuf" or not np.all(np.isfinite(x)):
+        raise ValueError("Features must be real, finite numbers")
+    if y.dtype.kind not in "iu" or set(np.unique(y).tolist()) != {0, 1}:
+        raise ValueError("Both classes are required and must be integers 0/1")
+    if (len(feature_names) != x.shape[1]
+            or any(not isinstance(name, str) or not name.strip()
+                   for name in feature_names)
+            or len(set(feature_names)) != len(feature_names)):
+        raise ValueError("Feature names must be unique, nonempty and match columns")
+    for name, value, lower, upper in (
+        ("n_splits", n_splits, 2, None),
+        ("n_repeats", n_repeats, 1, None),
+        ("bootstrap_iterations", bootstrap_iterations, 1, None),
+        ("seed", seed, 0, 2**32 - 1),
+    ):
+        if (isinstance(value, (bool, np.bool_))
+                or not isinstance(value, (int, np.integer))
+                or value < lower or (upper is not None and value > upper)):
+            raise ValueError(f"Invalid {name}: {value!r}")
+    if int(np.min(np.bincount(y.astype(np.int8), minlength=2))) < n_splits:
         raise ValueError("Each class must have at least n_splits rows")
+    if len(y) - math.ceil(len(y) / n_splits) < 5:
+        raise ValueError("KNN requires at least five training rows in every fold")
+    # Metric and split functions receive a stable, explicit representation.
+    x = np.asarray(x, dtype=np.float64)
+    y = np.asarray(y, dtype=np.int8)
+    if not np.all(np.isfinite(x)):
+        raise ValueError("Features overflowed the float64 representation")
 
     splitter = RepeatedStratifiedKFold(
         n_splits=n_splits, n_repeats=n_repeats, random_state=seed
