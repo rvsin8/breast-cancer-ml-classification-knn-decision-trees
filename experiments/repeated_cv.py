@@ -9,6 +9,8 @@ import hashlib
 import io
 import json
 import math
+import os
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -300,6 +302,10 @@ def run_experiment(
                 or not isinstance(value, (int, np.integer))
                 or value < lower or (upper is not None and value > upper)):
             raise ValueError(f"Invalid {name}: {value!r}")
+    n_splits, n_repeats, bootstrap_iterations, seed = map(
+        int, (n_splits, n_repeats, bootstrap_iterations, seed)
+    )
+    feature_names = list(feature_names)
     if int(np.min(np.bincount(y.astype(np.int8), minlength=2))) < n_splits:
         raise ValueError("Each class must have at least n_splits rows")
     if len(y) - math.ceil(len(y) / n_splits) < 5:
@@ -485,6 +491,26 @@ def run_experiment(
     }
 
 
+def write_results(path: Path, results: dict[str, Any]) -> None:
+    """Replace a results file only after complete strict JSON serialization."""
+    payload = json.dumps(results, indent=2, allow_nan=False) + "\n"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=path.parent,
+            prefix=f".{path.name}.", suffix=".tmp", delete=False,
+        ) as stream:
+            temporary = Path(stream.name)
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -504,6 +530,8 @@ def main() -> None:
     if args.splits < 2 or args.repeats < 1 or args.bootstrap < 1:
         parser.error("--splits must be >=2; --repeats and --bootstrap must be >=1")
 
+    if args.csv and args.output and args.csv.resolve() == args.output.resolve():
+        parser.error("--output must not overwrite the input CSV")
     if args.csv:
         x, y, names, metadata = load_wdbc_csv(args.csv)
     else:
@@ -534,11 +562,7 @@ def main() -> None:
             print(f"    {metric}: {interval}")
 
     if args.output:
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(
-            json.dumps(results, indent=2, allow_nan=False) + "\n",
-            encoding="utf-8",
-        )
+        write_results(args.output, results)
         print(f"\nFull per-repeat results written to {args.output}")
 
 

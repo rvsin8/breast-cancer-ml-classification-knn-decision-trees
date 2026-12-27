@@ -1,5 +1,7 @@
 import csv
 import hashlib
+import json
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -17,6 +19,8 @@ from experiments.repeated_cv import (
     load_wdbc_csv,
     load_sklearn_wdbc,
     run_experiment,
+    main,
+    write_results,
 )
 
 
@@ -228,6 +232,41 @@ class PredictionMetricTests(unittest.TestCase):
         ).tolist()
         self.assertEqual(tree_matrix, [[68, 4], [4, 38]])
         self.assertEqual(knn_matrix, [[71, 1], [4, 38]])
+
+
+class ReportOutputTests(unittest.TestCase):
+    def test_successful_write_and_failures_preserve_previous_report(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "results.json"
+            write_results(path, {"metric": 0.5})
+            self.assertEqual(json.loads(path.read_text()), {"metric": 0.5})
+            with self.assertRaises(ValueError):
+                write_results(path, {"metric": float("nan")})
+            with patch("experiments.repeated_cv.os.replace", side_effect=OSError("disk")):
+                with self.assertRaisesRegex(OSError, "disk"):
+                    write_results(path, {"metric": 0.6})
+            self.assertEqual(json.loads(path.read_text()), {"metric": 0.5})
+            self.assertEqual(list(Path(directory).iterdir()), [path])
+
+    def test_numpy_configuration_scalars_serialize_to_strict_json(self):
+        x = np.arange(24, dtype=float).reshape(12, 2)
+        y = np.array([0, 1] * 6)
+        result = run_experiment(x, y, np.array(["a", "b"]), {},
+                                n_splits=np.int64(2), n_repeats=np.int64(1),
+                                bootstrap_iterations=np.int64(1), seed=np.int64(42))
+        self.assertEqual(json.loads(json.dumps(result, allow_nan=False))
+                         ["protocol"]["verified_fold_count"], 2)
+
+    def test_cli_cannot_overwrite_input_csv(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "data.csv"
+            path.write_text("diagnosis,a\nM,1\n", encoding="utf-8")
+            with patch.object(sys, "argv", ["repeated_cv.py", "--csv", str(path),
+                                            "--output", str(path)]):
+                with self.assertRaises(SystemExit) as exc:
+                    main()
+            self.assertEqual(exc.exception.code, 2)
+            self.assertEqual(path.read_text(), "diagnosis,a\nM,1\n")
 
 
 if __name__ == "__main__":
