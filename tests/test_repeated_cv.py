@@ -1,5 +1,10 @@
+import csv
+import hashlib
+import json
+import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import numpy as np
@@ -14,6 +19,8 @@ from experiments.repeated_cv import (
     load_wdbc_csv,
     load_sklearn_wdbc,
     run_experiment,
+    main,
+    write_results,
 )
 
 
@@ -52,8 +59,115 @@ class CsvInputTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Invalid numeric value"):
                 load_wdbc_csv(path)
 
+    def test_rejects_ambiguous_csv_structure(self):
+        cases = [
+            ("diagnosis,a,a\nM,1,2\n", "unique"),
+            ("diagnosis,\nM,1\n", "nonempty"),
+            ("diagnosis,a\nM,1,2\n", "count mismatch"),
+            ("diagnosis,a,b\nM,1\n", "count mismatch"),
+            ("diagnosis,a,Unnamed: 32\nM,1,unexpected\n", "ignored column"),
+            ("diagnosis,a\n", "no data rows"),
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "data.csv"
+            for content, message in cases:
+                with self.subTest(content=content):
+                    path.write_text(content, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, message):
+                        load_wdbc_csv(path)
+
+    def test_rejects_malformed_quoted_field_and_hashes_parsed_bytes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "data.csv"
+            path.write_text('diagnosis,a\nM,"1\n', encoding="utf-8")
+            with self.assertRaises(csv.Error):
+                load_wdbc_csv(path)
+            raw = b"\xef\xbb\xbfdiagnosis,a\r\nM,1\r\nB,2\r\n"
+            path.write_bytes(raw)
+            x, y, names, metadata = load_wdbc_csv(path)
+            np.testing.assert_array_equal(x, [[1], [2]])
+            np.testing.assert_array_equal(y, [1, 0])
+            self.assertEqual(names, ["a"])
+            self.assertEqual(metadata["sha256_raw_file"], hashlib.sha256(raw).hexdigest())
+
+
+class ExperimentInputTests(unittest.TestCase):
+    def test_rejects_invalid_api_inputs_before_training(self):
+        x = np.arange(24, dtype=float).reshape(12, 2)
+        y = np.array([0, 1] * 6)
+        default = {"n_splits": 2, "n_repeats": 1, "bootstrap_iterations": 1}
+        bad = [
+            (x, y[:, None], ["a", "b"], {}, "1-D"),
+            (x[:, :0], y, [], {}, "one feature"),
+            (x.astype(complex), y, ["a", "b"], {}, "finite"),
+            (np.full_like(x, np.inf), y, ["a", "b"], {}, "finite"),
+            (x, y.astype(float), ["a", "b"], {}, "integers"),
+            (x, y, ["a"], {}, "match columns"),
+            (x, y, ["a", "a"], {}, "unique"),
+            (x, y, ["a", " "], {}, "nonempty"),
+            (x, y, ["a", "b"], {"n_splits": 1}, "n_splits"),
+            (x, y, ["a", "b"], {"n_splits": 7}, "Each class"),
+            (x, y, ["a", "b"], {"n_repeats": 0}, "n_repeats"),
+            (x, y, ["a", "b"], {"bootstrap_iterations": False}, "bootstrap_iterations"),
+            (x, y, ["a", "b"], {"seed": -1}, "seed"),
+            (x[:8], y[:8], ["a", "b"], {}, "five training rows"),
+        ]
+        for features, labels, names, updates, message in bad:
+            with self.subTest(message=message):
+                with self.assertRaisesRegex(ValueError, message):
+                    run_experiment(features, labels, names, {}, **(default | updates))
+
+
+    def test_duplicate_features_with_equal_or_conflicting_labels_fail_closed(self):
+        x = np.arange(24, dtype=float).reshape(12, 2)
+        y = np.array([0, 1] * 6)
+        for other in (1, 2):
+            duplicated = x.copy()
+            duplicated[other] = duplicated[0]
+            with self.subTest(other=other):
+                with self.assertRaisesRegex(ValueError, "duplicate feature rows"):
+                    run_experiment(duplicated, y, ["a", "b"], {},
+                                   n_splits=2, n_repeats=1, bootstrap_iterations=1)
+
+    def test_rejects_stale_dataset_fingerprint(self):
+        x = np.arange(24, dtype=float).reshape(12, 2)
+        y = np.array([0, 1] * 6)
+        with self.assertRaisesRegex(ValueError, "canonical fingerprint"):
+            run_experiment(x, y, ["a", "b"], {"sha256_canonical_data": "stale"},
+                           n_splits=2, n_repeats=1, bootstrap_iterations=1)
+
 
 class PredictionMetricTests(unittest.TestCase):
+    def test_refuses_invalid_predictions_and_probabilities(self):
+        y = np.array([0, 1])
+        for pred, probs, message in (
+            ([0, 2], [0.1, 0.9], "binary"),
+            ([0, 1], [0.1], "aligned"),
+            ([0, 1], [np.nan, 0.9], "finite"),
+            ([0, 1], [0.1, 1.1], "finite"),
+        ):
+            with self.subTest(message=message):
+                with self.assertRaisesRegex(ValueError, message):
+                    evaluate_predictions(y, np.array(pred), np.array(probs))
+
+    def test_rejects_overlap_and_repeated_or_missing_test_folds(self):
+        x = np.arange(24, dtype=float).reshape(12, 2)
+        y = np.array([0, 1] * 6)
+        first = (np.arange(6, 12), np.arange(6))
+        second = (np.arange(6), np.arange(6, 12))
+        for folds, message in (
+            ([(np.arange(5, 11), np.arange(6)), second], "partition"),
+            ([first, first], "multiple test folds"),
+            ([first], "too few folds"),
+            ([first, second, first], "too many folds"),
+        ):
+            with self.subTest(message=message):
+                with patch("experiments.repeated_cv.RepeatedStratifiedKFold") as mocked:
+                    mocked.return_value.split.return_value = iter(folds)
+                    with self.assertRaisesRegex(RuntimeError, message):
+                        run_experiment(x, y, ["a", "b"], {}, n_splits=2,
+                                       n_repeats=1, bootstrap_iterations=1)
+
     def test_confident_false_negative_is_counted_separately(self):
         y = np.array([1, 1, 0, 0])
         pred = np.array([0, 1, 0, 1])
@@ -84,7 +198,10 @@ class PredictionMetricTests(unittest.TestCase):
             bootstrap_iterations=10,
         )
         self.assertEqual(result["dataset"]["n_rows"], 60)
+        self.assertEqual(result["dataset"]["exact_duplicate_feature_rows"], 0)
+        self.assertEqual(len(result["dataset"]["sha256_canonical_data"]), 64)
         self.assertEqual(len(result["metrics"]["knn"]["per_repeat"]), 2)
+        self.assertEqual(result["protocol"]["verified_fold_count"], 6)
         self.assertIn(
             "malignant_sensitivity",
             result["metrics"]["decision_tree"]["per_repeat"][0],
@@ -115,6 +232,41 @@ class PredictionMetricTests(unittest.TestCase):
         ).tolist()
         self.assertEqual(tree_matrix, [[68, 4], [4, 38]])
         self.assertEqual(knn_matrix, [[71, 1], [4, 38]])
+
+
+class ReportOutputTests(unittest.TestCase):
+    def test_successful_write_and_failures_preserve_previous_report(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "results.json"
+            write_results(path, {"metric": 0.5})
+            self.assertEqual(json.loads(path.read_text()), {"metric": 0.5})
+            with self.assertRaises(ValueError):
+                write_results(path, {"metric": float("nan")})
+            with patch("experiments.repeated_cv.os.replace", side_effect=OSError("disk")):
+                with self.assertRaisesRegex(OSError, "disk"):
+                    write_results(path, {"metric": 0.6})
+            self.assertEqual(json.loads(path.read_text()), {"metric": 0.5})
+            self.assertEqual(list(Path(directory).iterdir()), [path])
+
+    def test_numpy_configuration_scalars_serialize_to_strict_json(self):
+        x = np.arange(24, dtype=float).reshape(12, 2)
+        y = np.array([0, 1] * 6)
+        result = run_experiment(x, y, np.array(["a", "b"]), {},
+                                n_splits=np.int64(2), n_repeats=np.int64(1),
+                                bootstrap_iterations=np.int64(1), seed=np.int64(42))
+        self.assertEqual(json.loads(json.dumps(result, allow_nan=False))
+                         ["protocol"]["verified_fold_count"], 2)
+
+    def test_cli_cannot_overwrite_input_csv(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "data.csv"
+            path.write_text("diagnosis,a\nM,1\n", encoding="utf-8")
+            with patch.object(sys, "argv", ["repeated_cv.py", "--csv", str(path),
+                                            "--output", str(path)]):
+                with self.assertRaises(SystemExit) as exc:
+                    main()
+            self.assertEqual(exc.exception.code, 2)
+            self.assertEqual(path.read_text(), "diagnosis,a\nM,1\n")
 
 
 if __name__ == "__main__":

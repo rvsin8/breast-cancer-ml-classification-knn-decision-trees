@@ -58,3 +58,22 @@ the fitted fold models and do not capture full training-procedure uncertainty.
 There is no patient identifier in the packaged dataset, so these splits are
 not patient-group-aware. This is an experimental evaluation, not independent
 clinical validation.
+
+
+### Evaluation integrity checks
+
+The runner validates the CSV header and row widths before training and parses
+the exact input bytes used for the SHA-256 receipt. It refuses contradictory
+metadata fingerprints, nonfinite features, invalid fold settings and exact
+duplicate feature vectors (including vectors with conflicting labels). It
+checks train/test disjointness and one held-out prediction per row per repeat,
+then writes strict JSON through an atomic replacement. Duplicate rejection
+does **not** establish patient-level independence; distinct feature vectors
+can still originate from the same patient. The evidence remains internal to
+the named dataset and is not intended for clinical use.
+
+Run the regression suite with the pinned environment:
+
+```bash
+python -m unittest discover -s tests -v
+```

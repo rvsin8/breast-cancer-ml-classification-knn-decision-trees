@@ -6,8 +6,11 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import math
+import os
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -61,10 +64,15 @@ def _fingerprint(features: np.ndarray, labels: np.ndarray, names: list[str]) -> 
 def load_wdbc_csv(path: Path) -> tuple[np.ndarray, np.ndarray, list[str], dict[str, Any]]:
     """Load the notebook's CSV schema without silently coercing bad/missing cells."""
     raw = path.read_bytes()
-    with path.open("r", encoding="utf-8-sig", newline="") as stream:
-        reader = csv.DictReader(stream)
+    # Parse the exact bytes whose receipt is recorded below.
+    with io.StringIO(raw.decode("utf-8-sig"), newline="") as stream:
+        reader = csv.DictReader(stream, strict=True)
         if reader.fieldnames is None or "diagnosis" not in reader.fieldnames:
             raise ValueError("CSV must have a 'diagnosis' column")
+        if any(not name.strip() for name in reader.fieldnames):
+            raise ValueError("CSV field names must be nonempty")
+        if len(set(reader.fieldnames)) != len(reader.fieldnames):
+            raise ValueError("CSV field names must be unique")
         feature_names = [
             name for name in reader.fieldnames
             if name not in {"id", "diagnosis", "Unnamed: 32"}
@@ -74,7 +82,12 @@ def load_wdbc_csv(path: Path) -> tuple[np.ndarray, np.ndarray, list[str], dict[s
 
         features: list[list[float]] = []
         labels: list[int] = []
-        for line_number, row in enumerate(reader, start=2):
+        for row in reader:
+            line_number = reader.line_num
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError(f"CSV field count mismatch on line {line_number}")
+            if (row.get("Unnamed: 32") or "").strip():
+                raise ValueError(f"Unexpected data in ignored column on line {line_number}")
             raw_label = (row.get("diagnosis") or "").strip()
             label_map = {"M": 1, "B": 0, "1": 1, "0": 0}
             if raw_label not in label_map:
@@ -99,6 +112,8 @@ def load_wdbc_csv(path: Path) -> tuple[np.ndarray, np.ndarray, list[str], dict[s
             features.append(values)
             labels.append(label_map[raw_label])
 
+    if not features:
+        raise ValueError("CSV has no data rows")
     x = np.asarray(features, dtype=np.float64)
     y = np.asarray(labels, dtype=np.int8)
     metadata = {
@@ -152,6 +167,19 @@ def evaluate_predictions(
     y_pred: np.ndarray,
     probability_malignant: np.ndarray,
 ) -> dict[str, Any]:
+    y_true = np.asarray(y_true)
+    y_pred = np.asarray(y_pred)
+    probability_malignant = np.asarray(probability_malignant)
+    if (y_true.ndim != 1 or y_pred.shape != y_true.shape
+            or probability_malignant.shape != y_true.shape
+            or set(np.unique(y_true).tolist()) != {0, 1}
+            or not np.all(np.isin(y_pred, [0, 1]))):
+        raise ValueError("Metrics require aligned binary predictions and both classes")
+    if (probability_malignant.dtype.kind not in "iuf"
+            or not np.all(np.isfinite(probability_malignant))
+            or np.any(probability_malignant < 0)
+            or np.any(probability_malignant > 1)):
+        raise ValueError("Malignant probabilities must be finite and in [0, 1]")
     matrix = confusion_matrix(y_true, y_pred, labels=[0, 1])
     tn, fp, fn, tp = (int(value) for value in matrix.ravel())
     confidence = np.maximum(probability_malignant, 1.0 - probability_malignant)
@@ -249,14 +277,57 @@ def run_experiment(
     seed: int = 42,
     bootstrap_iterations: int = 1000,
 ) -> dict[str, Any]:
-    if x.ndim != 2 or len(x) != len(y):
-        raise ValueError("Features must be a 2-D matrix aligned with labels")
-    if set(np.unique(y).tolist()) != {0, 1}:
-        raise ValueError("Both classes are required and must be encoded as 0/1")
-    if len(y) < n_splits * 2:
-        raise ValueError("Not enough rows for the requested stratified folds")
-    if int(np.min(np.bincount(y, minlength=2))) < n_splits:
+    x = np.asarray(x)
+    y = np.asarray(y)
+    if x.ndim != 2 or y.ndim != 1 or len(x) != len(y):
+        raise ValueError("Features must be a 2-D matrix aligned with 1-D labels")
+    if not x.shape[1]:
+        raise ValueError("At least one feature is required")
+    if x.dtype.kind not in "iuf" or not np.all(np.isfinite(x)):
+        raise ValueError("Features must be real, finite numbers")
+    if y.dtype.kind not in "iu" or set(np.unique(y).tolist()) != {0, 1}:
+        raise ValueError("Both classes are required and must be integers 0/1")
+    if (len(feature_names) != x.shape[1]
+            or any(not isinstance(name, str) or not name.strip()
+                   for name in feature_names)
+            or len(set(feature_names)) != len(feature_names)):
+        raise ValueError("Feature names must be unique, nonempty and match columns")
+    for name, value, lower, upper in (
+        ("n_splits", n_splits, 2, None),
+        ("n_repeats", n_repeats, 1, None),
+        ("bootstrap_iterations", bootstrap_iterations, 1, None),
+        ("seed", seed, 0, 2**32 - 1),
+    ):
+        if (isinstance(value, (bool, np.bool_))
+                or not isinstance(value, (int, np.integer))
+                or value < lower or (upper is not None and value > upper)):
+            raise ValueError(f"Invalid {name}: {value!r}")
+    n_splits, n_repeats, bootstrap_iterations, seed = map(
+        int, (n_splits, n_repeats, bootstrap_iterations, seed)
+    )
+    feature_names = list(feature_names)
+    if int(np.min(np.bincount(y.astype(np.int8), minlength=2))) < n_splits:
         raise ValueError("Each class must have at least n_splits rows")
+    if len(y) - math.ceil(len(y) / n_splits) < 5:
+        raise ValueError("KNN requires at least five training rows in every fold")
+    # Metric and split functions receive a stable, explicit representation.
+    x = np.asarray(x, dtype=np.float64)
+    y = np.asarray(y, dtype=np.int8)
+    if not np.all(np.isfinite(x)):
+        raise ValueError("Features overflowed the float64 representation")
+
+    # Without a verified patient/group key, identical feature vectors must not
+    # be scattered across training and held-out folds (even if labels disagree).
+    duplicate_features = len(y) - len(np.unique(x, axis=0))
+    if duplicate_features:
+        raise ValueError(
+            f"Found {duplicate_features} duplicate feature rows; "
+            "resolve provenance or use a separately validated grouped protocol"
+        )
+    canonical = _fingerprint(x, y, feature_names)
+    if ("sha256_canonical_data" in dataset_metadata
+            and dataset_metadata["sha256_canonical_data"] != canonical):
+        raise ValueError("Dataset canonical fingerprint does not match inputs")
 
     splitter = RepeatedStratifiedKFold(
         n_splits=n_splits, n_repeats=n_repeats, random_state=seed
@@ -269,17 +340,40 @@ def run_experiment(
     current_repeat = -1
     predictions: dict[str, np.ndarray] = {}
     probabilities: dict[str, np.ndarray] = {}
+    seen = np.zeros(len(y), dtype=bool)
+    split_count = 0
 
     for split_index, (train_indices, test_indices) in enumerate(splitter.split(x, y)):
+        split_count += 1
         repeat_index = split_index // n_splits
+        if repeat_index >= n_repeats:
+            raise RuntimeError("Splitter returned too many folds")
         if repeat_index != current_repeat:
             current_repeat = repeat_index
+            seen.fill(False)
             predictions = {
                 name: np.full(len(y), -1, dtype=np.int8) for name in models
             }
             probabilities = {
                 name: np.full(len(y), np.nan, dtype=np.float64) for name in models
             }
+
+        train_indices = np.asarray(train_indices)
+        test_indices = np.asarray(test_indices)
+        for indices in (train_indices, test_indices):
+            if (indices.ndim != 1 or indices.dtype.kind not in "iu"
+                    or not len(indices) or np.any(indices < 0)
+                    or np.any(indices >= len(y))
+                    or len(np.unique(indices)) != len(indices)):
+                raise RuntimeError("Invalid fold indices")
+        if (len(train_indices) + len(test_indices) != len(y)
+                or np.intersect1d(train_indices, test_indices).size):
+            raise RuntimeError("Train and test parts must partition every row")
+        if np.any(seen[test_indices]):
+            raise RuntimeError("A row appeared in multiple test folds of one repeat")
+        if len(train_indices) < 5 or len(np.unique(y[train_indices])) != 2:
+            raise RuntimeError("Training fold cannot fit the specified models")
+        seen[test_indices] = True
 
         estimators = {
             "decision_tree": DecisionTreeClassifier(random_state=seed),
@@ -300,6 +394,8 @@ def run_experiment(
 
         fold_index = (split_index % n_splits) + 1
         if fold_index == n_splits:
+            if not np.all(seen):
+                raise RuntimeError("Test folds did not cover all rows")
             for name in models:
                 if np.any(predictions[name] < 0) or np.any(
                     ~np.isfinite(probabilities[name])
@@ -311,6 +407,9 @@ def run_experiment(
                 oof_by_repeat[name].append(
                     (predictions[name].copy(), probabilities[name].copy())
                 )
+
+    if split_count != n_splits * n_repeats:
+        raise RuntimeError("Splitter returned too few folds")
 
     summaries: dict[str, Any] = {}
     for name in models:
@@ -350,6 +449,8 @@ def run_experiment(
     return {
         "dataset": {
             **dataset_metadata,
+            "sha256_canonical_data": canonical,
+            "exact_duplicate_feature_rows": duplicate_features,
             "n_rows": int(len(y)),
             "n_features": int(x.shape[1]),
             "feature_names": feature_names,
@@ -357,9 +458,12 @@ def run_experiment(
             "malignant_count": int(np.sum(y == 1)),
             "exact_duplicate_feature_label_rows": int(duplicate_rows),
             "patient_level_separation": "not established; no patient key available",
+            "duplicate_feature_policy": "reject identical feature rows; not a patient deduplication test",
         },
         "protocol": {
             "splitter": "RepeatedStratifiedKFold",
+            "verified_fold_count": split_count,
+            "fold_integrity": "disjoint train/test partitions; each row tested exactly once per repeat",
             "n_splits": n_splits,
             "n_repeats": n_repeats,
             "seed": seed,
@@ -387,6 +491,26 @@ def run_experiment(
     }
 
 
+def write_results(path: Path, results: dict[str, Any]) -> None:
+    """Replace a results file only after complete strict JSON serialization."""
+    payload = json.dumps(results, indent=2, allow_nan=False) + "\n"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=path.parent,
+            prefix=f".{path.name}.", suffix=".tmp", delete=False,
+        ) as stream:
+            temporary = Path(stream.name)
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -406,6 +530,8 @@ def main() -> None:
     if args.splits < 2 or args.repeats < 1 or args.bootstrap < 1:
         parser.error("--splits must be >=2; --repeats and --bootstrap must be >=1")
 
+    if args.csv and args.output and args.csv.resolve() == args.output.resolve():
+        parser.error("--output must not overwrite the input CSV")
     if args.csv:
         x, y, names, metadata = load_wdbc_csv(args.csv)
     else:
@@ -436,11 +562,7 @@ def main() -> None:
             print(f"    {metric}: {interval}")
 
     if args.output:
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(
-            json.dumps(results, indent=2, allow_nan=False) + "\n",
-            encoding="utf-8",
-        )
+        write_results(args.output, results)
         print(f"\nFull per-repeat results written to {args.output}")
 
 
