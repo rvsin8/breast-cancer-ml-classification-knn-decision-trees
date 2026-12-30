@@ -1,3 +1,7 @@
+# Breast Cancer Wisconsin: exploratory classifier comparison
+
+[Read the model and data card](MODEL_CARD.md) for intended use, split limitations and the validation boundary.
+
 ### Objective
 Explore supervised machine learning for classifying breast tumors as benign or malignant. The notebook fits a Decision Tree and K-Nearest Neighbors (KNN), then reports accuracy, precision, recall, F1-score, and confusion matrices from one stratified train/test split. Its saved confusion matrices have been reproduced from scikit-learn's packaged copy of the same named dataset, but the missing Kaggle CSV's exact identity remains unverified. These results do not establish clinical usefulness.
 

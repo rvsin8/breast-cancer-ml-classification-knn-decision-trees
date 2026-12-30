@@ -1,0 +1,21 @@
+# Model and data card
+
+## Intended use
+
+A teaching comparison of K-nearest neighbors and a decision tree on the Wisconsin Diagnostic Breast Cancer dataset. It is not a screening, diagnostic, treatment or clinical decision tool.
+
+## Data provenance
+
+The legacy notebook references an unavailable Kaggle CSV. The runner supports an explicit local CSV or scikit-learn’s packaged WDBC dataset (569 rows, 30 measured features; 357 benign, 212 malignant). The packaged source is the same named dataset, not proven byte-identical to the original CSV. No patient identifiers are included; patient-group disjointness is not established. Exact feature duplicates are refused.
+
+## Evaluation
+
+The legacy holdout confusion matrices were reproduced from the packaged dataset. A separate repeated stratified five-fold, ten-repeat run compares the fixed two models. Scaling is fit inside the training folds for KNN, and every row receives one held-out prediction per repeat. Mean accuracy in the archived run was 96.57% for KNN and 92.99% for the tree. Metrics include malignant sensitivity, specificity, ROC-AUC, PR-AUC and confidence/calibration diagnostics; the conditional first-repeat bootstrap intervals are not full procedure uncertainty.
+
+## Limits
+
+There is no independent cohort, clinical prevalence validation, device or demographic subgroup assessment, or prospective evaluation. The same finite dataset is reused across repeats; the repeated-fold results are not independent patient cohorts. Do not infer clinical suitability from accuracy or calibration.
+
+## Reproduction
+
+Use the pinned [requirements](requirements.txt) and `python -m unittest discover -s tests -v` from the repository root. The [runner](experiments/repeated_cv.py) has strict data, fold and output validation. The [README](README.md) documents the full experiment command; choose a fresh output path when preserving existing results. See [clinical validation limits](CLINICAL_VALIDATION.md).
