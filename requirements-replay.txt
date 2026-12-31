@@ -1,0 +1,6 @@
+# Environment used to write evidence/v1.0.0/repeated_cv.json on Python 3.12.
+joblib==1.5.3
+numpy==2.3.5
+scikit-learn==1.8.0
+scipy==1.17.0
+threadpoolctl==3.6.0

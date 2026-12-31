@@ -1,0 +1,72 @@
+[
+  {
+    "repeat": 1,
+    "knn_only": 37,
+    "tree_only": 7,
+    "both_correct": 511,
+    "both_wrong": 14
+  },
+  {
+    "repeat": 2,
+    "knn_only": 27,
+    "tree_only": 11,
+    "both_correct": 523,
+    "both_wrong": 8
+  },
+  {
+    "repeat": 3,
+    "knn_only": 25,
+    "tree_only": 6,
+    "both_correct": 527,
+    "both_wrong": 11
+  },
+  {
+    "repeat": 4,
+    "knn_only": 24,
+    "tree_only": 8,
+    "both_correct": 527,
+    "both_wrong": 10
+  },
+  {
+    "repeat": 5,
+    "knn_only": 31,
+    "tree_only": 11,
+    "both_correct": 517,
+    "both_wrong": 10
+  },
+  {
+    "repeat": 6,
+    "knn_only": 28,
+    "tree_only": 10,
+    "both_correct": 522,
+    "both_wrong": 9
+  },
+  {
+    "repeat": 7,
+    "knn_only": 29,
+    "tree_only": 10,
+    "both_correct": 518,
+    "both_wrong": 12
+  },
+  {
+    "repeat": 8,
+    "knn_only": 25,
+    "tree_only": 10,
+    "both_correct": 524,
+    "both_wrong": 10
+  },
+  {
+    "repeat": 9,
+    "knn_only": 35,
+    "tree_only": 10,
+    "both_correct": 515,
+    "both_wrong": 9
+  },
+  {
+    "repeat": 10,
+    "knn_only": 33,
+    "tree_only": 7,
+    "both_correct": 517,
+    "both_wrong": 12
+  }
+]

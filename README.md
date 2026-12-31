@@ -2,30 +2,32 @@
 
 [Read the model and data card](MODEL_CARD.md) for intended use, split limitations and the validation boundary.
 
-### Objective
-Explore supervised machine learning for classifying breast tumors as benign or malignant. The notebook fits a Decision Tree and K-Nearest Neighbors (KNN), then reports accuracy, precision, recall, F1-score, and confusion matrices from one stratified train/test split. Its saved confusion matrices have been reproduced from scikit-learn's packaged copy of the same named dataset, but the missing Kaggle CSV's exact identity remains unverified. These results do not establish clinical usefulness.
+## What the comparison shows
 
-### Dataset
-Breast Cancer Wisconsin (Diagnostic) Dataset from Kaggle.
+The original notebook used one holdout from a Kaggle CSV that is no longer available in this repository. Its saved scores were 95.61% accuracy for KNN and 92.98% for the tree. Their saved confusion matrices can be reproduced from the packaged Wisconsin Diagnostic Breast Cancer dataset. The files' exact identity remains unverified.
 
-### Models Used
-Decision Tree Classifier
-K-Nearest Neighbors (KNN)
+The [versioned teaching experiment](evidence/v1.0.0/repeated_cv.json) uses the 569 rows and 30 features packaged with scikit-learn. Malignant is the positive class (212 rows). Both models see the same training and test partitions. Each row is held out once per repeat across 10 repeats of five folds.
 
-### Evaluation Metrics
-Accuracy
-Precision
-Recall
-F1-score
-Confusion Matrix
+| Mean across repeats | KNN, k = 5 | Decision tree |
+|---|---:|---:|
+| Accuracy | 96.57% | 92.99% |
+| Malignant sensitivity | 92.59% | 90.71% |
+| Specificity | 98.94% | 94.34% |
+| False negatives per repeat | 15.7 | 19.7 |
 
-### Key Findings
-The notebook's saved one-split output records 95.61% KNN accuracy versus
-92.98% for the tree; both have 90.48% malignant sensitivity. In a separate
-5-fold, 10-repeat run on scikit-learn's packaged WDBC data, mean accuracy was
-96.57% for KNN and 92.99% for the tree. These are exploratory internal results,
-not independent validation. The tree is structurally easier to inspect;
-interpretability and clinical utility have not been evaluated.
+**Where did the difference come from?** In the first repeat both models were correct on 511 rows and both missed 14. KNN alone got 37 right, and the tree alone got 7 right. [Paired counts](evidence/v1.0.0/paired.json) are available for each repeat. These are repeated internal comparisons on one dataset. They cannot establish performance on new patients or support clinical decisions.
+
+## Verify the archive
+
+Use Python 3.12 in a clean environment.
+
+```bash
+python -m pip install -r requirements-replay.txt
+python -B -m unittest discover -s tests -v
+python -B -m experiments.verify_release
+```
+
+The verifier reconstructs the splits with a separate loop, refits both models, recomputes confusion counts and pairwise ROC-AUC, and checks paired errors. It also replays the original runner and compares all statistical outputs, including intervals and confidence diagnostics, to absolute tolerance 1e-12. The workflow exercises both dependency files. The archive records the versions that produced it. This cross-check shares scikit-learn and the underlying observations.
 
 ### Reproducible evaluation
 
