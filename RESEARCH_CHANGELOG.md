@@ -16,3 +16,13 @@
   fallback, calibration/error metrics, bootstrap intervals, focused tests, and
   usage docs. The runner and tests completed successfully in a temporary
   environment; the original CSV remains absent.
+
+
+## 2026-12-31
+
+- Added a nested, role-separated validation runner with fixed baselines,
+  calibration, empirical threshold falsification, abstention and synthetic stress.
+- Added six tests, pinned the locally tested scientific package versions,
+  archived aggregate results, and added a manual-only quality workflow.
+- Preserved original notebook and historical evidence; clinical use remains
+  explicitly out of scope.

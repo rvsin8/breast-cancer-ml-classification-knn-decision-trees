@@ -19,3 +19,12 @@ There is no independent cohort, clinical prevalence validation, device or demogr
 ## Reproduction
 
 Use the pinned [requirements](requirements.txt) and `python -m unittest discover -s tests -v` from the repository root. The [runner](experiments/repeated_cv.py) has strict data, fold and output validation. The [README](README.md) documents the full experiment command; choose a fresh output path when preserving existing results. See [clinical validation limits](CLINICAL_VALIDATION.md).
+
+
+## Extended benchmark
+
+The December 31 nested protocol, calibration, threshold and synthetic-stress
+experiments are documented in [VALIDATION_REPORT.md](VALIDATION_REPORT.md).
+The new results are internal and row-wise, not independent validation. A
+95% empirical sensitivity target did not transfer consistently to the outer
+folds. No model or threshold is designated for clinical use.

@@ -1,0 +1,3615 @@
+{
+  "dataset": {
+    "kind": "scikit-learn packaged dataset",
+    "loader": "sklearn.datasets.load_breast_cancer",
+    "sklearn_version": "1.8.0",
+    "sha256_canonical_data": "b944e601f2291e48e880d1a25534eb22fabe5d13c359d2c2729e846398e567e4",
+    "rows": 569,
+    "features": [
+      "mean radius",
+      "mean texture",
+      "mean perimeter",
+      "mean area",
+      "mean smoothness",
+      "mean compactness",
+      "mean concavity",
+      "mean concave points",
+      "mean symmetry",
+      "mean fractal dimension",
+      "radius error",
+      "texture error",
+      "perimeter error",
+      "area error",
+      "smoothness error",
+      "compactness error",
+      "concavity error",
+      "concave points error",
+      "symmetry error",
+      "fractal dimension error",
+      "worst radius",
+      "worst texture",
+      "worst perimeter",
+      "worst area",
+      "worst smoothness",
+      "worst compactness",
+      "worst concavity",
+      "worst concave points",
+      "worst symmetry",
+      "worst fractal dimension"
+    ],
+    "malignant": 212
+  },
+  "protocol": {
+    "seed": 42,
+    "repeats": 5,
+    "folds": 5,
+    "inner_folds": 4,
+    "outer_training_roles": "60% model fit/search, 20% calibration, 20% threshold selection",
+    "threshold_target": 0.95,
+    "scope": "internal row-wise validation only; no patient key or independent cohort",
+    "stress": "Gaussian additive noise in units of outer-training feature SD; synthetic, not a clinical shift"
+  },
+  "software": {
+    "python": "3.12.16",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "summary": {
+    "prevalence": {
+      "accuracy": {
+        "mean": 0.6274165202108963,
+        "min": 0.6274165202108963,
+        "max": 0.6274165202108963
+      },
+      "malignant_sensitivity": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "specificity": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "roc_auc": {
+        "mean": 0.49549442418476825,
+        "min": 0.4954944241847683,
+        "max": 0.4954944241847683
+      },
+      "pr_auc": {
+        "mean": 0.37032362861553425,
+        "min": 0.37032362861553425,
+        "max": 0.37032362861553425
+      },
+      "brier_score": {
+        "mean": 0.23377383587694583,
+        "min": 0.23377383587694586,
+        "max": 0.23377383587694586
+      },
+      "top_label_ece": {
+        "mean": 4.912917687116547e-07,
+        "min": 4.912917687116547e-07,
+        "max": 4.912917687116547e-07
+      },
+      "log_loss": {
+        "mean": 0.6603351850645472,
+        "min": 0.6603351850645472,
+        "max": 0.6603351850645474
+      }
+    },
+    "tree": {
+      "accuracy": {
+        "mean": 0.9282952548330405,
+        "min": 0.9103690685413005,
+        "max": 0.9367311072056239
+      },
+      "malignant_sensitivity": {
+        "mean": 0.8981132075471697,
+        "min": 0.8584905660377359,
+        "max": 0.9198113207547169
+      },
+      "specificity": {
+        "mean": 0.946218487394958,
+        "min": 0.927170868347339,
+        "max": 0.9551820728291317
+      },
+      "roc_auc": {
+        "mean": 0.9221658474710639,
+        "min": 0.8998335183129856,
+        "max": 0.9313791554357592
+      },
+      "pr_auc": {
+        "mean": 0.8540754068804717,
+        "min": 0.8224052744659271,
+        "max": 0.871143579370525
+      },
+      "brier_score": {
+        "mean": 0.07170474516695959,
+        "min": 0.0632688927943761,
+        "max": 0.08963093145869948
+      },
+      "top_label_ece": {
+        "mean": 0.07170474516695957,
+        "min": 0.06326889279437609,
+        "max": 0.08963093145869949
+      },
+      "log_loss": {
+        "mean": 2.5845009811528645,
+        "min": 2.280442042193704,
+        "max": 3.23062622644108
+      }
+    },
+    "knn": {
+      "accuracy": {
+        "mean": 0.9662565905096662,
+        "min": 0.9630931458699473,
+        "max": 0.968365553602812
+      },
+      "malignant_sensitivity": {
+        "mean": 0.9254716981132075,
+        "min": 0.9245283018867925,
+        "max": 0.9292452830188679
+      },
+      "specificity": {
+        "mean": 0.9904761904761905,
+        "min": 0.9859943977591037,
+        "max": 0.9943977591036415
+      },
+      "roc_auc": {
+        "mean": 0.9856997515987528,
+        "min": 0.9835896622800063,
+        "max": 0.987084456424079
+      },
+      "pr_auc": {
+        "mean": 0.9799839680990707,
+        "min": 0.977650715856027,
+        "max": 0.9823626871546274
+      },
+      "brier_score": {
+        "mean": 0.028541300527240777,
+        "min": 0.026010544815465733,
+        "max": 0.030509666080843583
+      },
+      "top_label_ece": {
+        "mean": 0.02123022847100178,
+        "min": 0.020035149384885834,
+        "max": 0.02319859402460455
+      },
+      "log_loss": {
+        "mean": 0.3344569853155664,
+        "min": 0.31565060050625704,
+        "max": 0.38596306517354045
+      }
+    },
+    "logistic": {
+      "accuracy": {
+        "mean": 0.9775043936731107,
+        "min": 0.9736379613356766,
+        "max": 0.9806678383128296
+      },
+      "malignant_sensitivity": {
+        "mean": 0.9584905660377359,
+        "min": 0.9433962264150944,
+        "max": 0.9669811320754716
+      },
+      "specificity": {
+        "mean": 0.988795518207283,
+        "min": 0.9859943977591037,
+        "max": 0.9915966386554622
+      },
+      "roc_auc": {
+        "mean": 0.9943871888377991,
+        "min": 0.9931953913640927,
+        "max": 0.9949526980603561
+      },
+      "pr_auc": {
+        "mean": 0.9931744622144146,
+        "min": 0.9917218839162106,
+        "max": 0.9939501330252526
+      },
+      "brier_score": {
+        "mean": 0.020188931757402703,
+        "min": 0.01862953976315796,
+        "max": 0.02262683320654832
+      },
+      "top_label_ece": {
+        "mean": 0.013729835926731455,
+        "min": 0.01022238664961289,
+        "max": 0.017716060632033216
+      },
+      "log_loss": {
+        "mean": 0.078156523335858,
+        "min": 0.07291609095552327,
+        "max": 0.08757673883479031
+      }
+    },
+    "nested_calibrated": {
+      "accuracy": {
+        "mean": 0.9701230228471003,
+        "min": 0.9666080843585237,
+        "max": 0.9718804920913884
+      },
+      "malignant_sensitivity": {
+        "mean": 0.9499999999999998,
+        "min": 0.9339622641509434,
+        "max": 0.9669811320754716
+      },
+      "specificity": {
+        "mean": 0.9820728291316527,
+        "min": 0.9663865546218487,
+        "max": 0.9915966386554622
+      },
+      "roc_auc": {
+        "mean": 0.9917023413138839,
+        "min": 0.9875402991385234,
+        "max": 0.9940013741345595
+      },
+      "pr_auc": {
+        "mean": 0.9903648935163678,
+        "min": 0.9873221292036699,
+        "max": 0.9927591147149327
+      },
+      "brier_score": {
+        "mean": 0.025244305120144344,
+        "min": 0.022890393978997343,
+        "max": 0.026533752129713668
+      },
+      "top_label_ece": {
+        "mean": 0.015785521891264302,
+        "min": 0.012997823159373981,
+        "max": 0.021223872457121207
+      },
+      "log_loss": {
+        "mean": 0.09880563014871352,
+        "min": 0.08762701870732087,
+        "max": 0.11310592210158699
+      }
+    }
+  },
+  "paired_vs_knn": {
+    "brier_improvement": [
+      -0.004031438418634364,
+      0.012501013583770145
+    ],
+    "sensitivity_difference": [
+      0.014150943396226415,
+      0.07547169811320754
+    ],
+    "iterations": 1000,
+    "scope": "first-repeat paired OOF row bootstrap; conditional on fitted folds"
+  },
+  "repeats": [
+    {
+      "models": {
+        "prevalence": {
+          "n": 569,
+          "tn": 357,
+          "fp": 0,
+          "fn": 212,
+          "tp": 0,
+          "accuracy": 0.6274165202108963,
+          "malignant_precision": 0.0,
+          "malignant_sensitivity": 0.0,
+          "specificity": 1.0,
+          "malignant_f1": 0.0,
+          "roc_auc": 0.4954944241847683,
+          "pr_auc": 0.37032362861553425,
+          "brier_score": 0.23377383587694586,
+          "top_label_ece": 4.912917687116547e-07,
+          "false_negative_rate": 1.0,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 0,
+              "coverage": 0.0,
+              "error_count": 0,
+              "selective_risk": null,
+              "malignant_false_negative_count": 0,
+              "malignant_false_negative_rate": 0.0
+            },
+            "0.9": {
+              "coverage_count": 0,
+              "coverage": 0.0,
+              "error_count": 0,
+              "selective_risk": null,
+              "malignant_false_negative_count": 0,
+              "malignant_false_negative_rate": 0.0
+            }
+          },
+          "confident_error_rate_at_0.8": null,
+          "high_confidence_false_negative_rate_at_0.8": 0.0,
+          "confident_error_rate_at_0.9": null,
+          "high_confidence_false_negative_rate_at_0.9": 0.0,
+          "log_loss": 0.6603351850645472,
+          "selective": {
+            "0.8": {
+              "accepted": 0,
+              "coverage": 0.0,
+              "accepted_malignant": 0,
+              "malignant_coverage": 0.0,
+              "errors": 0,
+              "selective_risk": null,
+              "malignant_selective_risk": null
+            },
+            "0.9": {
+              "accepted": 0,
+              "coverage": 0.0,
+              "accepted_malignant": 0,
+              "malignant_coverage": 0.0,
+              "errors": 0,
+              "selective_risk": null,
+              "malignant_selective_risk": null
+            },
+            "0.95": {
+              "accepted": 0,
+              "coverage": 0.0,
+              "accepted_malignant": 0,
+              "malignant_coverage": 0.0,
+              "errors": 0,
+              "selective_risk": null,
+              "malignant_selective_risk": null
+            }
+          }
+        },
+        "tree": {
+          "n": 569,
+          "tn": 336,
+          "fp": 21,
+          "fn": 30,
+          "tp": 182,
+          "accuracy": 0.9103690685413005,
+          "malignant_precision": 0.896551724137931,
+          "malignant_sensitivity": 0.8584905660377359,
+          "specificity": 0.9411764705882353,
+          "malignant_f1": 0.8771084337349397,
+          "roc_auc": 0.8998335183129856,
+          "pr_auc": 0.8224052744659271,
+          "brier_score": 0.08963093145869948,
+          "top_label_ece": 0.08963093145869949,
+          "false_negative_rate": 0.14150943396226415,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 569,
+              "coverage": 1.0,
+              "error_count": 51,
+              "selective_risk": 0.08963093145869948,
+              "malignant_false_negative_count": 30,
+              "malignant_false_negative_rate": 0.14150943396226415
+            },
+            "0.9": {
+              "coverage_count": 569,
+              "coverage": 1.0,
+              "error_count": 51,
+              "selective_risk": 0.08963093145869948,
+              "malignant_false_negative_count": 30,
+              "malignant_false_negative_rate": 0.14150943396226415
+            }
+          },
+          "confident_error_rate_at_0.8": 0.08963093145869948,
+          "high_confidence_false_negative_rate_at_0.8": 0.14150943396226415,
+          "confident_error_rate_at_0.9": 0.08963093145869948,
+          "high_confidence_false_negative_rate_at_0.9": 0.14150943396226415,
+          "log_loss": 3.23062622644108,
+          "selective": {
+            "0.8": {
+              "accepted": 569,
+              "coverage": 1.0,
+              "accepted_malignant": 212,
+              "malignant_coverage": 1.0,
+              "errors": 51,
+              "selective_risk": 0.08963093145869948,
+              "malignant_selective_risk": 0.14150943396226415
+            },
+            "0.9": {
+              "accepted": 569,
+              "coverage": 1.0,
+              "accepted_malignant": 212,
+              "malignant_coverage": 1.0,
+              "errors": 51,
+              "selective_risk": 0.08963093145869948,
+              "malignant_selective_risk": 0.14150943396226415
+            },
+            "0.95": {
+              "accepted": 569,
+              "coverage": 1.0,
+              "accepted_malignant": 212,
+              "malignant_coverage": 1.0,
+              "errors": 51,
+              "selective_risk": 0.08963093145869948,
+              "malignant_selective_risk": 0.14150943396226415
+            }
+          }
+        },
+        "knn": {
+          "n": 569,
+          "tn": 352,
+          "fp": 5,
+          "fn": 16,
+          "tp": 196,
+          "accuracy": 0.9630931458699473,
+          "malignant_precision": 0.9751243781094527,
+          "malignant_sensitivity": 0.9245283018867925,
+          "specificity": 0.9859943977591037,
+          "malignant_f1": 0.9491525423728814,
+          "roc_auc": 0.9835896622800063,
+          "pr_auc": 0.977650715856027,
+          "brier_score": 0.030509666080843583,
+          "top_label_ece": 0.020386643233743437,
+          "false_negative_rate": 0.07547169811320754,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 541,
+              "coverage": 0.9507908611599297,
+              "error_count": 11,
+              "selective_risk": 0.02033271719038817,
+              "malignant_false_negative_count": 10,
+              "malignant_false_negative_rate": 0.04716981132075472
+            },
+            "0.9": {
+              "coverage_count": 484,
+              "coverage": 0.8506151142355008,
+              "error_count": 5,
+              "selective_risk": 0.010330578512396695,
+              "malignant_false_negative_count": 5,
+              "malignant_false_negative_rate": 0.02358490566037736
+            }
+          },
+          "confident_error_rate_at_0.8": 0.02033271719038817,
+          "high_confidence_false_negative_rate_at_0.8": 0.04716981132075472,
+          "confident_error_rate_at_0.9": 0.010330578512396695,
+          "high_confidence_false_negative_rate_at_0.9": 0.02358490566037736,
+          "log_loss": 0.38596306517354045,
+          "selective": {
+            "0.8": {
+              "accepted": 541,
+              "coverage": 0.9507908611599297,
+              "accepted_malignant": 197,
+              "malignant_coverage": 0.9292452830188679,
+              "errors": 11,
+              "selective_risk": 0.02033271719038817,
+              "malignant_selective_risk": 0.050761421319796954
+            },
+            "0.9": {
+              "accepted": 484,
+              "coverage": 0.8506151142355008,
+              "accepted_malignant": 171,
+              "malignant_coverage": 0.8066037735849056,
+              "errors": 5,
+              "selective_risk": 0.010330578512396695,
+              "malignant_selective_risk": 0.029239766081871343
+            },
+            "0.95": {
+              "accepted": 484,
+              "coverage": 0.8506151142355008,
+              "accepted_malignant": 171,
+              "malignant_coverage": 0.8066037735849056,
+              "errors": 5,
+              "selective_risk": 0.010330578512396695,
+              "malignant_selective_risk": 0.029239766081871343
+            }
+          }
+        },
+        "logistic": {
+          "n": 569,
+          "tn": 354,
+          "fp": 3,
+          "fn": 12,
+          "tp": 200,
+          "accuracy": 0.9736379613356766,
+          "malignant_precision": 0.9852216748768473,
+          "malignant_sensitivity": 0.9433962264150944,
+          "specificity": 0.9915966386554622,
+          "malignant_f1": 0.963855421686747,
+          "roc_auc": 0.9946884414143015,
+          "pr_auc": 0.9934101522674211,
+          "brier_score": 0.02004531383294642,
+          "top_label_ece": 0.010269095884726067,
+          "false_negative_rate": 0.05660377358490566,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 533,
+              "coverage": 0.9367311072056239,
+              "error_count": 5,
+              "selective_risk": 0.009380863039399626,
+              "malignant_false_negative_count": 5,
+              "malignant_false_negative_rate": 0.02358490566037736
+            },
+            "0.9": {
+              "coverage_count": 511,
+              "coverage": 0.8980667838312829,
+              "error_count": 4,
+              "selective_risk": 0.007827788649706457,
+              "malignant_false_negative_count": 4,
+              "malignant_false_negative_rate": 0.018867924528301886
+            }
+          },
+          "confident_error_rate_at_0.8": 0.009380863039399626,
+          "high_confidence_false_negative_rate_at_0.8": 0.02358490566037736,
+          "confident_error_rate_at_0.9": 0.007827788649706457,
+          "high_confidence_false_negative_rate_at_0.9": 0.018867924528301886,
+          "log_loss": 0.07641897745974023,
+          "selective": {
+            "0.8": {
+              "accepted": 533,
+              "coverage": 0.9367311072056239,
+              "accepted_malignant": 195,
+              "malignant_coverage": 0.9198113207547169,
+              "errors": 5,
+              "selective_risk": 0.009380863039399626,
+              "malignant_selective_risk": 0.02564102564102564
+            },
+            "0.9": {
+              "accepted": 511,
+              "coverage": 0.8980667838312829,
+              "accepted_malignant": 189,
+              "malignant_coverage": 0.8915094339622641,
+              "errors": 4,
+              "selective_risk": 0.007827788649706457,
+              "malignant_selective_risk": 0.021164021164021163
+            },
+            "0.95": {
+              "accepted": 486,
+              "coverage": 0.8541300527240774,
+              "accepted_malignant": 180,
+              "malignant_coverage": 0.8490566037735849,
+              "errors": 2,
+              "selective_risk": 0.00411522633744856,
+              "malignant_selective_risk": 0.011111111111111112
+            }
+          }
+        },
+        "nested_calibrated": {
+          "n": 569,
+          "tn": 345,
+          "fp": 12,
+          "fn": 7,
+          "tp": 205,
+          "accuracy": 0.9666080843585237,
+          "malignant_precision": 0.9447004608294931,
+          "malignant_sensitivity": 0.9669811320754716,
+          "specificity": 0.9663865546218487,
+          "malignant_f1": 0.9557109557109557,
+          "roc_auc": 0.9927990063950108,
+          "pr_auc": 0.9913827638104662,
+          "brier_score": 0.02636687161908374,
+          "top_label_ece": 0.014632287767509161,
+          "false_negative_rate": 0.0330188679245283,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 516,
+              "coverage": 0.9068541300527241,
+              "error_count": 4,
+              "selective_risk": 0.007751937984496124,
+              "malignant_false_negative_count": 3,
+              "malignant_false_negative_rate": 0.014150943396226415
+            },
+            "0.9": {
+              "coverage_count": 488,
+              "coverage": 0.8576449912126538,
+              "error_count": 3,
+              "selective_risk": 0.006147540983606557,
+              "malignant_false_negative_count": 3,
+              "malignant_false_negative_rate": 0.014150943396226415
+            }
+          },
+          "confident_error_rate_at_0.8": 0.007751937984496124,
+          "high_confidence_false_negative_rate_at_0.8": 0.014150943396226415,
+          "confident_error_rate_at_0.9": 0.006147540983606557,
+          "high_confidence_false_negative_rate_at_0.9": 0.014150943396226415,
+          "log_loss": 0.0956620120282518,
+          "selective": {
+            "0.8": {
+              "accepted": 516,
+              "coverage": 0.9068541300527241,
+              "accepted_malignant": 193,
+              "malignant_coverage": 0.910377358490566,
+              "errors": 4,
+              "selective_risk": 0.007751937984496124,
+              "malignant_selective_risk": 0.015544041450777202
+            },
+            "0.9": {
+              "accepted": 488,
+              "coverage": 0.8576449912126538,
+              "accepted_malignant": 182,
+              "malignant_coverage": 0.8584905660377359,
+              "errors": 3,
+              "selective_risk": 0.006147540983606557,
+              "malignant_selective_risk": 0.016483516483516484
+            },
+            "0.95": {
+              "accepted": 459,
+              "coverage": 0.8066783831282952,
+              "accepted_malignant": 173,
+              "malignant_coverage": 0.8160377358490566,
+              "errors": 1,
+              "selective_risk": 0.002178649237472767,
+              "malignant_selective_risk": 0.005780346820809248
+            }
+          }
+        }
+      },
+      "uncalibrated_selected": {
+        "n": 569,
+        "tn": 354,
+        "fp": 3,
+        "fn": 13,
+        "tp": 199,
+        "accuracy": 0.9718804920913884,
+        "malignant_precision": 0.9851485148514851,
+        "malignant_sensitivity": 0.9386792452830188,
+        "specificity": 0.9915966386554622,
+        "malignant_f1": 0.961352657004831,
+        "roc_auc": 0.9910945510279584,
+        "pr_auc": 0.9903211552588146,
+        "brier_score": 0.026909796146607164,
+        "top_label_ece": 0.02842875130880526,
+        "false_negative_rate": 0.06132075471698113,
+        "confident_errors": {
+          "0.8": {
+            "coverage_count": 511,
+            "coverage": 0.8980667838312829,
+            "error_count": 6,
+            "selective_risk": 0.011741682974559686,
+            "malignant_false_negative_count": 6,
+            "malignant_false_negative_rate": 0.02830188679245283
+          },
+          "0.9": {
+            "coverage_count": 476,
+            "coverage": 0.836555360281195,
+            "error_count": 3,
+            "selective_risk": 0.0063025210084033615,
+            "malignant_false_negative_count": 3,
+            "malignant_false_negative_rate": 0.014150943396226415
+          }
+        },
+        "confident_error_rate_at_0.8": 0.011741682974559686,
+        "high_confidence_false_negative_rate_at_0.8": 0.02830188679245283,
+        "confident_error_rate_at_0.9": 0.0063025210084033615,
+        "high_confidence_false_negative_rate_at_0.9": 0.014150943396226415,
+        "log_loss": 0.10737735168795157,
+        "selective": {
+          "0.8": {
+            "accepted": 511,
+            "coverage": 0.8980667838312829,
+            "accepted_malignant": 185,
+            "malignant_coverage": 0.8726415094339622,
+            "errors": 6,
+            "selective_risk": 0.011741682974559686,
+            "malignant_selective_risk": 0.032432432432432434
+          },
+          "0.9": {
+            "accepted": 476,
+            "coverage": 0.836555360281195,
+            "accepted_malignant": 170,
+            "malignant_coverage": 0.8018867924528302,
+            "errors": 3,
+            "selective_risk": 0.0063025210084033615,
+            "malignant_selective_risk": 0.01764705882352941
+          },
+          "0.95": {
+            "accepted": 423,
+            "coverage": 0.7434094903339191,
+            "accepted_malignant": 151,
+            "malignant_coverage": 0.7122641509433962,
+            "errors": 2,
+            "selective_risk": 0.004728132387706856,
+            "malignant_selective_risk": 0.013245033112582781
+          }
+        }
+      },
+      "threshold_decisions": {
+        "sensitivity": 0.9245283018867925,
+        "specificity": 0.9663865546218487,
+        "false_negatives": 16,
+        "false_positives": 12,
+        "malignant_count": 212,
+        "benign_count": 357
+      },
+      "thresholds": [
+        0.9650570721970066,
+        0.7442772502787629,
+        0.541574208717061,
+        0.12222283185977659,
+        0.7421528325492261
+      ],
+      "selected_models": [
+        {
+          "model": "LogisticRegression(max_iter=3000, random_state=42)",
+          "model__C": 0.1
+        },
+        {
+          "model": "LogisticRegression(max_iter=3000, random_state=45)",
+          "model__C": 1
+        },
+        {
+          "model": "SVC(probability=True, random_state=48)",
+          "model__C": 10,
+          "model__gamma": "scale"
+        },
+        {
+          "model": "LogisticRegression(max_iter=3000, random_state=51)",
+          "model__C": 0.1
+        },
+        {
+          "model": "SVC(probability=True, random_state=54)",
+          "model__C": 1,
+          "model__gamma": "scale"
+        }
+      ],
+      "stress": {
+        "0.1": {
+          "n": 569,
+          "tn": 347,
+          "fp": 10,
+          "fn": 7,
+          "tp": 205,
+          "accuracy": 0.9701230228471002,
+          "malignant_precision": 0.9534883720930233,
+          "malignant_sensitivity": 0.9669811320754716,
+          "specificity": 0.9719887955182073,
+          "malignant_f1": 0.9601873536299765,
+          "roc_auc": 0.9927593678981026,
+          "pr_auc": 0.9912369865130776,
+          "brier_score": 0.02691795018386656,
+          "top_label_ece": 0.024307540726753077,
+          "false_negative_rate": 0.0330188679245283,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 519,
+              "coverage": 0.9121265377855887,
+              "error_count": 5,
+              "selective_risk": 0.009633911368015413,
+              "malignant_false_negative_count": 4,
+              "malignant_false_negative_rate": 0.018867924528301886
+            },
+            "0.9": {
+              "coverage_count": 491,
+              "coverage": 0.8629173989455184,
+              "error_count": 3,
+              "selective_risk": 0.006109979633401222,
+              "malignant_false_negative_count": 3,
+              "malignant_false_negative_rate": 0.014150943396226415
+            }
+          },
+          "confident_error_rate_at_0.8": 0.009633911368015413,
+          "high_confidence_false_negative_rate_at_0.8": 0.018867924528301886,
+          "confident_error_rate_at_0.9": 0.006109979633401222,
+          "high_confidence_false_negative_rate_at_0.9": 0.014150943396226415,
+          "log_loss": 0.09689242742198437,
+          "selective": {
+            "0.8": {
+              "accepted": 519,
+              "coverage": 0.9121265377855887,
+              "accepted_malignant": 193,
+              "malignant_coverage": 0.910377358490566,
+              "errors": 5,
+              "selective_risk": 0.009633911368015413,
+              "malignant_selective_risk": 0.02072538860103627
+            },
+            "0.9": {
+              "accepted": 491,
+              "coverage": 0.8629173989455184,
+              "accepted_malignant": 185,
+              "malignant_coverage": 0.8726415094339622,
+              "errors": 3,
+              "selective_risk": 0.006109979633401222,
+              "malignant_selective_risk": 0.016216216216216217
+            },
+            "0.95": {
+              "accepted": 453,
+              "coverage": 0.7961335676625659,
+              "accepted_malignant": 171,
+              "malignant_coverage": 0.8066037735849056,
+              "errors": 1,
+              "selective_risk": 0.002207505518763797,
+              "malignant_selective_risk": 0.005847953216374269
+            }
+          }
+        },
+        "0.25": {
+          "n": 569,
+          "tn": 343,
+          "fp": 14,
+          "fn": 9,
+          "tp": 203,
+          "accuracy": 0.9595782073813708,
+          "malignant_precision": 0.9354838709677419,
+          "malignant_sensitivity": 0.9575471698113207,
+          "specificity": 0.9607843137254902,
+          "malignant_f1": 0.9463869463869464,
+          "roc_auc": 0.9916627028169759,
+          "pr_auc": 0.9894859052032395,
+          "brier_score": 0.02989028007006237,
+          "top_label_ece": 0.009572234048800272,
+          "false_negative_rate": 0.04245283018867924,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 519,
+              "coverage": 0.9121265377855887,
+              "error_count": 7,
+              "selective_risk": 0.01348747591522158,
+              "malignant_false_negative_count": 5,
+              "malignant_false_negative_rate": 0.02358490566037736
+            },
+            "0.9": {
+              "coverage_count": 487,
+              "coverage": 0.8558875219683656,
+              "error_count": 3,
+              "selective_risk": 0.006160164271047228,
+              "malignant_false_negative_count": 3,
+              "malignant_false_negative_rate": 0.014150943396226415
+            }
+          },
+          "confident_error_rate_at_0.8": 0.01348747591522158,
+          "high_confidence_false_negative_rate_at_0.8": 0.02358490566037736,
+          "confident_error_rate_at_0.9": 0.006160164271047228,
+          "high_confidence_false_negative_rate_at_0.9": 0.014150943396226415,
+          "log_loss": 0.10453538309944972,
+          "selective": {
+            "0.8": {
+              "accepted": 519,
+              "coverage": 0.9121265377855887,
+              "accepted_malignant": 196,
+              "malignant_coverage": 0.9245283018867925,
+              "errors": 7,
+              "selective_risk": 0.01348747591522158,
+              "malignant_selective_risk": 0.025510204081632654
+            },
+            "0.9": {
+              "accepted": 487,
+              "coverage": 0.8558875219683656,
+              "accepted_malignant": 184,
+              "malignant_coverage": 0.8679245283018868,
+              "errors": 3,
+              "selective_risk": 0.006160164271047228,
+              "malignant_selective_risk": 0.016304347826086956
+            },
+            "0.95": {
+              "accepted": 443,
+              "coverage": 0.7785588752196837,
+              "accepted_malignant": 169,
+              "malignant_coverage": 0.7971698113207547,
+              "errors": 1,
+              "selective_risk": 0.002257336343115124,
+              "malignant_selective_risk": 0.005917159763313609
+            }
+          }
+        },
+        "0.5": {
+          "n": 569,
+          "tn": 337,
+          "fp": 20,
+          "fn": 15,
+          "tp": 197,
+          "accuracy": 0.9384885764499121,
+          "malignant_precision": 0.9078341013824884,
+          "malignant_sensitivity": 0.9292452830188679,
+          "specificity": 0.9439775910364145,
+          "malignant_f1": 0.9184149184149184,
+          "roc_auc": 0.9881613022567518,
+          "pr_auc": 0.9836872077007492,
+          "brier_score": 0.04024509340089092,
+          "top_label_ece": 0.015390423856728978,
+          "false_negative_rate": 0.07075471698113207,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 511,
+              "coverage": 0.8980667838312829,
+              "error_count": 11,
+              "selective_risk": 0.021526418786692758,
+              "malignant_false_negative_count": 6,
+              "malignant_false_negative_rate": 0.02830188679245283
+            },
+            "0.9": {
+              "coverage_count": 468,
+              "coverage": 0.8224956063268892,
+              "error_count": 4,
+              "selective_risk": 0.008547008547008548,
+              "malignant_false_negative_count": 3,
+              "malignant_false_negative_rate": 0.014150943396226415
+            }
+          },
+          "confident_error_rate_at_0.8": 0.021526418786692758,
+          "high_confidence_false_negative_rate_at_0.8": 0.02830188679245283,
+          "confident_error_rate_at_0.9": 0.008547008547008548,
+          "high_confidence_false_negative_rate_at_0.9": 0.014150943396226415,
+          "log_loss": 0.13359894971025285,
+          "selective": {
+            "0.8": {
+              "accepted": 511,
+              "coverage": 0.8980667838312829,
+              "accepted_malignant": 193,
+              "malignant_coverage": 0.910377358490566,
+              "errors": 11,
+              "selective_risk": 0.021526418786692758,
+              "malignant_selective_risk": 0.031088082901554404
+            },
+            "0.9": {
+              "accepted": 468,
+              "coverage": 0.8224956063268892,
+              "accepted_malignant": 180,
+              "malignant_coverage": 0.8490566037735849,
+              "errors": 4,
+              "selective_risk": 0.008547008547008548,
+              "malignant_selective_risk": 0.016666666666666666
+            },
+            "0.95": {
+              "accepted": 420,
+              "coverage": 0.7381370826010545,
+              "accepted_malignant": 161,
+              "malignant_coverage": 0.7594339622641509,
+              "errors": 2,
+              "selective_risk": 0.004761904761904762,
+              "malignant_selective_risk": 0.006211180124223602
+            }
+          }
+        }
+      }
+    },
+    {
+      "models": {
+        "prevalence": {
+          "n": 569,
+          "tn": 357,
+          "fp": 0,
+          "fn": 212,
+          "tp": 0,
+          "accuracy": 0.6274165202108963,
+          "malignant_precision": 0.0,
+          "malignant_sensitivity": 0.0,
+          "specificity": 1.0,
+          "malignant_f1": 0.0,
+          "roc_auc": 0.4954944241847683,
+          "pr_auc": 0.37032362861553425,
+          "brier_score": 0.23377383587694586,
+          "top_label_ece": 4.912917687116547e-07,
+          "false_negative_rate": 1.0,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 0,
+              "coverage": 0.0,
+              "error_count": 0,
+              "selective_risk": null,
+              "malignant_false_negative_count": 0,
+              "malignant_false_negative_rate": 0.0
+            },
+            "0.9": {
+              "coverage_count": 0,
+              "coverage": 0.0,
+              "error_count": 0,
+              "selective_risk": null,
+              "malignant_false_negative_count": 0,
+              "malignant_false_negative_rate": 0.0
+            }
+          },
+          "confident_error_rate_at_0.8": null,
+          "high_confidence_false_negative_rate_at_0.8": 0.0,
+          "confident_error_rate_at_0.9": null,
+          "high_confidence_false_negative_rate_at_0.9": 0.0,
+          "log_loss": 0.6603351850645472,
+          "selective": {
+            "0.8": {
+              "accepted": 0,
+              "coverage": 0.0,
+              "accepted_malignant": 0,
+              "malignant_coverage": 0.0,
+              "errors": 0,
+              "selective_risk": null,
+              "malignant_selective_risk": null
+            },
+            "0.9": {
+              "accepted": 0,
+              "coverage": 0.0,
+              "accepted_malignant": 0,
+              "malignant_coverage": 0.0,
+              "errors": 0,
+              "selective_risk": null,
+              "malignant_selective_risk": null
+            },
+            "0.95": {
+              "accepted": 0,
+              "coverage": 0.0,
+              "accepted_malignant": 0,
+              "malignant_coverage": 0.0,
+              "errors": 0,
+              "selective_risk": null,
+              "malignant_selective_risk": null
+            }
+          }
+        },
+        "tree": {
+          "n": 569,
+          "tn": 341,
+          "fp": 16,
+          "fn": 22,
+          "tp": 190,
+          "accuracy": 0.9332161687170475,
+          "malignant_precision": 0.9223300970873787,
+          "malignant_sensitivity": 0.8962264150943396,
+          "specificity": 0.9551820728291317,
+          "malignant_f1": 0.9090909090909091,
+          "roc_auc": 0.9257042439617357,
+          "pr_auc": 0.8652809198205765,
+          "brier_score": 0.06678383128295255,
+          "top_label_ece": 0.06678383128295251,
+          "false_negative_rate": 0.10377358490566038,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 569,
+              "coverage": 1.0,
+              "error_count": 38,
+              "selective_risk": 0.06678383128295255,
+              "malignant_false_negative_count": 22,
+              "malignant_false_negative_rate": 0.10377358490566038
+            },
+            "0.9": {
+              "coverage_count": 569,
+              "coverage": 1.0,
+              "error_count": 38,
+              "selective_risk": 0.06678383128295255,
+              "malignant_false_negative_count": 22,
+              "malignant_false_negative_rate": 0.10377358490566038
+            }
+          },
+          "confident_error_rate_at_0.8": 0.06678383128295255,
+          "high_confidence_false_negative_rate_at_0.8": 0.10377358490566038,
+          "confident_error_rate_at_0.9": 0.06678383128295255,
+          "high_confidence_false_negative_rate_at_0.9": 0.10377358490566038,
+          "log_loss": 2.407133266760021,
+          "selective": {
+            "0.8": {
+              "accepted": 569,
+              "coverage": 1.0,
+              "accepted_malignant": 212,
+              "malignant_coverage": 1.0,
+              "errors": 38,
+              "selective_risk": 0.06678383128295255,
+              "malignant_selective_risk": 0.10377358490566038
+            },
+            "0.9": {
+              "accepted": 569,
+              "coverage": 1.0,
+              "accepted_malignant": 212,
+              "malignant_coverage": 1.0,
+              "errors": 38,
+              "selective_risk": 0.06678383128295255,
+              "malignant_selective_risk": 0.10377358490566038
+            },
+            "0.95": {
+              "accepted": 569,
+              "coverage": 1.0,
+              "accepted_malignant": 212,
+              "malignant_coverage": 1.0,
+              "errors": 38,
+              "selective_risk": 0.06678383128295255,
+              "malignant_selective_risk": 0.10377358490566038
+            }
+          }
+        },
+        "knn": {
+          "n": 569,
+          "tn": 355,
+          "fp": 2,
+          "fn": 16,
+          "tp": 196,
+          "accuracy": 0.968365553602812,
+          "malignant_precision": 0.98989898989899,
+          "malignant_sensitivity": 0.9245283018867925,
+          "specificity": 0.9943977591036415,
+          "malignant_f1": 0.9560975609756097,
+          "roc_auc": 0.9862058030759473,
+          "pr_auc": 0.9803522354219836,
+          "brier_score": 0.02826010544815466,
+          "top_label_ece": 0.020386643233743465,
+          "false_negative_rate": 0.07547169811320754,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 547,
+              "coverage": 0.961335676625659,
+              "error_count": 12,
+              "selective_risk": 0.021937842778793418,
+              "malignant_false_negative_count": 11,
+              "malignant_false_negative_rate": 0.05188679245283019
+            },
+            "0.9": {
+              "coverage_count": 483,
+              "coverage": 0.8488576449912126,
+              "error_count": 4,
+              "selective_risk": 0.008281573498964804,
+              "malignant_false_negative_count": 4,
+              "malignant_false_negative_rate": 0.018867924528301886
+            }
+          },
+          "confident_error_rate_at_0.8": 0.021937842778793418,
+          "high_confidence_false_negative_rate_at_0.8": 0.05188679245283019,
+          "confident_error_rate_at_0.9": 0.008281573498964804,
+          "high_confidence_false_negative_rate_at_0.9": 0.018867924528301886,
+          "log_loss": 0.3219984360299438,
+          "selective": {
+            "0.8": {
+              "accepted": 547,
+              "coverage": 0.961335676625659,
+              "accepted_malignant": 200,
+              "malignant_coverage": 0.9433962264150944,
+              "errors": 12,
+              "selective_risk": 0.021937842778793418,
+              "malignant_selective_risk": 0.055
+            },
+            "0.9": {
+              "accepted": 483,
+              "coverage": 0.8488576449912126,
+              "accepted_malignant": 169,
+              "malignant_coverage": 0.7971698113207547,
+              "errors": 4,
+              "selective_risk": 0.008281573498964804,
+              "malignant_selective_risk": 0.023668639053254437
+            },
+            "0.95": {
+              "accepted": 483,
+              "coverage": 0.8488576449912126,
+              "accepted_malignant": 169,
+              "malignant_coverage": 0.7971698113207547,
+              "errors": 4,
+              "selective_risk": 0.008281573498964804,
+              "malignant_selective_risk": 0.023668639053254437
+            }
+          }
+        },
+        "logistic": {
+          "n": 569,
+          "tn": 354,
+          "fp": 3,
+          "fn": 8,
+          "tp": 204,
+          "accuracy": 0.9806678383128296,
+          "malignant_precision": 0.9855072463768116,
+          "malignant_sensitivity": 0.9622641509433962,
+          "specificity": 0.9915966386554622,
+          "malignant_f1": 0.9737470167064439,
+          "roc_auc": 0.9943581206067332,
+          "pr_auc": 0.9932048708318619,
+          "brier_score": 0.019798580601930956,
+          "top_label_ece": 0.017716060632033216,
+          "false_negative_rate": 0.03773584905660377,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 533,
+              "coverage": 0.9367311072056239,
+              "error_count": 5,
+              "selective_risk": 0.009380863039399626,
+              "malignant_false_negative_count": 5,
+              "malignant_false_negative_rate": 0.02358490566037736
+            },
+            "0.9": {
+              "coverage_count": 511,
+              "coverage": 0.8980667838312829,
+              "error_count": 5,
+              "selective_risk": 0.009784735812133072,
+              "malignant_false_negative_count": 5,
+              "malignant_false_negative_rate": 0.02358490566037736
+            }
+          },
+          "confident_error_rate_at_0.8": 0.009380863039399626,
+          "high_confidence_false_negative_rate_at_0.8": 0.02358490566037736,
+          "confident_error_rate_at_0.9": 0.009784735812133072,
+          "high_confidence_false_negative_rate_at_0.9": 0.02358490566037736,
+          "log_loss": 0.07796012413592712,
+          "selective": {
+            "0.8": {
+              "accepted": 533,
+              "coverage": 0.9367311072056239,
+              "accepted_malignant": 195,
+              "malignant_coverage": 0.9198113207547169,
+              "errors": 5,
+              "selective_risk": 0.009380863039399626,
+              "malignant_selective_risk": 0.02564102564102564
+            },
+            "0.9": {
+              "accepted": 511,
+              "coverage": 0.8980667838312829,
+              "accepted_malignant": 189,
+              "malignant_coverage": 0.8915094339622641,
+              "errors": 5,
+              "selective_risk": 0.009784735812133072,
+              "malignant_selective_risk": 0.026455026455026454
+            },
+            "0.95": {
+              "accepted": 487,
+              "coverage": 0.8558875219683656,
+              "accepted_malignant": 183,
+              "malignant_coverage": 0.8632075471698113,
+              "errors": 2,
+              "selective_risk": 0.004106776180698152,
+              "malignant_selective_risk": 0.01092896174863388
+            }
+          }
+        },
+        "nested_calibrated": {
+          "n": 569,
+          "tn": 353,
+          "fp": 4,
+          "fn": 13,
+          "tp": 199,
+          "accuracy": 0.9701230228471002,
+          "malignant_precision": 0.9802955665024631,
+          "malignant_sensitivity": 0.9386792452830188,
+          "specificity": 0.988795518207283,
+          "malignant_f1": 0.9590361445783132,
+          "roc_auc": 0.9903942709159135,
+          "pr_auc": 0.9886180314663351,
+          "brier_score": 0.026533752129713668,
+          "top_label_ece": 0.012997823159373981,
+          "false_negative_rate": 0.06132075471698113,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 531,
+              "coverage": 0.9332161687170475,
+              "error_count": 9,
+              "selective_risk": 0.01694915254237288,
+              "malignant_false_negative_count": 8,
+              "malignant_false_negative_rate": 0.03773584905660377
+            },
+            "0.9": {
+              "coverage_count": 506,
+              "coverage": 0.8892794376098418,
+              "error_count": 6,
+              "selective_risk": 0.011857707509881422,
+              "malignant_false_negative_count": 6,
+              "malignant_false_negative_rate": 0.02830188679245283
+            }
+          },
+          "confident_error_rate_at_0.8": 0.01694915254237288,
+          "high_confidence_false_negative_rate_at_0.8": 0.03773584905660377,
+          "confident_error_rate_at_0.9": 0.011857707509881422,
+          "high_confidence_false_negative_rate_at_0.9": 0.02830188679245283,
+          "log_loss": 0.10321968018001888,
+          "selective": {
+            "0.8": {
+              "accepted": 531,
+              "coverage": 0.9332161687170475,
+              "accepted_malignant": 197,
+              "malignant_coverage": 0.9292452830188679,
+              "errors": 9,
+              "selective_risk": 0.01694915254237288,
+              "malignant_selective_risk": 0.04060913705583756
+            },
+            "0.9": {
+              "accepted": 506,
+              "coverage": 0.8892794376098418,
+              "accepted_malignant": 189,
+              "malignant_coverage": 0.8915094339622641,
+              "errors": 6,
+              "selective_risk": 0.011857707509881422,
+              "malignant_selective_risk": 0.031746031746031744
+            },
+            "0.95": {
+              "accepted": 485,
+              "coverage": 0.8523725834797891,
+              "accepted_malignant": 180,
+              "malignant_coverage": 0.8490566037735849,
+              "errors": 4,
+              "selective_risk": 0.008247422680412371,
+              "malignant_selective_risk": 0.022222222222222223
+            }
+          }
+        }
+      },
+      "uncalibrated_selected": {
+        "n": 569,
+        "tn": 349,
+        "fp": 8,
+        "fn": 9,
+        "tp": 203,
+        "accuracy": 0.9701230228471002,
+        "malignant_precision": 0.9620853080568721,
+        "malignant_sensitivity": 0.9575471698113207,
+        "specificity": 0.9775910364145658,
+        "malignant_f1": 0.9598108747044918,
+        "roc_auc": 0.9894033084932086,
+        "pr_auc": 0.9880543080281847,
+        "brier_score": 0.027174601933597824,
+        "top_label_ece": 0.017214210894928916,
+        "false_negative_rate": 0.04245283018867924,
+        "confident_errors": {
+          "0.8": {
+            "coverage_count": 526,
+            "coverage": 0.9244288224956063,
+            "error_count": 9,
+            "selective_risk": 0.017110266159695818,
+            "malignant_false_negative_count": 7,
+            "malignant_false_negative_rate": 0.0330188679245283
+          },
+          "0.9": {
+            "coverage_count": 494,
+            "coverage": 0.8681898066783831,
+            "error_count": 6,
+            "selective_risk": 0.012145748987854251,
+            "malignant_false_negative_count": 5,
+            "malignant_false_negative_rate": 0.02358490566037736
+          }
+        },
+        "confident_error_rate_at_0.8": 0.017110266159695818,
+        "high_confidence_false_negative_rate_at_0.8": 0.0330188679245283,
+        "confident_error_rate_at_0.9": 0.012145748987854251,
+        "high_confidence_false_negative_rate_at_0.9": 0.02358490566037736,
+        "log_loss": 0.11135481273308775,
+        "selective": {
+          "0.8": {
+            "accepted": 526,
+            "coverage": 0.9244288224956063,
+            "accepted_malignant": 195,
+            "malignant_coverage": 0.9198113207547169,
+            "errors": 9,
+            "selective_risk": 0.017110266159695818,
+            "malignant_selective_risk": 0.035897435897435895
+          },
+          "0.9": {
+            "accepted": 494,
+            "coverage": 0.8681898066783831,
+            "accepted_malignant": 183,
+            "malignant_coverage": 0.8632075471698113,
+            "errors": 6,
+            "selective_risk": 0.012145748987854251,
+            "malignant_selective_risk": 0.0273224043715847
+          },
+          "0.95": {
+            "accepted": 471,
+            "coverage": 0.827768014059754,
+            "accepted_malignant": 177,
+            "malignant_coverage": 0.8349056603773585,
+            "errors": 5,
+            "selective_risk": 0.010615711252653927,
+            "malignant_selective_risk": 0.022598870056497175
+          }
+        }
+      },
+      "threshold_decisions": {
+        "sensitivity": 0.9198113207547169,
+        "specificity": 0.9635854341736695,
+        "false_negatives": 17,
+        "false_positives": 13,
+        "malignant_count": 212,
+        "benign_count": 357
+      },
+      "thresholds": [
+        0.9167778818392565,
+        0.3988053597601109,
+        0.8573697151157864,
+        0.5590393969488694,
+        0.017052294637647993
+      ],
+      "selected_models": [
+        {
+          "model": "LogisticRegression(max_iter=3000, random_state=143)",
+          "model__C": 10
+        },
+        {
+          "model": "LogisticRegression(max_iter=3000, random_state=146)",
+          "model__C": 10
+        },
+        {
+          "model": "LogisticRegression(max_iter=3000, random_state=149)",
+          "model__C": 0.1
+        },
+        {
+          "model": "LogisticRegression(max_iter=3000, random_state=152)",
+          "model__C": 1
+        },
+        {
+          "model": "LogisticRegression(max_iter=3000, random_state=155)",
+          "model__C": 1
+        }
+      ],
+      "stress": {
+        "0.1": {
+          "n": 569,
+          "tn": 351,
+          "fp": 6,
+          "fn": 11,
+          "tp": 201,
+          "accuracy": 0.9701230228471002,
+          "malignant_precision": 0.9710144927536232,
+          "malignant_sensitivity": 0.9481132075471698,
+          "specificity": 0.9831932773109243,
+          "malignant_f1": 0.9594272076372315,
+          "roc_auc": 0.9902092912636753,
+          "pr_auc": 0.9888411112623453,
+          "brier_score": 0.02551051603375551,
+          "top_label_ece": 0.014800552080799,
+          "false_negative_rate": 0.05188679245283019,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 530,
+              "coverage": 0.9314586994727593,
+              "error_count": 8,
+              "selective_risk": 0.01509433962264151,
+              "malignant_false_negative_count": 8,
+              "malignant_false_negative_rate": 0.03773584905660377
+            },
+            "0.9": {
+              "coverage_count": 508,
+              "coverage": 0.8927943760984183,
+              "error_count": 6,
+              "selective_risk": 0.011811023622047244,
+              "malignant_false_negative_count": 6,
+              "malignant_false_negative_rate": 0.02830188679245283
+            }
+          },
+          "confident_error_rate_at_0.8": 0.01509433962264151,
+          "high_confidence_false_negative_rate_at_0.8": 0.03773584905660377,
+          "confident_error_rate_at_0.9": 0.011811023622047244,
+          "high_confidence_false_negative_rate_at_0.9": 0.02830188679245283,
+          "log_loss": 0.10206451229264635,
+          "selective": {
+            "0.8": {
+              "accepted": 530,
+              "coverage": 0.9314586994727593,
+              "accepted_malignant": 198,
+              "malignant_coverage": 0.9339622641509434,
+              "errors": 8,
+              "selective_risk": 0.01509433962264151,
+              "malignant_selective_risk": 0.04040404040404041
+            },
+            "0.9": {
+              "accepted": 508,
+              "coverage": 0.8927943760984183,
+              "accepted_malignant": 191,
+              "malignant_coverage": 0.9009433962264151,
+              "errors": 6,
+              "selective_risk": 0.011811023622047244,
+              "malignant_selective_risk": 0.031413612565445025
+            },
+            "0.95": {
+              "accepted": 484,
+              "coverage": 0.8506151142355008,
+              "accepted_malignant": 181,
+              "malignant_coverage": 0.8537735849056604,
+              "errors": 5,
+              "selective_risk": 0.010330578512396695,
+              "malignant_selective_risk": 0.027624309392265192
+            }
+          }
+        },
+        "0.25": {
+          "n": 569,
+          "tn": 348,
+          "fp": 9,
+          "fn": 11,
+          "tp": 201,
+          "accuracy": 0.9648506151142355,
+          "malignant_precision": 0.9571428571428572,
+          "malignant_sensitivity": 0.9481132075471698,
+          "specificity": 0.9747899159663865,
+          "malignant_f1": 0.95260663507109,
+          "roc_auc": 0.9889804978595211,
+          "pr_auc": 0.9877478198966981,
+          "brier_score": 0.02727700160013348,
+          "top_label_ece": 0.008967643138380726,
+          "false_negative_rate": 0.05188679245283019,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 526,
+              "coverage": 0.9244288224956063,
+              "error_count": 8,
+              "selective_risk": 0.015209125475285171,
+              "malignant_false_negative_count": 8,
+              "malignant_false_negative_rate": 0.03773584905660377
+            },
+            "0.9": {
+              "coverage_count": 510,
+              "coverage": 0.8963093145869947,
+              "error_count": 5,
+              "selective_risk": 0.00980392156862745,
+              "malignant_false_negative_count": 5,
+              "malignant_false_negative_rate": 0.02358490566037736
+            }
+          },
+          "confident_error_rate_at_0.8": 0.015209125475285171,
+          "high_confidence_false_negative_rate_at_0.8": 0.03773584905660377,
+          "confident_error_rate_at_0.9": 0.00980392156862745,
+          "high_confidence_false_negative_rate_at_0.9": 0.02358490566037736,
+          "log_loss": 0.10915851257993227,
+          "selective": {
+            "0.8": {
+              "accepted": 526,
+              "coverage": 0.9244288224956063,
+              "accepted_malignant": 199,
+              "malignant_coverage": 0.9386792452830188,
+              "errors": 8,
+              "selective_risk": 0.015209125475285171,
+              "malignant_selective_risk": 0.04020100502512563
+            },
+            "0.9": {
+              "accepted": 510,
+              "coverage": 0.8963093145869947,
+              "accepted_malignant": 193,
+              "malignant_coverage": 0.910377358490566,
+              "errors": 5,
+              "selective_risk": 0.00980392156862745,
+              "malignant_selective_risk": 0.025906735751295335
+            },
+            "0.95": {
+              "accepted": 475,
+              "coverage": 0.8347978910369068,
+              "accepted_malignant": 178,
+              "malignant_coverage": 0.839622641509434,
+              "errors": 4,
+              "selective_risk": 0.008421052631578947,
+              "malignant_selective_risk": 0.02247191011235955
+            }
+          }
+        },
+        "0.5": {
+          "n": 569,
+          "tn": 342,
+          "fp": 15,
+          "fn": 15,
+          "tp": 197,
+          "accuracy": 0.9472759226713533,
+          "malignant_precision": 0.9292452830188679,
+          "malignant_sensitivity": 0.9292452830188679,
+          "specificity": 0.957983193277311,
+          "malignant_f1": 0.9292452830188679,
+          "roc_auc": 0.983457533956979,
+          "pr_auc": 0.9817524741890465,
+          "brier_score": 0.038429583119570135,
+          "top_label_ece": 0.015027753542559426,
+          "false_negative_rate": 0.07075471698113207,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 522,
+              "coverage": 0.9173989455184535,
+              "error_count": 13,
+              "selective_risk": 0.02490421455938697,
+              "malignant_false_negative_count": 8,
+              "malignant_false_negative_rate": 0.03773584905660377
+            },
+            "0.9": {
+              "coverage_count": 500,
+              "coverage": 0.8787346221441125,
+              "error_count": 7,
+              "selective_risk": 0.014,
+              "malignant_false_negative_count": 5,
+              "malignant_false_negative_rate": 0.02358490566037736
+            }
+          },
+          "confident_error_rate_at_0.8": 0.02490421455938697,
+          "high_confidence_false_negative_rate_at_0.8": 0.03773584905660377,
+          "confident_error_rate_at_0.9": 0.014,
+          "high_confidence_false_negative_rate_at_0.9": 0.02358490566037736,
+          "log_loss": 0.14818632592394454,
+          "selective": {
+            "0.8": {
+              "accepted": 522,
+              "coverage": 0.9173989455184535,
+              "accepted_malignant": 197,
+              "malignant_coverage": 0.9292452830188679,
+              "errors": 13,
+              "selective_risk": 0.02490421455938697,
+              "malignant_selective_risk": 0.04060913705583756
+            },
+            "0.9": {
+              "accepted": 500,
+              "coverage": 0.8787346221441125,
+              "accepted_malignant": 189,
+              "malignant_coverage": 0.8915094339622641,
+              "errors": 7,
+              "selective_risk": 0.014,
+              "malignant_selective_risk": 0.026455026455026454
+            },
+            "0.95": {
+              "accepted": 469,
+              "coverage": 0.8242530755711776,
+              "accepted_malignant": 180,
+              "malignant_coverage": 0.8490566037735849,
+              "errors": 5,
+              "selective_risk": 0.010660980810234541,
+              "malignant_selective_risk": 0.022222222222222223
+            }
+          }
+        }
+      }
+    },
+    {
+      "models": {
+        "prevalence": {
+          "n": 569,
+          "tn": 357,
+          "fp": 0,
+          "fn": 212,
+          "tp": 0,
+          "accuracy": 0.6274165202108963,
+          "malignant_precision": 0.0,
+          "malignant_sensitivity": 0.0,
+          "specificity": 1.0,
+          "malignant_f1": 0.0,
+          "roc_auc": 0.4954944241847683,
+          "pr_auc": 0.37032362861553425,
+          "brier_score": 0.23377383587694586,
+          "top_label_ece": 4.912917687116547e-07,
+          "false_negative_rate": 1.0,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 0,
+              "coverage": 0.0,
+              "error_count": 0,
+              "selective_risk": null,
+              "malignant_false_negative_count": 0,
+              "malignant_false_negative_rate": 0.0
+            },
+            "0.9": {
+              "coverage_count": 0,
+              "coverage": 0.0,
+              "error_count": 0,
+              "selective_risk": null,
+              "malignant_false_negative_count": 0,
+              "malignant_false_negative_rate": 0.0
+            }
+          },
+          "confident_error_rate_at_0.8": null,
+          "high_confidence_false_negative_rate_at_0.8": 0.0,
+          "confident_error_rate_at_0.9": null,
+          "high_confidence_false_negative_rate_at_0.9": 0.0,
+          "log_loss": 0.6603351850645474,
+          "selective": {
+            "0.8": {
+              "accepted": 0,
+              "coverage": 0.0,
+              "accepted_malignant": 0,
+              "malignant_coverage": 0.0,
+              "errors": 0,
+              "selective_risk": null,
+              "malignant_selective_risk": null
+            },
+            "0.9": {
+              "accepted": 0,
+              "coverage": 0.0,
+              "accepted_malignant": 0,
+              "malignant_coverage": 0.0,
+              "errors": 0,
+              "selective_risk": null,
+              "malignant_selective_risk": null
+            },
+            "0.95": {
+              "accepted": 0,
+              "coverage": 0.0,
+              "accepted_malignant": 0,
+              "malignant_coverage": 0.0,
+              "errors": 0,
+              "selective_risk": null,
+              "malignant_selective_risk": null
+            }
+          }
+        },
+        "tree": {
+          "n": 569,
+          "tn": 341,
+          "fp": 16,
+          "fn": 20,
+          "tp": 192,
+          "accuracy": 0.9367311072056239,
+          "malignant_precision": 0.9230769230769231,
+          "malignant_sensitivity": 0.9056603773584906,
+          "specificity": 0.9551820728291317,
+          "malignant_f1": 0.9142857142857143,
+          "roc_auc": 0.9304212250938111,
+          "pr_auc": 0.871143579370525,
+          "brier_score": 0.0632688927943761,
+          "top_label_ece": 0.06326889279437609,
+          "false_negative_rate": 0.09433962264150944,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 569,
+              "coverage": 1.0,
+              "error_count": 36,
+              "selective_risk": 0.0632688927943761,
+              "malignant_false_negative_count": 20,
+              "malignant_false_negative_rate": 0.09433962264150944
+            },
+            "0.9": {
+              "coverage_count": 569,
+              "coverage": 1.0,
+              "error_count": 36,
+              "selective_risk": 0.0632688927943761,
+              "malignant_false_negative_count": 20,
+              "malignant_false_negative_rate": 0.09433962264150944
+            }
+          },
+          "confident_error_rate_at_0.8": 0.0632688927943761,
+          "high_confidence_false_negative_rate_at_0.8": 0.09433962264150944,
+          "confident_error_rate_at_0.9": 0.0632688927943761,
+          "high_confidence_false_negative_rate_at_0.9": 0.09433962264150944,
+          "log_loss": 2.280442042193704,
+          "selective": {
+            "0.8": {
+              "accepted": 569,
+              "coverage": 1.0,
+              "accepted_malignant": 212,
+              "malignant_coverage": 1.0,
+              "errors": 36,
+              "selective_risk": 0.0632688927943761,
+              "malignant_selective_risk": 0.09433962264150944
+            },
+            "0.9": {
+              "accepted": 569,
+              "coverage": 1.0,
+              "accepted_malignant": 212,
+              "malignant_coverage": 1.0,
+              "errors": 36,
+              "selective_risk": 0.0632688927943761,
+              "malignant_selective_risk": 0.09433962264150944
+            },
+            "0.95": {
+              "accepted": 569,
+              "coverage": 1.0,
+              "accepted_malignant": 212,
+              "malignant_coverage": 1.0,
+              "errors": 36,
+              "selective_risk": 0.0632688927943761,
+              "malignant_selective_risk": 0.09433962264150944
+            }
+          }
+        },
+        "knn": {
+          "n": 569,
+          "tn": 354,
+          "fp": 3,
+          "fn": 15,
+          "tp": 197,
+          "accuracy": 0.968365553602812,
+          "malignant_precision": 0.985,
+          "malignant_sensitivity": 0.9292452830188679,
+          "specificity": 0.9915966386554622,
+          "malignant_f1": 0.9563106796116505,
+          "roc_auc": 0.9855914063738703,
+          "pr_auc": 0.9792573750274847,
+          "brier_score": 0.029595782073813713,
+          "top_label_ece": 0.022144112478031622,
+          "false_negative_rate": 0.07075471698113207,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 545,
+              "coverage": 0.9578207381370826,
+              "error_count": 13,
+              "selective_risk": 0.023853211009174313,
+              "malignant_false_negative_count": 11,
+              "malignant_false_negative_rate": 0.05188679245283019
+            },
+            "0.9": {
+              "coverage_count": 480,
+              "coverage": 0.843585237258348,
+              "error_count": 4,
+              "selective_risk": 0.008333333333333333,
+              "malignant_false_negative_count": 4,
+              "malignant_false_negative_rate": 0.018867924528301886
+            }
+          },
+          "confident_error_rate_at_0.8": 0.023853211009174313,
+          "high_confidence_false_negative_rate_at_0.8": 0.05188679245283019,
+          "confident_error_rate_at_0.9": 0.008333333333333333,
+          "high_confidence_false_negative_rate_at_0.9": 0.018867924528301886,
+          "log_loss": 0.3259099018504322,
+          "selective": {
+            "0.8": {
+              "accepted": 545,
+              "coverage": 0.9578207381370826,
+              "accepted_malignant": 198,
+              "malignant_coverage": 0.9339622641509434,
+              "errors": 13,
+              "selective_risk": 0.023853211009174313,
+              "malignant_selective_risk": 0.05555555555555555
+            },
+            "0.9": {
+              "accepted": 480,
+              "coverage": 0.843585237258348,
+              "accepted_malignant": 170,
+              "malignant_coverage": 0.8018867924528302,
+              "errors": 4,
+              "selective_risk": 0.008333333333333333,
+              "malignant_selective_risk": 0.023529411764705882
+            },
+            "0.95": {
+              "accepted": 480,
+              "coverage": 0.843585237258348,
+              "accepted_malignant": 170,
+              "malignant_coverage": 0.8018867924528302,
+              "errors": 4,
+              "selective_risk": 0.008333333333333333,
+              "malignant_selective_risk": 0.023529411764705882
+            }
+          }
+        },
+        "logistic": {
+          "n": 569,
+          "tn": 353,
+          "fp": 4,
+          "fn": 7,
+          "tp": 205,
+          "accuracy": 0.9806678383128296,
+          "malignant_precision": 0.9808612440191388,
+          "malignant_sensitivity": 0.9669811320754716,
+          "specificity": 0.988795518207283,
+          "malignant_f1": 0.9738717339667459,
+          "roc_auc": 0.9949526980603561,
+          "pr_auc": 0.9939501330252526,
+          "brier_score": 0.01862953976315796,
+          "top_label_ece": 0.014592676272809703,
+          "false_negative_rate": 0.0330188679245283,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 539,
+              "coverage": 0.9472759226713533,
+              "error_count": 5,
+              "selective_risk": 0.00927643784786642,
+              "malignant_false_negative_count": 5,
+              "malignant_false_negative_rate": 0.02358490566037736
+            },
+            "0.9": {
+              "coverage_count": 508,
+              "coverage": 0.8927943760984183,
+              "error_count": 3,
+              "selective_risk": 0.005905511811023622,
+              "malignant_false_negative_count": 3,
+              "malignant_false_negative_rate": 0.014150943396226415
+            }
+          },
+          "confident_error_rate_at_0.8": 0.00927643784786642,
+          "high_confidence_false_negative_rate_at_0.8": 0.02358490566037736,
+          "confident_error_rate_at_0.9": 0.005905511811023622,
+          "high_confidence_false_negative_rate_at_0.9": 0.014150943396226415,
+          "log_loss": 0.07291609095552327,
+          "selective": {
+            "0.8": {
+              "accepted": 539,
+              "coverage": 0.9472759226713533,
+              "accepted_malignant": 199,
+              "malignant_coverage": 0.9386792452830188,
+              "errors": 5,
+              "selective_risk": 0.00927643784786642,
+              "malignant_selective_risk": 0.02512562814070352
+            },
+            "0.9": {
+              "accepted": 508,
+              "coverage": 0.8927943760984183,
+              "accepted_malignant": 187,
+              "malignant_coverage": 0.8820754716981132,
+              "errors": 3,
+              "selective_risk": 0.005905511811023622,
+              "malignant_selective_risk": 0.016042780748663103
+            },
+            "0.95": {
+              "accepted": 483,
+              "coverage": 0.8488576449912126,
+              "accepted_malignant": 178,
+              "malignant_coverage": 0.839622641509434,
+              "errors": 2,
+              "selective_risk": 0.004140786749482402,
+              "malignant_selective_risk": 0.011235955056179775
+            }
+          }
+        },
+        "nested_calibrated": {
+          "n": 569,
+          "tn": 350,
+          "fp": 7,
+          "fn": 9,
+          "tp": 203,
+          "accuracy": 0.9718804920913884,
+          "malignant_precision": 0.9666666666666667,
+          "malignant_sensitivity": 0.9575471698113207,
+          "specificity": 0.9803921568627451,
+          "malignant_f1": 0.9620853080568721,
+          "roc_auc": 0.993776755985413,
+          "pr_auc": 0.9917424283864353,
+          "brier_score": 0.025245124332259835,
+          "top_label_ece": 0.021223872457121207,
+          "false_negative_rate": 0.04245283018867924,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 520,
+              "coverage": 0.9138840070298769,
+              "error_count": 6,
+              "selective_risk": 0.011538461538461539,
+              "malignant_false_negative_count": 6,
+              "malignant_false_negative_rate": 0.02830188679245283
+            },
+            "0.9": {
+              "coverage_count": 485,
+              "coverage": 0.8523725834797891,
+              "error_count": 4,
+              "selective_risk": 0.008247422680412371,
+              "malignant_false_negative_count": 4,
+              "malignant_false_negative_rate": 0.018867924528301886
+            }
+          },
+          "confident_error_rate_at_0.8": 0.011538461538461539,
+          "high_confidence_false_negative_rate_at_0.8": 0.02830188679245283,
+          "confident_error_rate_at_0.9": 0.008247422680412371,
+          "high_confidence_false_negative_rate_at_0.9": 0.018867924528301886,
+          "log_loss": 0.09441351772638908,
+          "selective": {
+            "0.8": {
+              "accepted": 520,
+              "coverage": 0.9138840070298769,
+              "accepted_malignant": 186,
+              "malignant_coverage": 0.8773584905660378,
+              "errors": 6,
+              "selective_risk": 0.011538461538461539,
+              "malignant_selective_risk": 0.03225806451612903
+            },
+            "0.9": {
+              "accepted": 485,
+              "coverage": 0.8523725834797891,
+              "accepted_malignant": 177,
+              "malignant_coverage": 0.8349056603773585,
+              "errors": 4,
+              "selective_risk": 0.008247422680412371,
+              "malignant_selective_risk": 0.022598870056497175
+            },
+            "0.95": {
+              "accepted": 452,
+              "coverage": 0.7943760984182777,
+              "accepted_malignant": 164,
+              "malignant_coverage": 0.7735849056603774,
+              "errors": 3,
+              "selective_risk": 0.00663716814159292,
+              "malignant_selective_risk": 0.018292682926829267
+            }
+          }
+        }
+      },
+      "uncalibrated_selected": {
+        "n": 569,
+        "tn": 355,
+        "fp": 2,
+        "fn": 13,
+        "tp": 199,
+        "accuracy": 0.9736379613356766,
+        "malignant_precision": 0.9900497512437811,
+        "malignant_sensitivity": 0.9386792452830188,
+        "specificity": 0.9943977591036415,
+        "malignant_f1": 0.9636803874092009,
+        "roc_auc": 0.9895882881454469,
+        "pr_auc": 0.9887904470281356,
+        "brier_score": 0.028883203623498884,
+        "top_label_ece": 0.03578683584018287,
+        "false_negative_rate": 0.06132075471698113,
+        "confident_errors": {
+          "0.8": {
+            "coverage_count": 508,
+            "coverage": 0.8927943760984183,
+            "error_count": 5,
+            "selective_risk": 0.00984251968503937,
+            "malignant_false_negative_count": 5,
+            "malignant_false_negative_rate": 0.02358490566037736
+          },
+          "0.9": {
+            "coverage_count": 470,
+            "coverage": 0.8260105448154658,
+            "error_count": 5,
+            "selective_risk": 0.010638297872340425,
+            "malignant_false_negative_count": 5,
+            "malignant_false_negative_rate": 0.02358490566037736
+          }
+        },
+        "confident_error_rate_at_0.8": 0.00984251968503937,
+        "high_confidence_false_negative_rate_at_0.8": 0.02358490566037736,
+        "confident_error_rate_at_0.9": 0.010638297872340425,
+        "high_confidence_false_negative_rate_at_0.9": 0.02358490566037736,
+        "log_loss": 0.11473343200511092,
+        "selective": {
+          "0.8": {
+            "accepted": 508,
+            "coverage": 0.8927943760984183,
+            "accepted_malignant": 176,
+            "malignant_coverage": 0.8301886792452831,
+            "errors": 5,
+            "selective_risk": 0.00984251968503937,
+            "malignant_selective_risk": 0.028409090909090908
+          },
+          "0.9": {
+            "accepted": 470,
+            "coverage": 0.8260105448154658,
+            "accepted_malignant": 163,
+            "malignant_coverage": 0.7688679245283019,
+            "errors": 5,
+            "selective_risk": 0.010638297872340425,
+            "malignant_selective_risk": 0.03067484662576687
+          },
+          "0.95": {
+            "accepted": 414,
+            "coverage": 0.7275922671353251,
+            "accepted_malignant": 149,
+            "malignant_coverage": 0.7028301886792453,
+            "errors": 4,
+            "selective_risk": 0.00966183574879227,
+            "malignant_selective_risk": 0.026845637583892617
+          }
+        }
+      },
+      "threshold_decisions": {
+        "sensitivity": 0.9056603773584906,
+        "specificity": 0.9943977591036415,
+        "false_negatives": 20,
+        "false_positives": 2,
+        "malignant_count": 212,
+        "benign_count": 357
+      },
+      "thresholds": [
+        0.938096371334617,
+        0.7062397406390847,
+        0.7135676957588357,
+        0.4798984808810595,
+        0.3446825530182606
+      ],
+      "selected_models": [
+        {
+          "model": "LogisticRegression(max_iter=3000, random_state=244)",
+          "model__C": 0.1
+        },
+        {
+          "model": "KNeighborsClassifier()",
+          "model__n_neighbors": 21,
+          "model__weights": "distance"
+        },
+        {
+          "model": "SVC(probability=True, random_state=250)",
+          "model__C": 1,
+          "model__gamma": "scale"
+        },
+        {
+          "model": "LogisticRegression(max_iter=3000, random_state=253)",
+          "model__C": 0.1
+        },
+        {
+          "model": "SVC(probability=True, random_state=256)",
+          "model__C": 1,
+          "model__gamma": "scale"
+        }
+      ],
+      "stress": {
+        "0.1": {
+          "n": 569,
+          "tn": 350,
+          "fp": 7,
+          "fn": 11,
+          "tp": 201,
+          "accuracy": 0.968365553602812,
+          "malignant_precision": 0.9663461538461539,
+          "malignant_sensitivity": 0.9481132075471698,
+          "specificity": 0.9803921568627451,
+          "malignant_f1": 0.9571428571428572,
+          "roc_auc": 0.993631414830083,
+          "pr_auc": 0.9916092037092579,
+          "brier_score": 0.025106788998466942,
+          "top_label_ece": 0.023225951166766734,
+          "false_negative_rate": 0.05188679245283019,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 517,
+              "coverage": 0.9086115992970123,
+              "error_count": 6,
+              "selective_risk": 0.01160541586073501,
+              "malignant_false_negative_count": 6,
+              "malignant_false_negative_rate": 0.02830188679245283
+            },
+            "0.9": {
+              "coverage_count": 485,
+              "coverage": 0.8523725834797891,
+              "error_count": 5,
+              "selective_risk": 0.010309278350515464,
+              "malignant_false_negative_count": 5,
+              "malignant_false_negative_rate": 0.02358490566037736
+            }
+          },
+          "confident_error_rate_at_0.8": 0.01160541586073501,
+          "high_confidence_false_negative_rate_at_0.8": 0.02830188679245283,
+          "confident_error_rate_at_0.9": 0.010309278350515464,
+          "high_confidence_false_negative_rate_at_0.9": 0.02358490566037736,
+          "log_loss": 0.0950016066137968,
+          "selective": {
+            "0.8": {
+              "accepted": 517,
+              "coverage": 0.9086115992970123,
+              "accepted_malignant": 186,
+              "malignant_coverage": 0.8773584905660378,
+              "errors": 6,
+              "selective_risk": 0.01160541586073501,
+              "malignant_selective_risk": 0.03225806451612903
+            },
+            "0.9": {
+              "accepted": 485,
+              "coverage": 0.8523725834797891,
+              "accepted_malignant": 179,
+              "malignant_coverage": 0.8443396226415094,
+              "errors": 5,
+              "selective_risk": 0.010309278350515464,
+              "malignant_selective_risk": 0.027932960893854747
+            },
+            "0.95": {
+              "accepted": 449,
+              "coverage": 0.789103690685413,
+              "accepted_malignant": 161,
+              "malignant_coverage": 0.7594339622641509,
+              "errors": 3,
+              "selective_risk": 0.0066815144766146995,
+              "malignant_selective_risk": 0.018633540372670808
+            }
+          }
+        },
+        "0.25": {
+          "n": 569,
+          "tn": 352,
+          "fp": 5,
+          "fn": 12,
+          "tp": 200,
+          "accuracy": 0.9701230228471002,
+          "malignant_precision": 0.975609756097561,
+          "malignant_sensitivity": 0.9433962264150944,
+          "specificity": 0.9859943977591037,
+          "malignant_f1": 0.9592326139088729,
+          "roc_auc": 0.9929047090534328,
+          "pr_auc": 0.9906403078211832,
+          "brier_score": 0.026522193903910578,
+          "top_label_ece": 0.027144375418724543,
+          "false_negative_rate": 0.05660377358490566,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 514,
+              "coverage": 0.9033391915641477,
+              "error_count": 6,
+              "selective_risk": 0.011673151750972763,
+              "malignant_false_negative_count": 6,
+              "malignant_false_negative_rate": 0.02830188679245283
+            },
+            "0.9": {
+              "coverage_count": 472,
+              "coverage": 0.8295254833040422,
+              "error_count": 4,
+              "selective_risk": 0.00847457627118644,
+              "malignant_false_negative_count": 4,
+              "malignant_false_negative_rate": 0.018867924528301886
+            }
+          },
+          "confident_error_rate_at_0.8": 0.011673151750972763,
+          "high_confidence_false_negative_rate_at_0.8": 0.02830188679245283,
+          "confident_error_rate_at_0.9": 0.00847457627118644,
+          "high_confidence_false_negative_rate_at_0.9": 0.018867924528301886,
+          "log_loss": 0.09938728446366639,
+          "selective": {
+            "0.8": {
+              "accepted": 514,
+              "coverage": 0.9033391915641477,
+              "accepted_malignant": 188,
+              "malignant_coverage": 0.8867924528301887,
+              "errors": 6,
+              "selective_risk": 0.011673151750972763,
+              "malignant_selective_risk": 0.031914893617021274
+            },
+            "0.9": {
+              "accepted": 472,
+              "coverage": 0.8295254833040422,
+              "accepted_malignant": 174,
+              "malignant_coverage": 0.8207547169811321,
+              "errors": 4,
+              "selective_risk": 0.00847457627118644,
+              "malignant_selective_risk": 0.022988505747126436
+            },
+            "0.95": {
+              "accepted": 431,
+              "coverage": 0.7574692442882249,
+              "accepted_malignant": 151,
+              "malignant_coverage": 0.7122641509433962,
+              "errors": 1,
+              "selective_risk": 0.002320185614849188,
+              "malignant_selective_risk": 0.006622516556291391
+            }
+          }
+        },
+        "0.5": {
+          "n": 569,
+          "tn": 346,
+          "fp": 11,
+          "fn": 14,
+          "tp": 198,
+          "accuracy": 0.9560632688927944,
+          "malignant_precision": 0.9473684210526315,
+          "malignant_sensitivity": 0.9339622641509434,
+          "specificity": 0.969187675070028,
+          "malignant_f1": 0.9406175771971497,
+          "roc_auc": 0.9886105385550447,
+          "pr_auc": 0.9851822831260031,
+          "brier_score": 0.035648256949463636,
+          "top_label_ece": 0.020826252068385485,
+          "false_negative_rate": 0.0660377358490566,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 507,
+              "coverage": 0.8910369068541301,
+              "error_count": 8,
+              "selective_risk": 0.015779092702169626,
+              "malignant_false_negative_count": 7,
+              "malignant_false_negative_rate": 0.0330188679245283
+            },
+            "0.9": {
+              "coverage_count": 454,
+              "coverage": 0.7978910369068541,
+              "error_count": 6,
+              "selective_risk": 0.013215859030837005,
+              "malignant_false_negative_count": 6,
+              "malignant_false_negative_rate": 0.02830188679245283
+            }
+          },
+          "confident_error_rate_at_0.8": 0.015779092702169626,
+          "high_confidence_false_negative_rate_at_0.8": 0.0330188679245283,
+          "confident_error_rate_at_0.9": 0.013215859030837005,
+          "high_confidence_false_negative_rate_at_0.9": 0.02830188679245283,
+          "log_loss": 0.12608518292294132,
+          "selective": {
+            "0.8": {
+              "accepted": 507,
+              "coverage": 0.8910369068541301,
+              "accepted_malignant": 191,
+              "malignant_coverage": 0.9009433962264151,
+              "errors": 8,
+              "selective_risk": 0.015779092702169626,
+              "malignant_selective_risk": 0.03664921465968586
+            },
+            "0.9": {
+              "accepted": 454,
+              "coverage": 0.7978910369068541,
+              "accepted_malignant": 170,
+              "malignant_coverage": 0.8018867924528302,
+              "errors": 6,
+              "selective_risk": 0.013215859030837005,
+              "malignant_selective_risk": 0.03529411764705882
+            },
+            "0.95": {
+              "accepted": 401,
+              "coverage": 0.7047451669595782,
+              "accepted_malignant": 148,
+              "malignant_coverage": 0.6981132075471698,
+              "errors": 0,
+              "selective_risk": 0.0,
+              "malignant_selective_risk": 0.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "models": {
+        "prevalence": {
+          "n": 569,
+          "tn": 357,
+          "fp": 0,
+          "fn": 212,
+          "tp": 0,
+          "accuracy": 0.6274165202108963,
+          "malignant_precision": 0.0,
+          "malignant_sensitivity": 0.0,
+          "specificity": 1.0,
+          "malignant_f1": 0.0,
+          "roc_auc": 0.4954944241847683,
+          "pr_auc": 0.37032362861553425,
+          "brier_score": 0.23377383587694586,
+          "top_label_ece": 4.912917687116547e-07,
+          "false_negative_rate": 1.0,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 0,
+              "coverage": 0.0,
+              "error_count": 0,
+              "selective_risk": null,
+              "malignant_false_negative_count": 0,
+              "malignant_false_negative_rate": 0.0
+            },
+            "0.9": {
+              "coverage_count": 0,
+              "coverage": 0.0,
+              "error_count": 0,
+              "selective_risk": null,
+              "malignant_false_negative_count": 0,
+              "malignant_false_negative_rate": 0.0
+            }
+          },
+          "confident_error_rate_at_0.8": null,
+          "high_confidence_false_negative_rate_at_0.8": 0.0,
+          "confident_error_rate_at_0.9": null,
+          "high_confidence_false_negative_rate_at_0.9": 0.0,
+          "log_loss": 0.6603351850645472,
+          "selective": {
+            "0.8": {
+              "accepted": 0,
+              "coverage": 0.0,
+              "accepted_malignant": 0,
+              "malignant_coverage": 0.0,
+              "errors": 0,
+              "selective_risk": null,
+              "malignant_selective_risk": null
+            },
+            "0.9": {
+              "accepted": 0,
+              "coverage": 0.0,
+              "accepted_malignant": 0,
+              "malignant_coverage": 0.0,
+              "errors": 0,
+              "selective_risk": null,
+              "malignant_selective_risk": null
+            },
+            "0.95": {
+              "accepted": 0,
+              "coverage": 0.0,
+              "accepted_malignant": 0,
+              "malignant_coverage": 0.0,
+              "errors": 0,
+              "selective_risk": null,
+              "malignant_selective_risk": null
+            }
+          }
+        },
+        "tree": {
+          "n": 569,
+          "tn": 331,
+          "fp": 26,
+          "fn": 17,
+          "tp": 195,
+          "accuracy": 0.9244288224956063,
+          "malignant_precision": 0.8823529411764706,
+          "malignant_sensitivity": 0.9198113207547169,
+          "specificity": 0.927170868347339,
+          "malignant_f1": 0.9006928406466512,
+          "roc_auc": 0.923491094551028,
+          "pr_auc": 0.8414752013482383,
+          "brier_score": 0.07557117750439367,
+          "top_label_ece": 0.07557117750439368,
+          "false_negative_rate": 0.08018867924528301,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 569,
+              "coverage": 1.0,
+              "error_count": 43,
+              "selective_risk": 0.07557117750439367,
+              "malignant_false_negative_count": 17,
+              "malignant_false_negative_rate": 0.08018867924528301
+            },
+            "0.9": {
+              "coverage_count": 569,
+              "coverage": 1.0,
+              "error_count": 43,
+              "selective_risk": 0.07557117750439367,
+              "malignant_false_negative_count": 17,
+              "malignant_false_negative_rate": 0.08018867924528301
+            }
+          },
+          "confident_error_rate_at_0.8": 0.07557117750439367,
+          "high_confidence_false_negative_rate_at_0.8": 0.08018867924528301,
+          "confident_error_rate_at_0.9": 0.07557117750439367,
+          "high_confidence_false_negative_rate_at_0.9": 0.08018867924528301,
+          "log_loss": 2.723861328175813,
+          "selective": {
+            "0.8": {
+              "accepted": 569,
+              "coverage": 1.0,
+              "accepted_malignant": 212,
+              "malignant_coverage": 1.0,
+              "errors": 43,
+              "selective_risk": 0.07557117750439367,
+              "malignant_selective_risk": 0.08018867924528301
+            },
+            "0.9": {
+              "accepted": 569,
+              "coverage": 1.0,
+              "accepted_malignant": 212,
+              "malignant_coverage": 1.0,
+              "errors": 43,
+              "selective_risk": 0.07557117750439367,
+              "malignant_selective_risk": 0.08018867924528301
+            },
+            "0.95": {
+              "accepted": 569,
+              "coverage": 1.0,
+              "accepted_malignant": 212,
+              "malignant_coverage": 1.0,
+              "errors": 43,
+              "selective_risk": 0.07557117750439367,
+              "malignant_selective_risk": 0.08018867924528301
+            }
+          }
+        },
+        "knn": {
+          "n": 569,
+          "tn": 354,
+          "fp": 3,
+          "fn": 16,
+          "tp": 196,
+          "accuracy": 0.9666080843585237,
+          "malignant_precision": 0.9849246231155779,
+          "malignant_sensitivity": 0.9245283018867925,
+          "specificity": 0.9915966386554622,
+          "malignant_f1": 0.9537712895377128,
+          "roc_auc": 0.987084456424079,
+          "pr_auc": 0.9823626871546274,
+          "brier_score": 0.026010544815465733,
+          "top_label_ece": 0.02319859402460455,
+          "false_negative_rate": 0.07547169811320754,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 545,
+              "coverage": 0.9578207381370826,
+              "error_count": 8,
+              "selective_risk": 0.014678899082568808,
+              "malignant_false_negative_count": 7,
+              "malignant_false_negative_rate": 0.0330188679245283
+            },
+            "0.9": {
+              "coverage_count": 486,
+              "coverage": 0.8541300527240774,
+              "error_count": 4,
+              "selective_risk": 0.00823045267489712,
+              "malignant_false_negative_count": 4,
+              "malignant_false_negative_rate": 0.018867924528301886
+            }
+          },
+          "confident_error_rate_at_0.8": 0.014678899082568808,
+          "high_confidence_false_negative_rate_at_0.8": 0.0330188679245283,
+          "confident_error_rate_at_0.9": 0.00823045267489712,
+          "high_confidence_false_negative_rate_at_0.9": 0.018867924528301886,
+          "log_loss": 0.31565060050625704,
+          "selective": {
+            "0.8": {
+              "accepted": 545,
+              "coverage": 0.9578207381370826,
+              "accepted_malignant": 200,
+              "malignant_coverage": 0.9433962264150944,
+              "errors": 8,
+              "selective_risk": 0.014678899082568808,
+              "malignant_selective_risk": 0.035
+            },
+            "0.9": {
+              "accepted": 486,
+              "coverage": 0.8541300527240774,
+              "accepted_malignant": 173,
+              "malignant_coverage": 0.8160377358490566,
+              "errors": 4,
+              "selective_risk": 0.00823045267489712,
+              "malignant_selective_risk": 0.023121387283236993
+            },
+            "0.95": {
+              "accepted": 486,
+              "coverage": 0.8541300527240774,
+              "accepted_malignant": 173,
+              "malignant_coverage": 0.8160377358490566,
+              "errors": 4,
+              "selective_risk": 0.00823045267489712,
+              "malignant_selective_risk": 0.023121387283236993
+            }
+          }
+        },
+        "logistic": {
+          "n": 569,
+          "tn": 352,
+          "fp": 5,
+          "fn": 8,
+          "tp": 204,
+          "accuracy": 0.9771528998242531,
+          "malignant_precision": 0.9760765550239234,
+          "malignant_sensitivity": 0.9622641509433962,
+          "specificity": 0.9859943977591037,
+          "malignant_f1": 0.9691211401425178,
+          "roc_auc": 0.9931953913640927,
+          "pr_auc": 0.9917218839162106,
+          "brier_score": 0.02262683320654832,
+          "top_label_ece": 0.01584896019447539,
+          "false_negative_rate": 0.03773584905660377,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 532,
+              "coverage": 0.9349736379613357,
+              "error_count": 7,
+              "selective_risk": 0.013157894736842105,
+              "malignant_false_negative_count": 6,
+              "malignant_false_negative_rate": 0.02830188679245283
+            },
+            "0.9": {
+              "coverage_count": 511,
+              "coverage": 0.8980667838312829,
+              "error_count": 5,
+              "selective_risk": 0.009784735812133072,
+              "malignant_false_negative_count": 4,
+              "malignant_false_negative_rate": 0.018867924528301886
+            }
+          },
+          "confident_error_rate_at_0.8": 0.013157894736842105,
+          "high_confidence_false_negative_rate_at_0.8": 0.02830188679245283,
+          "confident_error_rate_at_0.9": 0.009784735812133072,
+          "high_confidence_false_negative_rate_at_0.9": 0.018867924528301886,
+          "log_loss": 0.08757673883479031,
+          "selective": {
+            "0.8": {
+              "accepted": 532,
+              "coverage": 0.9349736379613357,
+              "accepted_malignant": 196,
+              "malignant_coverage": 0.9245283018867925,
+              "errors": 7,
+              "selective_risk": 0.013157894736842105,
+              "malignant_selective_risk": 0.030612244897959183
+            },
+            "0.9": {
+              "accepted": 511,
+              "coverage": 0.8980667838312829,
+              "accepted_malignant": 188,
+              "malignant_coverage": 0.8867924528301887,
+              "errors": 5,
+              "selective_risk": 0.009784735812133072,
+              "malignant_selective_risk": 0.02127659574468085
+            },
+            "0.95": {
+              "accepted": 486,
+              "coverage": 0.8541300527240774,
+              "accepted_malignant": 181,
+              "malignant_coverage": 0.8537735849056604,
+              "errors": 3,
+              "selective_risk": 0.006172839506172839,
+              "malignant_selective_risk": 0.011049723756906077
+            }
+          }
+        },
+        "nested_calibrated": {
+          "n": 569,
+          "tn": 351,
+          "fp": 6,
+          "fn": 10,
+          "tp": 202,
+          "accuracy": 0.9718804920913884,
+          "malignant_precision": 0.9711538461538461,
+          "malignant_sensitivity": 0.9528301886792453,
+          "specificity": 0.9831932773109243,
+          "malignant_f1": 0.9619047619047619,
+          "roc_auc": 0.9940013741345595,
+          "pr_auc": 0.9927591147149327,
+          "brier_score": 0.022890393978997343,
+          "top_label_ece": 0.014910020614267671,
+          "false_negative_rate": 0.04716981132075472,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 526,
+              "coverage": 0.9244288224956063,
+              "error_count": 5,
+              "selective_risk": 0.009505703422053232,
+              "malignant_false_negative_count": 5,
+              "malignant_false_negative_rate": 0.02358490566037736
+            },
+            "0.9": {
+              "coverage_count": 495,
+              "coverage": 0.8699472759226714,
+              "error_count": 2,
+              "selective_risk": 0.00404040404040404,
+              "malignant_false_negative_count": 2,
+              "malignant_false_negative_rate": 0.009433962264150943
+            }
+          },
+          "confident_error_rate_at_0.8": 0.009505703422053232,
+          "high_confidence_false_negative_rate_at_0.8": 0.02358490566037736,
+          "confident_error_rate_at_0.9": 0.00404040404040404,
+          "high_confidence_false_negative_rate_at_0.9": 0.009433962264150943,
+          "log_loss": 0.08762701870732087,
+          "selective": {
+            "0.8": {
+              "accepted": 526,
+              "coverage": 0.9244288224956063,
+              "accepted_malignant": 193,
+              "malignant_coverage": 0.910377358490566,
+              "errors": 5,
+              "selective_risk": 0.009505703422053232,
+              "malignant_selective_risk": 0.025906735751295335
+            },
+            "0.9": {
+              "accepted": 495,
+              "coverage": 0.8699472759226714,
+              "accepted_malignant": 176,
+              "malignant_coverage": 0.8301886792452831,
+              "errors": 2,
+              "selective_risk": 0.00404040404040404,
+              "malignant_selective_risk": 0.011363636363636364
+            },
+            "0.95": {
+              "accepted": 469,
+              "coverage": 0.8242530755711776,
+              "accepted_malignant": 165,
+              "malignant_coverage": 0.7783018867924528,
+              "errors": 1,
+              "selective_risk": 0.0021321961620469083,
+              "malignant_selective_risk": 0.006060606060606061
+            }
+          }
+        }
+      },
+      "uncalibrated_selected": {
+        "n": 569,
+        "tn": 351,
+        "fp": 6,
+        "fn": 12,
+        "tp": 200,
+        "accuracy": 0.968365553602812,
+        "malignant_precision": 0.970873786407767,
+        "malignant_sensitivity": 0.9433962264150944,
+        "specificity": 0.9831932773109243,
+        "malignant_f1": 0.9569377990430622,
+        "roc_auc": 0.9919798107922415,
+        "pr_auc": 0.9909458032656617,
+        "brier_score": 0.025244657475464147,
+        "top_label_ece": 0.01397760392116653,
+        "false_negative_rate": 0.05660377358490566,
+        "confident_errors": {
+          "0.8": {
+            "coverage_count": 523,
+            "coverage": 0.9191564147627417,
+            "error_count": 5,
+            "selective_risk": 0.009560229445506692,
+            "malignant_false_negative_count": 4,
+            "malignant_false_negative_rate": 0.018867924528301886
+          },
+          "0.9": {
+            "coverage_count": 491,
+            "coverage": 0.8629173989455184,
+            "error_count": 3,
+            "selective_risk": 0.006109979633401222,
+            "malignant_false_negative_count": 3,
+            "malignant_false_negative_rate": 0.014150943396226415
+          }
+        },
+        "confident_error_rate_at_0.8": 0.009560229445506692,
+        "high_confidence_false_negative_rate_at_0.8": 0.018867924528301886,
+        "confident_error_rate_at_0.9": 0.006109979633401222,
+        "high_confidence_false_negative_rate_at_0.9": 0.014150943396226415,
+        "log_loss": 0.10782652032696363,
+        "selective": {
+          "0.8": {
+            "accepted": 523,
+            "coverage": 0.9191564147627417,
+            "accepted_malignant": 189,
+            "malignant_coverage": 0.8915094339622641,
+            "errors": 5,
+            "selective_risk": 0.009560229445506692,
+            "malignant_selective_risk": 0.021164021164021163
+          },
+          "0.9": {
+            "accepted": 491,
+            "coverage": 0.8629173989455184,
+            "accepted_malignant": 175,
+            "malignant_coverage": 0.8254716981132075,
+            "errors": 3,
+            "selective_risk": 0.006109979633401222,
+            "malignant_selective_risk": 0.017142857142857144
+          },
+          "0.95": {
+            "accepted": 461,
+            "coverage": 0.8101933216168717,
+            "accepted_malignant": 165,
+            "malignant_coverage": 0.7783018867924528,
+            "errors": 3,
+            "selective_risk": 0.006507592190889371,
+            "malignant_selective_risk": 0.01818181818181818
+          }
+        }
+      },
+      "threshold_decisions": {
+        "sensitivity": 0.9764150943396226,
+        "specificity": 0.9355742296918768,
+        "false_negatives": 5,
+        "false_positives": 23,
+        "malignant_count": 212,
+        "benign_count": 357
+      },
+      "thresholds": [
+        0.8119559258861705,
+        0.3445828717734036,
+        0.04317365915147443,
+        0.09171933081397718,
+        0.25954407856766204
+      ],
+      "selected_models": [
+        {
+          "model": "SVC(probability=True, random_state=345)",
+          "model__C": 10,
+          "model__gamma": "scale"
+        },
+        {
+          "model": "LogisticRegression(max_iter=3000, random_state=348)",
+          "model__C": 10
+        },
+        {
+          "model": "LogisticRegression(max_iter=3000, random_state=351)",
+          "model__C": 1
+        },
+        {
+          "model": "SVC(probability=True, random_state=354)",
+          "model__C": 1,
+          "model__gamma": "scale"
+        },
+        {
+          "model": "KNeighborsClassifier()",
+          "model__n_neighbors": 21,
+          "model__weights": "distance"
+        }
+      ],
+      "stress": {
+        "0.1": {
+          "n": 569,
+          "tn": 351,
+          "fp": 6,
+          "fn": 9,
+          "tp": 203,
+          "accuracy": 0.9736379613356766,
+          "malignant_precision": 0.9712918660287081,
+          "malignant_sensitivity": 0.9575471698113207,
+          "specificity": 0.9831932773109243,
+          "malignant_f1": 0.9643705463182898,
+          "roc_auc": 0.9938296073146239,
+          "pr_auc": 0.9925887092065253,
+          "brier_score": 0.0230266882042558,
+          "top_label_ece": 0.022266428239546394,
+          "false_negative_rate": 0.04245283018867924,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 520,
+              "coverage": 0.9138840070298769,
+              "error_count": 4,
+              "selective_risk": 0.007692307692307693,
+              "malignant_false_negative_count": 4,
+              "malignant_false_negative_rate": 0.018867924528301886
+            },
+            "0.9": {
+              "coverage_count": 492,
+              "coverage": 0.8646748681898067,
+              "error_count": 3,
+              "selective_risk": 0.006097560975609756,
+              "malignant_false_negative_count": 3,
+              "malignant_false_negative_rate": 0.014150943396226415
+            }
+          },
+          "confident_error_rate_at_0.8": 0.007692307692307693,
+          "high_confidence_false_negative_rate_at_0.8": 0.018867924528301886,
+          "confident_error_rate_at_0.9": 0.006097560975609756,
+          "high_confidence_false_negative_rate_at_0.9": 0.014150943396226415,
+          "log_loss": 0.08957150577332319,
+          "selective": {
+            "0.8": {
+              "accepted": 520,
+              "coverage": 0.9138840070298769,
+              "accepted_malignant": 190,
+              "malignant_coverage": 0.8962264150943396,
+              "errors": 4,
+              "selective_risk": 0.007692307692307693,
+              "malignant_selective_risk": 0.021052631578947368
+            },
+            "0.9": {
+              "accepted": 492,
+              "coverage": 0.8646748681898067,
+              "accepted_malignant": 178,
+              "malignant_coverage": 0.839622641509434,
+              "errors": 3,
+              "selective_risk": 0.006097560975609756,
+              "malignant_selective_risk": 0.016853932584269662
+            },
+            "0.95": {
+              "accepted": 465,
+              "coverage": 0.8172231985940246,
+              "accepted_malignant": 163,
+              "malignant_coverage": 0.7688679245283019,
+              "errors": 1,
+              "selective_risk": 0.002150537634408602,
+              "malignant_selective_risk": 0.006134969325153374
+            }
+          }
+        },
+        "0.25": {
+          "n": 569,
+          "tn": 348,
+          "fp": 9,
+          "fn": 12,
+          "tp": 200,
+          "accuracy": 0.9630931458699473,
+          "malignant_precision": 0.9569377990430622,
+          "malignant_sensitivity": 0.9433962264150944,
+          "specificity": 0.9747899159663865,
+          "malignant_f1": 0.9501187648456056,
+          "roc_auc": 0.9922704931029015,
+          "pr_auc": 0.9903970482823674,
+          "brier_score": 0.026549484649886,
+          "top_label_ece": 0.01964055206620582,
+          "false_negative_rate": 0.05660377358490566,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 517,
+              "coverage": 0.9086115992970123,
+              "error_count": 5,
+              "selective_risk": 0.009671179883945842,
+              "malignant_false_negative_count": 4,
+              "malignant_false_negative_rate": 0.018867924528301886
+            },
+            "0.9": {
+              "coverage_count": 488,
+              "coverage": 0.8576449912126538,
+              "error_count": 5,
+              "selective_risk": 0.010245901639344262,
+              "malignant_false_negative_count": 4,
+              "malignant_false_negative_rate": 0.018867924528301886
+            }
+          },
+          "confident_error_rate_at_0.8": 0.009671179883945842,
+          "high_confidence_false_negative_rate_at_0.8": 0.018867924528301886,
+          "confident_error_rate_at_0.9": 0.010245901639344262,
+          "high_confidence_false_negative_rate_at_0.9": 0.018867924528301886,
+          "log_loss": 0.10187456014678335,
+          "selective": {
+            "0.8": {
+              "accepted": 517,
+              "coverage": 0.9086115992970123,
+              "accepted_malignant": 190,
+              "malignant_coverage": 0.8962264150943396,
+              "errors": 5,
+              "selective_risk": 0.009671179883945842,
+              "malignant_selective_risk": 0.021052631578947368
+            },
+            "0.9": {
+              "accepted": 488,
+              "coverage": 0.8576449912126538,
+              "accepted_malignant": 177,
+              "malignant_coverage": 0.8349056603773585,
+              "errors": 5,
+              "selective_risk": 0.010245901639344262,
+              "malignant_selective_risk": 0.022598870056497175
+            },
+            "0.95": {
+              "accepted": 457,
+              "coverage": 0.8031634446397188,
+              "accepted_malignant": 163,
+              "malignant_coverage": 0.7688679245283019,
+              "errors": 3,
+              "selective_risk": 0.006564551422319475,
+              "malignant_selective_risk": 0.018404907975460124
+            }
+          }
+        },
+        "0.5": {
+          "n": 569,
+          "tn": 339,
+          "fp": 18,
+          "fn": 12,
+          "tp": 200,
+          "accuracy": 0.9472759226713533,
+          "malignant_precision": 0.9174311926605505,
+          "malignant_sensitivity": 0.9433962264150944,
+          "specificity": 0.9495798319327731,
+          "malignant_f1": 0.9302325581395349,
+          "roc_auc": 0.9850298610010041,
+          "pr_auc": 0.9798810195049832,
+          "brier_score": 0.04014338678217864,
+          "top_label_ece": 0.011557971486796582,
+          "false_negative_rate": 0.05660377358490566,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 510,
+              "coverage": 0.8963093145869947,
+              "error_count": 12,
+              "selective_risk": 0.023529411764705882,
+              "malignant_false_negative_count": 7,
+              "malignant_false_negative_rate": 0.0330188679245283
+            },
+            "0.9": {
+              "coverage_count": 473,
+              "coverage": 0.8312829525483304,
+              "error_count": 8,
+              "selective_risk": 0.016913319238900635,
+              "malignant_false_negative_count": 5,
+              "malignant_false_negative_rate": 0.02358490566037736
+            }
+          },
+          "confident_error_rate_at_0.8": 0.023529411764705882,
+          "high_confidence_false_negative_rate_at_0.8": 0.0330188679245283,
+          "confident_error_rate_at_0.9": 0.016913319238900635,
+          "high_confidence_false_negative_rate_at_0.9": 0.02358490566037736,
+          "log_loss": 0.1490558686786861,
+          "selective": {
+            "0.8": {
+              "accepted": 510,
+              "coverage": 0.8963093145869947,
+              "accepted_malignant": 188,
+              "malignant_coverage": 0.8867924528301887,
+              "errors": 12,
+              "selective_risk": 0.023529411764705882,
+              "malignant_selective_risk": 0.03723404255319149
+            },
+            "0.9": {
+              "accepted": 473,
+              "coverage": 0.8312829525483304,
+              "accepted_malignant": 176,
+              "malignant_coverage": 0.8301886792452831,
+              "errors": 8,
+              "selective_risk": 0.016913319238900635,
+              "malignant_selective_risk": 0.028409090909090908
+            },
+            "0.95": {
+              "accepted": 438,
+              "coverage": 0.7697715289982425,
+              "accepted_malignant": 159,
+              "malignant_coverage": 0.75,
+              "errors": 4,
+              "selective_risk": 0.0091324200913242,
+              "malignant_selective_risk": 0.018867924528301886
+            }
+          }
+        }
+      }
+    },
+    {
+      "models": {
+        "prevalence": {
+          "n": 569,
+          "tn": 357,
+          "fp": 0,
+          "fn": 212,
+          "tp": 0,
+          "accuracy": 0.6274165202108963,
+          "malignant_precision": 0.0,
+          "malignant_sensitivity": 0.0,
+          "specificity": 1.0,
+          "malignant_f1": 0.0,
+          "roc_auc": 0.4954944241847683,
+          "pr_auc": 0.37032362861553425,
+          "brier_score": 0.23377383587694586,
+          "top_label_ece": 4.912917687116547e-07,
+          "false_negative_rate": 1.0,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 0,
+              "coverage": 0.0,
+              "error_count": 0,
+              "selective_risk": null,
+              "malignant_false_negative_count": 0,
+              "malignant_false_negative_rate": 0.0
+            },
+            "0.9": {
+              "coverage_count": 0,
+              "coverage": 0.0,
+              "error_count": 0,
+              "selective_risk": null,
+              "malignant_false_negative_count": 0,
+              "malignant_false_negative_rate": 0.0
+            }
+          },
+          "confident_error_rate_at_0.8": null,
+          "high_confidence_false_negative_rate_at_0.8": 0.0,
+          "confident_error_rate_at_0.9": null,
+          "high_confidence_false_negative_rate_at_0.9": 0.0,
+          "log_loss": 0.6603351850645472,
+          "selective": {
+            "0.8": {
+              "accepted": 0,
+              "coverage": 0.0,
+              "accepted_malignant": 0,
+              "malignant_coverage": 0.0,
+              "errors": 0,
+              "selective_risk": null,
+              "malignant_selective_risk": null
+            },
+            "0.9": {
+              "accepted": 0,
+              "coverage": 0.0,
+              "accepted_malignant": 0,
+              "malignant_coverage": 0.0,
+              "errors": 0,
+              "selective_risk": null,
+              "malignant_selective_risk": null
+            },
+            "0.95": {
+              "accepted": 0,
+              "coverage": 0.0,
+              "accepted_malignant": 0,
+              "malignant_coverage": 0.0,
+              "errors": 0,
+              "selective_risk": null,
+              "malignant_selective_risk": null
+            }
+          }
+        },
+        "tree": {
+          "n": 569,
+          "tn": 340,
+          "fp": 17,
+          "fn": 19,
+          "tp": 193,
+          "accuracy": 0.9367311072056239,
+          "malignant_precision": 0.919047619047619,
+          "malignant_sensitivity": 0.910377358490566,
+          "specificity": 0.9523809523809523,
+          "malignant_f1": 0.9146919431279621,
+          "roc_auc": 0.9313791554357592,
+          "pr_auc": 0.8700720593970916,
+          "brier_score": 0.0632688927943761,
+          "top_label_ece": 0.06326889279437609,
+          "false_negative_rate": 0.08962264150943396,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 569,
+              "coverage": 1.0,
+              "error_count": 36,
+              "selective_risk": 0.0632688927943761,
+              "malignant_false_negative_count": 19,
+              "malignant_false_negative_rate": 0.08962264150943396
+            },
+            "0.9": {
+              "coverage_count": 569,
+              "coverage": 1.0,
+              "error_count": 36,
+              "selective_risk": 0.0632688927943761,
+              "malignant_false_negative_count": 19,
+              "malignant_false_negative_rate": 0.08962264150943396
+            }
+          },
+          "confident_error_rate_at_0.8": 0.0632688927943761,
+          "high_confidence_false_negative_rate_at_0.8": 0.08962264150943396,
+          "confident_error_rate_at_0.9": 0.0632688927943761,
+          "high_confidence_false_negative_rate_at_0.9": 0.08962264150943396,
+          "log_loss": 2.280442042193704,
+          "selective": {
+            "0.8": {
+              "accepted": 569,
+              "coverage": 1.0,
+              "accepted_malignant": 212,
+              "malignant_coverage": 1.0,
+              "errors": 36,
+              "selective_risk": 0.0632688927943761,
+              "malignant_selective_risk": 0.08962264150943396
+            },
+            "0.9": {
+              "accepted": 569,
+              "coverage": 1.0,
+              "accepted_malignant": 212,
+              "malignant_coverage": 1.0,
+              "errors": 36,
+              "selective_risk": 0.0632688927943761,
+              "malignant_selective_risk": 0.08962264150943396
+            },
+            "0.95": {
+              "accepted": 569,
+              "coverage": 1.0,
+              "accepted_malignant": 212,
+              "malignant_coverage": 1.0,
+              "errors": 36,
+              "selective_risk": 0.0632688927943761,
+              "malignant_selective_risk": 0.08962264150943396
+            }
+          }
+        },
+        "knn": {
+          "n": 569,
+          "tn": 353,
+          "fp": 4,
+          "fn": 16,
+          "tp": 196,
+          "accuracy": 0.9648506151142355,
+          "malignant_precision": 0.98,
+          "malignant_sensitivity": 0.9245283018867925,
+          "specificity": 0.988795518207283,
+          "malignant_f1": 0.9514563106796117,
+          "roc_auc": 0.9860274298398606,
+          "pr_auc": 0.9802968270352312,
+          "brier_score": 0.028330404217926188,
+          "top_label_ece": 0.020035149384885834,
+          "false_negative_rate": 0.07547169811320754,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 548,
+              "coverage": 0.9630931458699473,
+              "error_count": 11,
+              "selective_risk": 0.020072992700729927,
+              "malignant_false_negative_count": 10,
+              "malignant_false_negative_rate": 0.04716981132075472
+            },
+            "0.9": {
+              "coverage_count": 479,
+              "coverage": 0.8418277680140598,
+              "error_count": 4,
+              "selective_risk": 0.008350730688935281,
+              "malignant_false_negative_count": 4,
+              "malignant_false_negative_rate": 0.018867924528301886
+            }
+          },
+          "confident_error_rate_at_0.8": 0.020072992700729927,
+          "high_confidence_false_negative_rate_at_0.8": 0.04716981132075472,
+          "confident_error_rate_at_0.9": 0.008350730688935281,
+          "high_confidence_false_negative_rate_at_0.9": 0.018867924528301886,
+          "log_loss": 0.3227629230176585,
+          "selective": {
+            "0.8": {
+              "accepted": 548,
+              "coverage": 0.9630931458699473,
+              "accepted_malignant": 200,
+              "malignant_coverage": 0.9433962264150944,
+              "errors": 11,
+              "selective_risk": 0.020072992700729927,
+              "malignant_selective_risk": 0.05
+            },
+            "0.9": {
+              "accepted": 479,
+              "coverage": 0.8418277680140598,
+              "accepted_malignant": 171,
+              "malignant_coverage": 0.8066037735849056,
+              "errors": 4,
+              "selective_risk": 0.008350730688935281,
+              "malignant_selective_risk": 0.023391812865497075
+            },
+            "0.95": {
+              "accepted": 479,
+              "coverage": 0.8418277680140598,
+              "accepted_malignant": 171,
+              "malignant_coverage": 0.8066037735849056,
+              "errors": 4,
+              "selective_risk": 0.008350730688935281,
+              "malignant_selective_risk": 0.023391812865497075
+            }
+          }
+        },
+        "logistic": {
+          "n": 569,
+          "tn": 352,
+          "fp": 5,
+          "fn": 9,
+          "tp": 203,
+          "accuracy": 0.9753954305799648,
+          "malignant_precision": 0.9759615384615384,
+          "malignant_sensitivity": 0.9575471698113207,
+          "specificity": 0.9859943977591037,
+          "malignant_f1": 0.9666666666666667,
+          "roc_auc": 0.9947412927435124,
+          "pr_auc": 0.9935852710313268,
+          "brier_score": 0.01984439138242987,
+          "top_label_ece": 0.01022238664961289,
+          "false_negative_rate": 0.04245283018867924,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 533,
+              "coverage": 0.9367311072056239,
+              "error_count": 5,
+              "selective_risk": 0.009380863039399626,
+              "malignant_false_negative_count": 5,
+              "malignant_false_negative_rate": 0.02358490566037736
+            },
+            "0.9": {
+              "coverage_count": 511,
+              "coverage": 0.8980667838312829,
+              "error_count": 4,
+              "selective_risk": 0.007827788649706457,
+              "malignant_false_negative_count": 4,
+              "malignant_false_negative_rate": 0.018867924528301886
+            }
+          },
+          "confident_error_rate_at_0.8": 0.009380863039399626,
+          "high_confidence_false_negative_rate_at_0.8": 0.02358490566037736,
+          "confident_error_rate_at_0.9": 0.007827788649706457,
+          "high_confidence_false_negative_rate_at_0.9": 0.018867924528301886,
+          "log_loss": 0.07591068529330906,
+          "selective": {
+            "0.8": {
+              "accepted": 533,
+              "coverage": 0.9367311072056239,
+              "accepted_malignant": 195,
+              "malignant_coverage": 0.9198113207547169,
+              "errors": 5,
+              "selective_risk": 0.009380863039399626,
+              "malignant_selective_risk": 0.02564102564102564
+            },
+            "0.9": {
+              "accepted": 511,
+              "coverage": 0.8980667838312829,
+              "accepted_malignant": 188,
+              "malignant_coverage": 0.8867924528301887,
+              "errors": 4,
+              "selective_risk": 0.007827788649706457,
+              "malignant_selective_risk": 0.02127659574468085
+            },
+            "0.95": {
+              "accepted": 486,
+              "coverage": 0.8541300527240774,
+              "accepted_malignant": 179,
+              "malignant_coverage": 0.8443396226415094,
+              "errors": 2,
+              "selective_risk": 0.00411522633744856,
+              "malignant_selective_risk": 0.0111731843575419
+            }
+          }
+        },
+        "nested_calibrated": {
+          "n": 569,
+          "tn": 354,
+          "fp": 3,
+          "fn": 14,
+          "tp": 198,
+          "accuracy": 0.9701230228471002,
+          "malignant_precision": 0.9850746268656716,
+          "malignant_sensitivity": 0.9339622641509434,
+          "specificity": 0.9915966386554622,
+          "malignant_f1": 0.9588377723970944,
+          "roc_auc": 0.9875402991385234,
+          "pr_auc": 0.9873221292036699,
+          "brier_score": 0.02518538354066713,
+          "top_label_ece": 0.015163605458049505,
+          "false_negative_rate": 0.0660377358490566,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 533,
+              "coverage": 0.9367311072056239,
+              "error_count": 9,
+              "selective_risk": 0.016885553470919325,
+              "malignant_false_negative_count": 8,
+              "malignant_false_negative_rate": 0.03773584905660377
+            },
+            "0.9": {
+              "coverage_count": 511,
+              "coverage": 0.8980667838312829,
+              "error_count": 7,
+              "selective_risk": 0.0136986301369863,
+              "malignant_false_negative_count": 7,
+              "malignant_false_negative_rate": 0.0330188679245283
+            }
+          },
+          "confident_error_rate_at_0.8": 0.016885553470919325,
+          "high_confidence_false_negative_rate_at_0.8": 0.03773584905660377,
+          "confident_error_rate_at_0.9": 0.0136986301369863,
+          "high_confidence_false_negative_rate_at_0.9": 0.0330188679245283,
+          "log_loss": 0.11310592210158699,
+          "selective": {
+            "0.8": {
+              "accepted": 533,
+              "coverage": 0.9367311072056239,
+              "accepted_malignant": 192,
+              "malignant_coverage": 0.9056603773584906,
+              "errors": 9,
+              "selective_risk": 0.016885553470919325,
+              "malignant_selective_risk": 0.041666666666666664
+            },
+            "0.9": {
+              "accepted": 511,
+              "coverage": 0.8980667838312829,
+              "accepted_malignant": 185,
+              "malignant_coverage": 0.8726415094339622,
+              "errors": 7,
+              "selective_risk": 0.0136986301369863,
+              "malignant_selective_risk": 0.03783783783783784
+            },
+            "0.95": {
+              "accepted": 489,
+              "coverage": 0.859402460456942,
+              "accepted_malignant": 176,
+              "malignant_coverage": 0.8301886792452831,
+              "errors": 6,
+              "selective_risk": 0.012269938650306749,
+              "malignant_selective_risk": 0.03409090909090909
+            }
+          }
+        }
+      },
+      "uncalibrated_selected": {
+        "n": 569,
+        "tn": 355,
+        "fp": 2,
+        "fn": 10,
+        "tp": 202,
+        "accuracy": 0.9789103690685413,
+        "malignant_precision": 0.9901960784313726,
+        "malignant_sensitivity": 0.9528301886792453,
+        "specificity": 0.9943977591036415,
+        "malignant_f1": 0.9711538461538461,
+        "roc_auc": 0.9879366841076053,
+        "pr_auc": 0.988514218811261,
+        "brier_score": 0.023877489336418638,
+        "top_label_ece": 0.02792701342337099,
+        "false_negative_rate": 0.04716981132075472,
+        "confident_errors": {
+          "0.8": {
+            "coverage_count": 528,
+            "coverage": 0.9279437609841827,
+            "error_count": 8,
+            "selective_risk": 0.015151515151515152,
+            "malignant_false_negative_count": 7,
+            "malignant_false_negative_rate": 0.0330188679245283
+          },
+          "0.9": {
+            "coverage_count": 504,
+            "coverage": 0.8857644991212654,
+            "error_count": 8,
+            "selective_risk": 0.015873015873015872,
+            "malignant_false_negative_count": 7,
+            "malignant_false_negative_rate": 0.0330188679245283
+          }
+        },
+        "confident_error_rate_at_0.8": 0.015151515151515152,
+        "high_confidence_false_negative_rate_at_0.8": 0.0330188679245283,
+        "confident_error_rate_at_0.9": 0.015873015873015872,
+        "high_confidence_false_negative_rate_at_0.9": 0.0330188679245283,
+        "log_loss": 0.1562936554438342,
+        "selective": {
+          "0.8": {
+            "accepted": 528,
+            "coverage": 0.9279437609841827,
+            "accepted_malignant": 191,
+            "malignant_coverage": 0.9009433962264151,
+            "errors": 8,
+            "selective_risk": 0.015151515151515152,
+            "malignant_selective_risk": 0.03664921465968586
+          },
+          "0.9": {
+            "accepted": 504,
+            "coverage": 0.8857644991212654,
+            "accepted_malignant": 186,
+            "malignant_coverage": 0.8773584905660378,
+            "errors": 8,
+            "selective_risk": 0.015873015873015872,
+            "malignant_selective_risk": 0.03763440860215054
+          },
+          "0.95": {
+            "accepted": 465,
+            "coverage": 0.8172231985940246,
+            "accepted_malignant": 168,
+            "malignant_coverage": 0.7924528301886793,
+            "errors": 3,
+            "selective_risk": 0.0064516129032258064,
+            "malignant_selective_risk": 0.017857142857142856
+          }
+        }
+      },
+      "threshold_decisions": {
+        "sensitivity": 0.9528301886792453,
+        "specificity": 0.9775910364145658,
+        "false_negatives": 10,
+        "false_positives": 8,
+        "malignant_count": 212,
+        "benign_count": 357
+      },
+      "thresholds": [
+        0.47793176238886154,
+        0.35611859392306594,
+        0.33314211265915517,
+        0.23286790657707312,
+        0.5673979777888829
+      ],
+      "selected_models": [
+        {
+          "model": "SVC(probability=True, random_state=446)",
+          "model__C": 10,
+          "model__gamma": "scale"
+        },
+        {
+          "model": "KNeighborsClassifier()",
+          "model__n_neighbors": 3,
+          "model__weights": "distance"
+        },
+        {
+          "model": "LogisticRegression(max_iter=3000, random_state=452)",
+          "model__C": 1
+        },
+        {
+          "model": "LogisticRegression(max_iter=3000, random_state=455)",
+          "model__C": 1
+        },
+        {
+          "model": "SVC(probability=True, random_state=458)",
+          "model__C": 10,
+          "model__gamma": "scale"
+        }
+      ],
+      "stress": {
+        "0.1": {
+          "n": 569,
+          "tn": 354,
+          "fp": 3,
+          "fn": 13,
+          "tp": 199,
+          "accuracy": 0.9718804920913884,
+          "malignant_precision": 0.9851485148514851,
+          "malignant_sensitivity": 0.9386792452830188,
+          "specificity": 0.9915966386554622,
+          "malignant_f1": 0.961352657004831,
+          "roc_auc": 0.9896477458908091,
+          "pr_auc": 0.9888274530871468,
+          "brier_score": 0.025517802761066292,
+          "top_label_ece": 0.013042856147101156,
+          "false_negative_rate": 0.06132075471698113,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 534,
+              "coverage": 0.9384885764499121,
+              "error_count": 10,
+              "selective_risk": 0.018726591760299626,
+              "malignant_false_negative_count": 8,
+              "malignant_false_negative_rate": 0.03773584905660377
+            },
+            "0.9": {
+              "coverage_count": 512,
+              "coverage": 0.8998242530755711,
+              "error_count": 7,
+              "selective_risk": 0.013671875,
+              "malignant_false_negative_count": 7,
+              "malignant_false_negative_rate": 0.0330188679245283
+            }
+          },
+          "confident_error_rate_at_0.8": 0.018726591760299626,
+          "high_confidence_false_negative_rate_at_0.8": 0.03773584905660377,
+          "confident_error_rate_at_0.9": 0.013671875,
+          "high_confidence_false_negative_rate_at_0.9": 0.0330188679245283,
+          "log_loss": 0.11109464241772626,
+          "selective": {
+            "0.8": {
+              "accepted": 534,
+              "coverage": 0.9384885764499121,
+              "accepted_malignant": 193,
+              "malignant_coverage": 0.910377358490566,
+              "errors": 10,
+              "selective_risk": 0.018726591760299626,
+              "malignant_selective_risk": 0.04145077720207254
+            },
+            "0.9": {
+              "accepted": 512,
+              "coverage": 0.8998242530755711,
+              "accepted_malignant": 186,
+              "malignant_coverage": 0.8773584905660378,
+              "errors": 7,
+              "selective_risk": 0.013671875,
+              "malignant_selective_risk": 0.03763440860215054
+            },
+            "0.95": {
+              "accepted": 481,
+              "coverage": 0.8453427065026362,
+              "accepted_malignant": 174,
+              "malignant_coverage": 0.8207547169811321,
+              "errors": 4,
+              "selective_risk": 0.008316008316008316,
+              "malignant_selective_risk": 0.022988505747126436
+            }
+          }
+        },
+        "0.25": {
+          "n": 569,
+          "tn": 353,
+          "fp": 4,
+          "fn": 17,
+          "tp": 195,
+          "accuracy": 0.9630931458699473,
+          "malignant_precision": 0.9798994974874372,
+          "malignant_sensitivity": 0.9198113207547169,
+          "specificity": 0.988795518207283,
+          "malignant_f1": 0.948905109489051,
+          "roc_auc": 0.9890003171079752,
+          "pr_auc": 0.9875109894216156,
+          "brier_score": 0.029016525719620122,
+          "top_label_ece": 0.013483686364026097,
+          "false_negative_rate": 0.08018867924528301,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 528,
+              "coverage": 0.9279437609841827,
+              "error_count": 9,
+              "selective_risk": 0.017045454545454544,
+              "malignant_false_negative_count": 7,
+              "malignant_false_negative_rate": 0.0330188679245283
+            },
+            "0.9": {
+              "coverage_count": 506,
+              "coverage": 0.8892794376098418,
+              "error_count": 7,
+              "selective_risk": 0.01383399209486166,
+              "malignant_false_negative_count": 6,
+              "malignant_false_negative_rate": 0.02830188679245283
+            }
+          },
+          "confident_error_rate_at_0.8": 0.017045454545454544,
+          "high_confidence_false_negative_rate_at_0.8": 0.0330188679245283,
+          "confident_error_rate_at_0.9": 0.01383399209486166,
+          "high_confidence_false_negative_rate_at_0.9": 0.02830188679245283,
+          "log_loss": 0.11737111302178004,
+          "selective": {
+            "0.8": {
+              "accepted": 528,
+              "coverage": 0.9279437609841827,
+              "accepted_malignant": 192,
+              "malignant_coverage": 0.9056603773584906,
+              "errors": 9,
+              "selective_risk": 0.017045454545454544,
+              "malignant_selective_risk": 0.036458333333333336
+            },
+            "0.9": {
+              "accepted": 506,
+              "coverage": 0.8892794376098418,
+              "accepted_malignant": 185,
+              "malignant_coverage": 0.8726415094339622,
+              "errors": 7,
+              "selective_risk": 0.01383399209486166,
+              "malignant_selective_risk": 0.032432432432432434
+            },
+            "0.95": {
+              "accepted": 471,
+              "coverage": 0.827768014059754,
+              "accepted_malignant": 169,
+              "malignant_coverage": 0.7971698113207547,
+              "errors": 5,
+              "selective_risk": 0.010615711252653927,
+              "malignant_selective_risk": 0.023668639053254437
+            }
+          }
+        },
+        "0.5": {
+          "n": 569,
+          "tn": 346,
+          "fp": 11,
+          "fn": 22,
+          "tp": 190,
+          "accuracy": 0.9420035149384886,
+          "malignant_precision": 0.945273631840796,
+          "malignant_sensitivity": 0.8962264150943396,
+          "specificity": 0.969187675070028,
+          "malignant_f1": 0.9200968523002422,
+          "roc_auc": 0.9838605253422122,
+          "pr_auc": 0.9780002058456686,
+          "brier_score": 0.04173050071683068,
+          "top_label_ece": 0.01624487696260282,
+          "false_negative_rate": 0.10377358490566038,
+          "confident_errors": {
+            "0.8": {
+              "coverage_count": 513,
+              "coverage": 0.9015817223198594,
+              "error_count": 15,
+              "selective_risk": 0.029239766081871343,
+              "malignant_false_negative_count": 9,
+              "malignant_false_negative_rate": 0.04245283018867924
+            },
+            "0.9": {
+              "coverage_count": 479,
+              "coverage": 0.8418277680140598,
+              "error_count": 7,
+              "selective_risk": 0.014613778705636743,
+              "malignant_false_negative_count": 4,
+              "malignant_false_negative_rate": 0.018867924528301886
+            }
+          },
+          "confident_error_rate_at_0.8": 0.029239766081871343,
+          "high_confidence_false_negative_rate_at_0.8": 0.04245283018867924,
+          "confident_error_rate_at_0.9": 0.014613778705636743,
+          "high_confidence_false_negative_rate_at_0.9": 0.018867924528301886,
+          "log_loss": 0.15253253723669813,
+          "selective": {
+            "0.8": {
+              "accepted": 513,
+              "coverage": 0.9015817223198594,
+              "accepted_malignant": 187,
+              "malignant_coverage": 0.8820754716981132,
+              "errors": 15,
+              "selective_risk": 0.029239766081871343,
+              "malignant_selective_risk": 0.0481283422459893
+            },
+            "0.9": {
+              "accepted": 479,
+              "coverage": 0.8418277680140598,
+              "accepted_malignant": 172,
+              "malignant_coverage": 0.8113207547169812,
+              "errors": 7,
+              "selective_risk": 0.014613778705636743,
+              "malignant_selective_risk": 0.023255813953488372
+            },
+            "0.95": {
+              "accepted": 446,
+              "coverage": 0.7838312829525483,
+              "accepted_malignant": 160,
+              "malignant_coverage": 0.7547169811320755,
+              "errors": 3,
+              "selective_risk": 0.006726457399103139,
+              "malignant_selective_risk": 0.0125
+            }
+          }
+        }
+      }
+    }
+  ]
+}
