@@ -66,3 +66,12 @@ clinically comparable.
 
 **Conclusion:** These models are experimental classroom examples, not validated
 clinical decision systems. No independent clinical performance claim is made.
+
+
+## Submission follow-up
+
+See [SUBMISSION.md](SUBMISSION.md) for the exact source-mirror match of all
+569 diagnostic records, 156 feature overlaps with the prognostic cohort,
+the conservative threshold tradeoff and the independent-cohort eligibility
+and evaluation code. Patient identity across sites, independent performance
+and clinical utility are still not established.

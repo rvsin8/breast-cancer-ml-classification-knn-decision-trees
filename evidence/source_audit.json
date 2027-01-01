@@ -1,0 +1,19 @@
+{
+  "diagnostic": {
+    "rows": 569,
+    "unique_source_ids": 569,
+    "exact_packaged_feature_and_label_match_in_order": true,
+    "file_sha256": "d606af411f3e5be8a317a5a8b652b425aaf0ff38ca683d5327ffff94c3695f4a",
+    "packaged_fingerprint": "b944e601f2291e48e880d1a25534eb22fabe5d13c359d2c2729e846398e567e4"
+  },
+  "prognostic": {
+    "rows": 198,
+    "unique_source_ids": 198,
+    "exact_feature_overlap_rows": 156,
+    "unique_diagnostic_overlap_rows": 156,
+    "overlapping_diagnostic_malignant": 156,
+    "source_identifier_overlap": 139,
+    "file_sha256": "f2bd5ccdb6086fa832370dc043319907430cf6bfcfd3b96a3961a357be345c8e"
+  },
+  "scope": "Unique source record identifiers, not verified unique persons; prognostic endpoint is recurrence, not benign/malignant. No patient identifiers exported. Not external validation."
+}

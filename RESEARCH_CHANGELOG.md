@@ -26,3 +26,7 @@
   archived aggregate results, and added a manual-only quality workflow.
 - Preserved original notebook and historical evidence; clinical use remains
   explicitly out of scope.
+
+- Submission follow-up: source-mirror/overlap audit, rank-tolerance threshold
+  comparison, full-refit OOB bootstrap and frozen external cohort evaluator;
+  no clinical claims or fabricated external cohort.

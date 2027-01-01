@@ -28,3 +28,11 @@ experiments are documented in [VALIDATION_REPORT.md](VALIDATION_REPORT.md).
 The new results are internal and row-wise, not independent validation. A
 95% empirical sensitivity target did not transfer consistently to the outer
 folds. No model or threshold is designated for clinical use.
+
+## Source audit and conservative threshold
+
+A pinned WDBC mirror matches all packaged features and labels in order and
+has unique source identifiers. This is record-level identity, not verified
+patient linkage. The WPBC cohort overlaps and has a different endpoint.
+See [SUBMISSION.md](SUBMISSION.md) for internal threshold results and
+independent evaluation boundaries.
