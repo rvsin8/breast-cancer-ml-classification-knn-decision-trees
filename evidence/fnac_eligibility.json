@@ -1,0 +1,24 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.20763900",
+  "license": "CC BY 4.0 (Zenodo v3 record)",
+  "metadata_sha256": "9da36725e3de1f264cecd2624ccb983224690e8c44bdd366f4764fd5cf43d7fc",
+  "patients": 321,
+  "slides": 470,
+  "patient_categories": {
+    "C1": 4,
+    "C2": 194,
+    "C3": 11,
+    "C4": 11,
+    "C5": 101
+  },
+  "raw_patient_site_strings": 14,
+  "format_normalized_patient_site_strings": 13,
+  "sites_with_both_C2_and_C5": 9,
+  "slides_linked_to_patient": 470,
+  "slide_site_mismatches_after_format_normalization": 0,
+  "slide_category_mismatches": 0,
+  "C2_C5_patient_count": 295,
+  "feature_compatible": false,
+  "direct_WDBC_external_validation_eligible": false,
+  "boundary": "Metadata categories are cytology labels, not confirmed final clinical diagnosis. Image feature equivalence, reference standard and patient/site identity require independent review. No target image, classifier or outcome evaluation."
+}

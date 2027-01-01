@@ -109,3 +109,13 @@ frozen independent-cohort evaluation protocol. All 569 diagnostic records
 match a pinned source mirror; the prognostic cohort overlaps and is rejected
 as an external test. The rank-tolerance study reached 98.49% mean sensitivity
 at 69.55% specificity internally, not a clinical validation claim.
+
+## January 2027 low-false-negative benchmark
+
+The [paired comparison](LOW_FNR_REPORT.md) tested 11 candidate ranking
+models with separate conservative threshold calibration. The selected
+procedure increased internal mean sensitivity to 98.82% but reduced
+specificity from 69.55% to 66.27%; the primary endpoint did not improve.
+A [multicenter FNAC data eligibility audit](FNAC_EXTERNAL_COHORT.md)
+identifies an independent image cohort, not a compatible WDBC test set.
+No clinical or state-of-the-art claim is made.
