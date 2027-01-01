@@ -35,8 +35,8 @@ from the original source and record its URL, version, license, and checksum.
 The repeated cross-validation runner can instead use scikit-learn's packaged
 copy of the Wisconsin Diagnostic dataset, avoiding an untracked CSV. This
 fallback is the same named source dataset, but its identity against the
-unavailable Kaggle CSV has not been checked. The pinned environment was tested
-with Python 3.12.3:
+unavailable Kaggle CSV has not been checked. The original archived experiment used Python 3.12.3; the current
+dependency pins were verified locally with Python 3.12.16:
 
 ```bash
 python -m venv .venv
@@ -81,3 +81,22 @@ Run the regression suite with the pinned environment:
 ```bash
 python -m unittest discover -s tests -v
 ```
+
+
+## Extended research benchmark (December 2026)
+
+A new [nested validation report](VALIDATION_REPORT.md) compares prevalence,
+tree, KNN and logistic baselines with independent within-fold calibration and
+threshold selection, paired uncertainty and synthetic perturbations. See the
+[aggregate results](evidence/nested_validation.json) for the full 25-fold
+experiment. The fixed logistic baseline achieved 97.75% mean accuracy and
+95.85% malignant sensitivity in this internal benchmark. This result does
+not establish diagnostic performance in a new population.
+
+```bash
+python -m experiments.nested_validation --output results/nested_validation.json
+```
+
+The updated dependency file reflects the locally tested Python 3.12.16
+scientific stack. Run the full unittest suite before changing the protocol.
+The original notebook and historical audit remain for provenance.

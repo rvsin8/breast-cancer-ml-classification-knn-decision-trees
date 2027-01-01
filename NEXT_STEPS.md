@@ -56,3 +56,12 @@ Until independent, patient-level, site-aware validation and a prospective
 clinical utility/safety study are completed, describe the repository only as an
 educational machine-learning example. Do not frame either model as a diagnostic
 decision system or recommend clinical use.
+
+
+## December 31 engineering update
+
+The nested model comparison, held-out calibration, separate threshold
+selection, synthetic stress test, and conditional paired bootstrap have been
+implemented and run. See [VALIDATION_REPORT.md](VALIDATION_REPORT.md).
+The original source identity, independent patient/site-aware cohort,
+full-procedure uncertainty and prospective clinical evaluation remain open.
