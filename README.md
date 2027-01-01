@@ -100,3 +100,12 @@ python -m experiments.nested_validation --output results/nested_validation.json
 The updated dependency file reflects the locally tested Python 3.12.16
 scientific stack. Run the full unittest suite before changing the protocol.
 The original notebook and historical audit remain for provenance.
+
+## Submission follow-up
+
+Read the [research submission](SUBMISSION.md) for the source identity and
+overlap audit, conservative-threshold results, full-refit bootstrap and
+frozen independent-cohort evaluation protocol. All 569 diagnostic records
+match a pinned source mirror; the prognostic cohort overlaps and is rejected
+as an external test. The rank-tolerance study reached 98.49% mean sensitivity
+at 69.55% specificity internally, not a clinical validation claim.

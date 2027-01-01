@@ -1,0 +1,747 @@
+{
+  "dataset": {
+    "kind": "scikit-learn packaged dataset",
+    "loader": "sklearn.datasets.load_breast_cancer",
+    "sklearn_version": "1.8.0",
+    "sha256_canonical_data": "b944e601f2291e48e880d1a25534eb22fabe5d13c359d2c2729e846398e567e4"
+  },
+  "protocol": {
+    "repeats": 10,
+    "folds": 5,
+    "bootstrap_refits": 200,
+    "seed": 42,
+    "threshold_model": "fixed standardized logistic regression, 60% fit/40% threshold calibration within each outer train",
+    "scope": "internal row-wise; rank tolerance assumes independent exchangeable calibration and future malignant scores; not established here",
+    "bootstrap_scope": "stratified in-bag full logistic refits and disjoint OOB evaluation; descriptive percentile spread, not a confidence interval"
+  },
+  "threshold_comparison": {
+    "fixed_0.5": {
+      "sensitivity": {
+        "mean": 0.9542452830188679,
+        "min": 0.9433962264150944,
+        "max": 0.9716981132075472
+      },
+      "specificity": {
+        "mean": 0.988515406162465,
+        "min": 0.9831932773109243,
+        "max": 0.9943977591036415
+      },
+      "repeats_meeting_empirical_95": 6
+    },
+    "empirical_95": {
+      "sensitivity": {
+        "mean": 0.9367924528301886,
+        "min": 0.9150943396226415,
+        "max": 0.9575471698113207
+      },
+      "specificity": {
+        "mean": 0.9862745098039216,
+        "min": 0.9663865546218487,
+        "max": 1.0
+      },
+      "repeats_meeting_empirical_95": 1
+    },
+    "rank_tolerance_95": {
+      "sensitivity": {
+        "mean": 0.9849056603773585,
+        "min": 0.9622641509433962,
+        "max": 0.9952830188679245
+      },
+      "specificity": {
+        "mean": 0.6955182072829131,
+        "min": 0.4789915966386555,
+        "max": 0.8235294117647058
+      },
+      "repeats_meeting_empirical_95": 10
+    }
+  },
+  "per_repeat": [
+    {
+      "metrics": {
+        "fixed_0.5": {
+          "sensitivity": 0.9669811320754716,
+          "specificity": 0.9859943977591037,
+          "false_negatives": 7,
+          "false_positives": 5,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "empirical_95": {
+          "sensitivity": 0.9292452830188679,
+          "specificity": 0.9971988795518207,
+          "false_negatives": 15,
+          "false_positives": 1,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "rank_tolerance_95": {
+          "sensitivity": 0.9622641509433962,
+          "specificity": 0.6610644257703081,
+          "false_negatives": 8,
+          "false_positives": 121,
+          "malignant_count": 212,
+          "benign_count": 357
+        }
+      },
+      "thresholds": [
+        {
+          "empirical": 0.48621875181696234,
+          "threshold": 0.005526178284822621,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.9081392882356601,
+          "threshold": 0.6588935953815155,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.8074066845996456,
+          "threshold": 0.10560320722128337,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.7100800678876753,
+          "threshold": 0.0026396877772755785,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.5242849986973417,
+          "threshold": 0.0007361931586029063,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "fixed_0.5": {
+          "sensitivity": 0.9528301886792453,
+          "specificity": 0.988795518207283,
+          "false_negatives": 10,
+          "false_positives": 4,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "empirical_95": {
+          "sensitivity": 0.9245283018867925,
+          "specificity": 0.9915966386554622,
+          "false_negatives": 16,
+          "false_positives": 3,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "rank_tolerance_95": {
+          "sensitivity": 0.9811320754716981,
+          "specificity": 0.8235294117647058,
+          "false_negatives": 4,
+          "false_positives": 63,
+          "malignant_count": 212,
+          "benign_count": 357
+        }
+      },
+      "thresholds": [
+        {
+          "empirical": 0.6297803200841596,
+          "threshold": 0.39229700209979557,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.6766381046241501,
+          "threshold": 0.48162716456958893,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.6752913579128362,
+          "threshold": 0.12431499710290496,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.6302607229092888,
+          "threshold": 0.11183562747299029,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.5686007041399749,
+          "threshold": 0.0012506714343669487,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "fixed_0.5": {
+          "sensitivity": 0.9716981132075472,
+          "specificity": 0.9859943977591037,
+          "false_negatives": 6,
+          "false_positives": 5,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "empirical_95": {
+          "sensitivity": 0.9292452830188679,
+          "specificity": 0.9747899159663865,
+          "false_negatives": 15,
+          "false_positives": 9,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "rank_tolerance_95": {
+          "sensitivity": 0.9858490566037735,
+          "specificity": 0.6834733893557423,
+          "false_negatives": 3,
+          "false_positives": 113,
+          "malignant_count": 212,
+          "benign_count": 357
+        }
+      },
+      "thresholds": [
+        {
+          "empirical": 0.9379083684085517,
+          "threshold": 0.05339330305055748,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.6265795542004498,
+          "threshold": 0.0008367869047785132,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.5081014630024774,
+          "threshold": 0.08870171059089296,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.06566712994318857,
+          "threshold": 0.00039694146281529303,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.7675777414281554,
+          "threshold": 0.27944855309393535,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "fixed_0.5": {
+          "sensitivity": 0.9528301886792453,
+          "specificity": 0.9943977591036415,
+          "false_negatives": 10,
+          "false_positives": 2,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "empirical_95": {
+          "sensitivity": 0.9481132075471698,
+          "specificity": 0.9803921568627451,
+          "false_negatives": 11,
+          "false_positives": 7,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "rank_tolerance_95": {
+          "sensitivity": 0.9858490566037735,
+          "specificity": 0.7703081232492998,
+          "false_negatives": 3,
+          "false_positives": 82,
+          "malignant_count": 212,
+          "benign_count": 357
+        }
+      },
+      "thresholds": [
+        {
+          "empirical": 0.7967721571858054,
+          "threshold": 0.14896020851565234,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.7426780444333315,
+          "threshold": 0.3237037371255392,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.2523216642559941,
+          "threshold": 0.01671790918019045,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.35466395920685795,
+          "threshold": 0.0014846081171146091,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.3911649344054305,
+          "threshold": 0.12386679070048351,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "fixed_0.5": {
+          "sensitivity": 0.9481132075471698,
+          "specificity": 0.9859943977591037,
+          "false_negatives": 11,
+          "false_positives": 5,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "empirical_95": {
+          "sensitivity": 0.9575471698113207,
+          "specificity": 0.9663865546218487,
+          "false_negatives": 9,
+          "false_positives": 12,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "rank_tolerance_95": {
+          "sensitivity": 0.9952830188679245,
+          "specificity": 0.4789915966386555,
+          "false_negatives": 1,
+          "false_positives": 186,
+          "malignant_count": 212,
+          "benign_count": 357
+        }
+      },
+      "thresholds": [
+        {
+          "empirical": 0.577035769929489,
+          "threshold": 0.0005237809154228599,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.16273468728743798,
+          "threshold": 0.0005836266228270989,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.49723699827565887,
+          "threshold": 0.0033622922929486447,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.2531677230593023,
+          "threshold": 0.0005667914138343245,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.6340031080975358,
+          "threshold": 0.05550976164423634,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "fixed_0.5": {
+          "sensitivity": 0.9433962264150944,
+          "specificity": 0.9831932773109243,
+          "false_negatives": 12,
+          "false_positives": 6,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "empirical_95": {
+          "sensitivity": 0.9339622641509434,
+          "specificity": 0.988795518207283,
+          "false_negatives": 14,
+          "false_positives": 4,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "rank_tolerance_95": {
+          "sensitivity": 0.9858490566037735,
+          "specificity": 0.6834733893557423,
+          "false_negatives": 3,
+          "false_positives": 113,
+          "malignant_count": 212,
+          "benign_count": 357
+        }
+      },
+      "thresholds": [
+        {
+          "empirical": 0.42193283052104674,
+          "threshold": 0.005982800496432451,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.5386519473755021,
+          "threshold": 0.09325739827506493,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.7410950807908284,
+          "threshold": 0.007662766305458818,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.4436841746419037,
+          "threshold": 0.0007567030110597131,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.27866006362096496,
+          "threshold": 0.018117198737463466,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "fixed_0.5": {
+          "sensitivity": 0.9622641509433962,
+          "specificity": 0.9943977591036415,
+          "false_negatives": 8,
+          "false_positives": 2,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "empirical_95": {
+          "sensitivity": 0.9150943396226415,
+          "specificity": 1.0,
+          "false_negatives": 18,
+          "false_positives": 0,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "rank_tolerance_95": {
+          "sensitivity": 0.9858490566037735,
+          "specificity": 0.7310924369747899,
+          "false_negatives": 3,
+          "false_positives": 96,
+          "malignant_count": 212,
+          "benign_count": 357
+        }
+      },
+      "thresholds": [
+        {
+          "empirical": 0.4110362745120314,
+          "threshold": 0.2279093532310194,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.6152743921870644,
+          "threshold": 0.09872593864015791,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.6023684912617561,
+          "threshold": 0.0011800415458463026,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.9432576070512855,
+          "threshold": 0.0031323218379331994,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.8641008728027623,
+          "threshold": 0.09736486509868189,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "fixed_0.5": {
+          "sensitivity": 0.9481132075471698,
+          "specificity": 0.9915966386554622,
+          "false_negatives": 11,
+          "false_positives": 3,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "empirical_95": {
+          "sensitivity": 0.9481132075471698,
+          "specificity": 0.9915966386554622,
+          "false_negatives": 11,
+          "false_positives": 3,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "rank_tolerance_95": {
+          "sensitivity": 0.9811320754716981,
+          "specificity": 0.7927170868347339,
+          "false_negatives": 4,
+          "false_positives": 74,
+          "malignant_count": 212,
+          "benign_count": 357
+        }
+      },
+      "thresholds": [
+        {
+          "empirical": 0.5155604269414353,
+          "threshold": 0.00032910389013349916,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.44308648309385684,
+          "threshold": 0.2925398407698806,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.6262084996982853,
+          "threshold": 0.15999137080975095,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.6799767980416835,
+          "threshold": 0.10978548125994086,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.3976231950999226,
+          "threshold": 0.12733057223718036,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "fixed_0.5": {
+          "sensitivity": 0.9433962264150944,
+          "specificity": 0.9859943977591037,
+          "false_negatives": 12,
+          "false_positives": 5,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "empirical_95": {
+          "sensitivity": 0.9433962264150944,
+          "specificity": 0.9831932773109243,
+          "false_negatives": 12,
+          "false_positives": 6,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "rank_tolerance_95": {
+          "sensitivity": 0.9905660377358491,
+          "specificity": 0.7254901960784313,
+          "false_negatives": 2,
+          "false_positives": 98,
+          "malignant_count": 212,
+          "benign_count": 357
+        }
+      },
+      "thresholds": [
+        {
+          "empirical": 0.2539418910040311,
+          "threshold": 0.044584922096131165,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.5388469866570503,
+          "threshold": 0.0006380582583179013,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.7429640592941777,
+          "threshold": 0.07782313594491079,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.47498997746849136,
+          "threshold": 0.09102757074082124,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.632636522260066,
+          "threshold": 0.004833402387788246,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        }
+      ]
+    },
+    {
+      "metrics": {
+        "fixed_0.5": {
+          "sensitivity": 0.9528301886792453,
+          "specificity": 0.988795518207283,
+          "false_negatives": 10,
+          "false_positives": 4,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "empirical_95": {
+          "sensitivity": 0.9386792452830188,
+          "specificity": 0.988795518207283,
+          "false_negatives": 13,
+          "false_positives": 4,
+          "malignant_count": 212,
+          "benign_count": 357
+        },
+        "rank_tolerance_95": {
+          "sensitivity": 0.9952830188679245,
+          "specificity": 0.6050420168067226,
+          "false_negatives": 1,
+          "false_positives": 141,
+          "malignant_count": 212,
+          "benign_count": 357
+        }
+      },
+      "thresholds": [
+        {
+          "empirical": 0.42503786396298743,
+          "threshold": 0.00212001242925565,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.48885871290392324,
+          "threshold": 0.0006533877201465074,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.5938083255647294,
+          "threshold": 0.07034874680710228,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.6290747551391377,
+          "threshold": 0.06773101534720269,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        },
+        {
+          "empirical": 0.7286838167615038,
+          "threshold": 0.0025743421484561908,
+          "rank": 1,
+          "positive_calibration_count": 68,
+          "tolerance_confidence": 0.9694363540866759
+        }
+      ]
+    }
+  ],
+  "bootstrap_refit_variability": {
+    "accuracy": {
+      "median": 0.9733923303834808,
+      "percentile_2.5_97.5": [
+        0.9530516431924883,
+        0.9907060173115028
+      ]
+    },
+    "malignant_sensitivity": {
+      "median": 0.9496835443037974,
+      "percentile_2.5_97.5": [
+        0.8914993306559571,
+        0.9878085512782838
+      ]
+    },
+    "specificity": {
+      "median": 0.9855593785840893,
+      "percentile_2.5_97.5": [
+        0.963177849264706,
+        1.0
+      ]
+    },
+    "roc_auc": {
+      "median": 0.9940668743407763,
+      "percentile_2.5_97.5": [
+        0.984869828924947,
+        0.999054576659039
+      ]
+    },
+    "brier_score": {
+      "median": 0.021749258132921084,
+      "percentile_2.5_97.5": [
+        0.012596764931892752,
+        0.03690178000357962
+      ]
+    }
+  }
+}
